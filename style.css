@@ -198,6 +198,13 @@ h1 {
     line-height: 1.45;
 }
 
+.question-timer {
+    margin: -20px 0 20px;
+    color: var(--primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
 .question-hint {
     margin: -12px 0 18px;
     color: var(--text-muted);
