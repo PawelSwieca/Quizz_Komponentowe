@@ -1304,6 +1304,211 @@ const questionGroups = [
             },
         ],
     },
+    {
+        name: "Salesforce — rozpoznawanie mechanizmów",
+        questions: [
+            {
+                question: "Administrator chce w raporcie uwzględnić wszystkie konta, również te bez kontaktów. Który element określa takie kryterium powiązania obiektów?",
+                options: ["Custom Report Type","Dashboard Filter","Matching Rule","Permission Set Group"],
+                correct: 0
+            },
+            {
+                question: "Na stronie rekordu ma się automatycznie pojawić suma wartości powiązanych rekordów podrzędnych relacji Master-Detail. Które pole wybrać?",
+                options: ["Formula Field","Roll-Up Summary Field","External ID","Auto Number"],
+                correct: 1
+            },
+            {
+                question: "Firma chce rozpoznawać podobne konta na podstawie skonfigurowanych kryteriów, zanim zdecyduje o zablokowaniu zapisu. Co definiuje samo dopasowanie?",
+                options: ["Duplicate Rule","Validation Rule","Matching Rule","Sharing Rule"],
+                correct: 2
+            },
+            {
+                question: "System wykrywa możliwy duplikat; administrator chce określić, czy wyświetlić ostrzeżenie, czy zablokować zapis. Jakiego mechanizmu użyć?",
+                options: ["Matching Rule","Formula Field","Field-Level Security","Duplicate Rule"],
+                correct: 3
+            },
+            {
+                question: "Numer rezerwacji musi być obecny również przy imporcie przez API, a nie tylko w jednym formularzu. Którą konfigurację należy wybrać?",
+                options: ["Wymagane pole na poziomie obiektu","Pole wymagane tylko na Page Layout","Ukrycie pola w formularzu","Grupowanie raportu według numeru"],
+                correct: 0
+            },
+            {
+                question: "Pole ma automatycznie prezentować różnicę między dwiema datami rekordu, bez ręcznego zapisywania wyniku. Który typ pola pasuje?",
+                options: ["Auto Number","Formula","External ID","Lookup"],
+                correct: 1
+            },
+            {
+                question: "Podczas integracji rekordy są dopasowywane do klucza z systemu zewnętrznego zamiast do Salesforce Id. Jakie ustawienie pola służy temu celowi?",
+                options: ["Required","Encrypted","External ID","Roll-Up Summary"],
+                correct: 2
+            },
+            {
+                question: "Klient ma przeglądać dane istniejące w systemie zewnętrznym bez przechowywania ich zwykłej kopii w Salesforce. Co reprezentuje takie dane w modelu platformy?",
+                options: ["Custom Metadata Type","Permission Set","Report Folder","Obiekt zewnętrzny"],
+                correct: 3
+            },
+            {
+                question: "Kierownik chce porównać wcześniejsze wartości wybranych pól szansy sprzedaży z ich późniejszymi wartościami. Który mechanizm odpowiada temu wymaganiu?",
+                options: ["Historical Trending","Reporting Snapshot","Duplicate Rule","Dashboard Filter"],
+                correct: 0
+            },
+            {
+                question: "Co tydzień należy utrwalić wynik raportu w rekordach obiektu docelowego, aby potem porównać kolejne wykonania. Co skonfigurować?",
+                options: ["Historical Trending","Reporting Snapshot","Dynamic Dashboard","Validation Rule"],
+                correct: 1
+            },
+            {
+                question: "Ten sam pulpit ma pokazywać każdemu handlowcowi dane zgodne z jego własnym kontekstem dostępu. Jaki wariant dashboardu zastosować?",
+                options: ["Dashboard ze stałym Running User","Reporting Snapshot","Dynamic Dashboard","Joined Report"],
+                correct: 2
+            },
+            {
+                question: "Analityk chce jednocześnie zestawić przychód według regionów w wierszach oraz kwartałów w kolumnach. Który układ raportu wybrać?",
+                options: ["Tabular","Joined","Summary","Matrix"],
+                correct: 3
+            },
+            {
+                question: "W jednym zestawieniu potrzebne są osobne bloki dotyczące klientów, zamówień i zgłoszeń. Który układ raportu to umożliwia?",
+                options: ["Joined","Tabular","Matrix","Summary"],
+                correct: 0
+            },
+            {
+                question: "Zespół analityczny potrzebuje interaktywnie zmieniać wymiary, miary i filtry jednego przygotowanego datasetu. Jakiego zasobu CRM Analytics użyć?",
+                options: ["Recipe","Lens","Record Page","Matching Rule"],
+                correct: 1
+            },
+            {
+                question: "Specjalista wizualnie łączy, oczyszcza i przekształca dane przed ich analizą w CRM Analytics. Jak nazywa się narzędzie do takiego przygotowania?",
+                options: ["Lens","Dataset","Recipe","Dashboard Folder"],
+                correct: 2
+            },
+            {
+                question: "Model ma przewidzieć, czy szansa zakończy się wygraną. Jak nazywa się pole przechowujące ten docelowy wynik w danych uczących?",
+                options: ["Dimension","Measure","Predictor Variable","Outcome Variable"],
+                correct: 3
+            },
+            {
+                question: "Raport sprzedaży grupuje wartości według regionu i sumuje przychód. Jaką rolę w CRM Analytics pełni region?",
+                options: ["Dimension","Measure","Prediction","Outcome Variable"],
+                correct: 0
+            },
+            {
+                question: "Administrator chce nadać kilku wybranym pracownikom dodatkowe uprawnienia bez tworzenia dla każdego osobnego profilu. Co powinien przypisać?",
+                options: ["Role Hierarchy","Permission Set","Page Layout","Report Type"],
+                correct: 1
+            },
+            {
+                question: "Użytkownik może czytać obiekt, ale nie powinien widzieć jego poufnego pola także przez API. Którego mechanizmu użyć?",
+                options: ["Ukrycia pola na Page Layout","OWD Private","Field-Level Security","Dashboard Filter"],
+                correct: 2
+            },
+            {
+                question: "Bazowa widoczność rekordów jest ograniczona, ale wybrane rekordy mają być automatycznie udostępniane grupie według kryterium. Co skonfigurować?",
+                options: ["Permission Set","Validation Rule","Report Subscription","Sharing Rule"],
+                correct: 3
+            },
+            {
+                question: "Zespół chce określić bazowy dostęp do rekordów osób, które nie są ich właścicielami, zanim doda wyjątki. Od którego mechanizmu zacząć?",
+                options: ["Organization-Wide Defaults","Field-Level Security","Page Layout","App Launcher"],
+                correct: 0
+            },
+            {
+                question: "Klasa Apex ma respektować udostępnianie rekordów, ale nadal wymaga osobnego sprawdzenia CRUD i FLS. Którą deklarację zastosowano?",
+                options: ["without sharing","with sharing","@future","transient"],
+                correct: 1
+            },
+            {
+                question: "Metoda Apex ma usunąć niedostępne dla użytkownika pola ze zwracanych rekordów, zamiast polegać na ich ukryciu w UI. Której metody użyć?",
+                options: ["Database.rollback","Trigger.addError","Security.stripInaccessible","getFieldValue"],
+                correct: 2
+            },
+            {
+                question: "Zapytanie Apex ma jawnie działać z uwzględnieniem odpowiednich uprawnień użytkownika do rekordów, obiektów i pól. Którą klauzulę zastosować?",
+                options: ["FOR UPDATE","ORDER BY","WITH SYSTEM_MODE","WITH USER_MODE"],
+                correct: 3
+            },
+            {
+                question: "Automatyzacja ma bez ekranów wykonać wspólną logikę wywoływaną z kilku innych przepływów. Który typ Flow będzie odpowiedni?",
+                options: ["Autolaunched Flow","Screen Flow","Schedule-Triggered Flow","Platform Event-Triggered Flow"],
+                correct: 0
+            },
+            {
+                question: "Przepływ ma uruchamiać się o określonej porze i wybierać rekordy spełniające kryteria. Który typ Flow spełnia to wymaganie?",
+                options: ["Screen Flow","Schedule-Triggered Flow","Record-Triggered Flow","Autolaunched Flow"],
+                correct: 1
+            },
+            {
+                question: "Zewnętrzny system publikuje zdarzenie o płatności, na które Salesforce ma odpowiedzieć asynchronicznym przepływem. Który typ Flow wybrać?",
+                options: ["Screen Flow","Schedule-Triggered Flow","Platform Event-Triggered Flow","Before-save Record-Triggered Flow"],
+                correct: 2
+            },
+            {
+                question: "W Flow dostępna jest już kolekcja sal; trzeba wybrać tylko sale mieszczące ponad 20 osób, bez ponownego pobierania rekordów. Który element zastosować?",
+                options: ["Get Records","Create Records","Decision","Collection Filter"],
+                correct: 3
+            },
+            {
+                question: "Wizualny przepływ musi wybrać jedną z kilku ścieżek zależnie od warunków biznesowych. Jaki element przypomina konstrukcję if/else?",
+                options: ["Decision","Assignment","Loop","Screen"],
+                correct: 0
+            },
+            {
+                question: "Po nieudanej operacji na rekordach Flow ma przejść do ścieżki powiadomienia administratora. Jakiego połączenia użyć?",
+                options: ["Loop Connector","Fault Connector","Decision Outcome Connector","Standard Connector"],
+                correct: 1
+            },
+            {
+                question: "Przepływ ma wywołać istniejącą wspólną automatyzację, przekazać jej dane i odebrać wyniki. Który element Flow to realizuje?",
+                options: ["Collection Sort","Screen","Subflow","Get Records"],
+                correct: 2
+            },
+            {
+                question: "Po aktualizacji rekordu Flow ma utworzyć inny powiązany rekord. Który moment uruchomienia Record-Triggered Flow jest właściwy?",
+                options: ["Before-save","Przed każdym odczytem rekordu","Wyłącznie podczas edycji strony","After-save"],
+                correct: 3
+            },
+            {
+                question: "Programista aktualizuje listę rekordów i chce osobno poznać powodzenie oraz błędy każdego zapisu, dopuszczając częściowy sukces. Co wywołać?",
+                options: ["Database.update(records, false)","update records bez obsługi wyników","SELECT records","Database.rollback(savepoint)"],
+                correct: 0
+            },
+            {
+                question: "Przed eksperymentalną serią zapisów Apex potrzebny jest punkt, do którego można wycofać niezakończoną transakcję. Co go tworzy?",
+                options: ["Database.rollback","Database.setSavepoint","Database.insert","Security.stripInaccessible"],
+                correct: 1
+            },
+            {
+                question: "Trigger ma porównać poprzednią i nową wartość pola istniejącego rekordu aktualizowanego zbiorczo. Które struktury udostępniają oba stany?",
+                options: ["Trigger.new i Trigger.isInsert","Trigger.old i Database.SaveResult","Trigger.oldMap i Trigger.newMap","Trigger.isDelete i Trigger.isUndelete"],
+                correct: 2
+            },
+            {
+                question: "Komponent LWC ma reaktywnie pobierać wynik serwerowej metody Apex, a metoda dopuszcza buforowanie. Jakiej adnotacji wymaga ta metoda?",
+                options: ["@future","@isTest","@InvocableVariable","@AuraEnabled(cacheable=true)"],
+                correct: 3
+            },
+            {
+                question: "Dwa komponenty Lightning, które nie są bezpośrednio rodzicem i dzieckiem, muszą przekazywać informacje przez kanał wiadomości. Który mechanizm zastosować?",
+                options: ["Lightning Message Service","Trigger.oldMap","Roll-Up Summary","Validation Rule"],
+                correct: 0
+            },
+            {
+                question: "LWC ma odczytać konkretny rekord za pomocą standardowej usługi danych Lightning. Który adapter służy do odczytu?",
+                options: ["updateRecord","getRecord","Database.insert","publish"],
+                correct: 1
+            },
+            {
+                question: "LWC zapisuje zmianę istniejącego rekordu przez UI API i chce obsłużyć asynchroniczny rezultat. Jaką funkcję powinien wywołać?",
+                options: ["getRecord","getFieldValue","updateRecord","subscribe"],
+                correct: 2
+            },
+            {
+                question: "Zespół potrzebuje tymczasowego, odtwarzalnego Org-u utworzonego na potrzeby konkretnego zadania deweloperskiego. Które środowisko wybrać?",
+                options: ["Production Org","Report Folder","Trailhead Playground","Scratch Org"],
+                correct: 3
+            },
+        ],
+    },
 ];
 
 const allQuestions = [];

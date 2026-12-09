@@ -1,11 +1,17 @@
 document.getElementById("total-q-count").innerText = allQuestions.length;
-let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v3`;
+const quizId = document.getElementsByName("quiz-name")[0].id;
+let quiz_name = `${quizId}-v4`;
 
 let currentSessionQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let hasAnswered = false;
 let selectedCategory = "ALL"; // Wybrana kategoria
+let examMode = false;
+let questionDeadline = null;
+let timerInterval = null;
+let timerGeneration = 0;
+const examTimeLimit = 90 * 1000;
 
 // Funkcja tasująca
 function shuffle(array) {
@@ -78,17 +84,30 @@ document.getElementById("reset-pool-btn").addEventListener("click", () => {
     alert("Pula została zresetowana i przetasowana na nowo!");
 });
 
-document.getElementById("start-btn").addEventListener("click", startQuiz);
+document.getElementById("start-btn").addEventListener("click", () => {
+    examMode = false;
+    startQuiz();
+});
+document.getElementById("start-exam-btn").addEventListener("click", () => {
+    examMode = true;
+    startQuiz();
+});
 document.getElementById("next-btn").addEventListener("click", nextQuestion);
 document.getElementById("restart-btn").addEventListener("click", startQuiz);
 document.getElementById("check-answer-btn").addEventListener("click", submitMultipleAnswer);
 document.getElementById("home-btn").addEventListener("click", showHome);
 
 // Inicjalizacja przy starcie strony
+const previousPool = localStorage.getItem(`${quizId}-v3`);
+if (!localStorage.getItem(quiz_name) && previousPool !== null) {
+    const newIndices = Array.from({length: allQuestions.length - 250}, (_, i) => i + 250);
+    localStorage.setItem(quiz_name, JSON.stringify(shuffle([...JSON.parse(previousPool), ...newIndices])));
+}
 renderCategoryButtons();
 updatePoolInfo();
 
 function startQuiz() {
+    stopQuestionTimer();
     score = 0;
     currentQuestionIndex = 0;
 
@@ -124,7 +143,10 @@ function startQuiz() {
 }
 
 function showQuestion() {
+    stopQuestionTimer();
     hasAnswered = false;
+    const timer = document.getElementById("question-timer");
+    timer.classList.toggle("hidden", !examMode);
     document.getElementById("next-btn").classList.add("hidden");
     document.getElementById("check-answer-btn").classList.add("hidden");
 
@@ -173,6 +195,7 @@ function showQuestion() {
 
         optDiv.addEventListener("click", function () {
             if (hasAnswered) return;
+            if (expireQuestionIfNeeded()) return;
 
             if (isMultipleChoice) {
                 const isSelected = this.getAttribute("aria-checked") === "true";
@@ -200,10 +223,42 @@ function showQuestion() {
         checkButton.disabled = true;
         checkButton.classList.remove("hidden");
     }
+    if (examMode) startQuestionTimer();
+}
+
+function stopQuestionTimer() {
+    timerGeneration++;
+    if (timerInterval !== null) clearInterval(timerInterval);
+    timerInterval = null;
+    questionDeadline = null;
+}
+
+function startQuestionTimer() {
+    questionDeadline = performance.now() + examTimeLimit;
+    const generation = timerGeneration;
+    const updateTimer = () => {
+        if (generation !== timerGeneration || hasAnswered) return;
+        const remaining = Math.max(0, Math.ceil((questionDeadline - performance.now()) / 1000));
+        document.getElementById("question-timer").innerText =
+            `Pozostały czas: ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+        if (remaining === 0) expireQuestionIfNeeded();
+    };
+    updateTimer();
+    timerInterval = setInterval(updateTimer, 250);
+}
+
+function expireQuestionIfNeeded() {
+    if (!examMode || questionDeadline === null || performance.now() < questionDeadline) return false;
+    document.getElementById("question-timer").innerText = "Pozostały czas: 0:00";
+    const q = currentSessionQuestions[currentQuestionIndex];
+    const isMultipleChoice = Array.isArray(q.correct);
+    submitAnswer(isMultipleChoice ? q.correct : [q.correct], [], isMultipleChoice, true);
+    return true;
 }
 
 function submitMultipleAnswer() {
     if (hasAnswered) return;
+    if (expireQuestionIfNeeded()) return;
 
     const q = currentSessionQuestions[currentQuestionIndex];
     const selectedOptions = [...document.querySelectorAll(".option[aria-checked='true']")]
@@ -213,8 +268,10 @@ function submitMultipleAnswer() {
     submitAnswer(q.correct, selectedOptions, true);
 }
 
-function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
+function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice, timedOut = false) {
+    if (hasAnswered) return;
     hasAnswered = true;
+    stopQuestionTimer();
 
     const correctSelectedCount = selectedOptions.filter(index => correctAnswers.includes(index)).length;
     const incorrectSelectedCount = selectedOptions.length - correctSelectedCount;
@@ -236,7 +293,10 @@ function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
     });
 
     const feedbackEl = document.getElementById("feedback-message");
-    if (isMultipleChoice) {
+    if (timedOut) {
+        feedbackEl.innerText = "Czas minął. Pytanie nie zostało zaliczone.";
+        feedbackEl.classList.add("incorrect");
+    } else if (isMultipleChoice) {
         feedbackEl.innerText = `Za to pytanie: ${earnedPoints.toFixed(2)} / 1 pkt.`;
         feedbackEl.classList.add(earnedPoints === 1 ? "correct" : "incorrect");
     } else {
@@ -255,6 +315,7 @@ function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
 }
 
 function nextQuestion() {
+    if (!hasAnswered) return;
     currentQuestionIndex++;
     if (currentQuestionIndex < currentSessionQuestions.length) {
         showQuestion();
@@ -264,6 +325,8 @@ function nextQuestion() {
 }
 
 function showResult() {
+    stopQuestionTimer();
+    document.getElementById("question-timer").classList.add("hidden");
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
 
@@ -275,6 +338,8 @@ function showResult() {
 }
 
 function showHome() {
+    stopQuestionTimer();
+    document.getElementById("question-timer").classList.add("hidden");
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");

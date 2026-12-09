@@ -11,9 +11,10 @@ vm.runInContext(`${source}\nglobalThis.quizQuestions = allQuestions; globalThis.
 
 const questions = context.quizQuestions;
 
-test("question bank contains 250 questions and lecture categories", () => {
-    assert.equal(questions.length, 250);
+test("question bank contains 290 questions and lecture categories", () => {
+    assert.equal(questions.length, 290);
     assert.equal(questions.filter(question => question.category === "zeszły rok").length, 40);
+    assert.equal(questions.filter(question => question.category === "Salesforce — rozpoznawanie mechanizmów").length, 40);
     assert.ok(questions.some(question => question.category === "zeszły rok"));
     assert.ok(questions.some(question => question.category === "Lightning Web Components"));
     assert.ok(questions.some(question => question.category === "Flow i automatyzacja danych"));
@@ -53,18 +54,34 @@ test("question stems are unique after Polish text normalization", () => {
     assert.ok(stems.every(Boolean));
 });
 
-test("new bank starts a fresh pool, filters by category and displays options A–D", () => {
+function createQuiz(initialStorage = {}) {
     const elements = new Map();
-    const makeElement = () => ({
+    let now = 0;
+    let nextTimerId = 0;
+    const timers = new Map();
+    const makeElement = () => {
+        const classes = new Set();
+        const attributes = new Map();
+        return {
         children: [],
-        dataset: {},
+        dataset: new Proxy({}, { set(target, key, value) { target[key] = String(value); return true; } }),
         style: {},
-        classList: { add() {}, remove() {}, toggle() {} },
-        setAttribute() {},
+        classList: {
+            add(name) { classes.add(name); },
+            remove(name) { classes.delete(name); },
+            contains(name) { return classes.has(name); },
+            toggle(name, force) {
+                if (force ?? !classes.has(name)) classes.add(name);
+                else classes.delete(name);
+            },
+        },
+        setAttribute(name, value) { attributes.set(name, String(value)); },
+        getAttribute(name) { return attributes.get(name) ?? null; },
         addEventListener(name, callback) { this[name] = callback; },
         appendChild(child) { this.children.push(child); },
         set innerHTML(value) { this.children = []; },
-    });
+        };
+    };
     const document = {
         getElementById(id) {
             if (!elements.has(id)) elements.set(id, makeElement());
@@ -73,23 +90,46 @@ test("new bank starts a fresh pool, filters by category and displays options A�
         getElementsByName() { return [{ id: "procesy-wytwarzania-oprogramowania" }]; },
         createElement: makeElement,
         querySelectorAll(selector) {
-            return selector === ".option" ? elements.get("options-container").children : [];
+            const options = elements.get("options-container").children;
+            if (selector === ".option") return options;
+            if (selector === ".option[aria-checked='true']") {
+                return options.filter(option => option.getAttribute("aria-checked") === "true");
+            }
+            return [];
         },
     };
-    const previousKey = "procesy-wytwarzania-oprogramowania-v2";
-    const currentKey = "procesy-wytwarzania-oprogramowania-v3";
-    const storage = new Map([[previousKey, "[999]"]]);
+    const storage = new Map(Object.entries(initialStorage));
     const localStorage = {
         getItem(key) { return storage.get(key) ?? null; },
         setItem(key, value) { storage.set(key, value); },
         removeItem(key) { storage.delete(key); },
     };
-    const app = { document, localStorage, alert() {} };
+    const app = {
+        document, localStorage, alert() {},
+        performance: { now: () => now },
+        setInterval(callback) { const id = ++nextTimerId; timers.set(id, callback); return id; },
+        clearInterval(id) { timers.delete(id); },
+    };
     vm.createContext(app);
     vm.runInContext(source, app);
     vm.runInContext(fs.readFileSync(path.join(__dirname, "single_choice_script.js"), "utf8"), app);
 
-    assert.equal(JSON.parse(storage.get(currentKey)).length, 250);
+    return {
+        elements, storage, timers,
+        advance(ms, runTimers = true) {
+            now += ms;
+            if (runTimers) for (const callback of [...timers.values()]) callback();
+        },
+    };
+}
+
+const previousKey = "procesy-wytwarzania-oprogramowania-v2";
+const currentKey = "procesy-wytwarzania-oprogramowania-v4";
+const legacyKey = "procesy-wytwarzania-oprogramowania-v3";
+
+test("normal quiz starts a fresh pool, filters by category and displays options A–D", () => {
+    const { elements, storage, timers, advance } = createQuiz({ [previousKey]: "[999]" });
+    assert.equal(JSON.parse(storage.get(currentKey)).length, 290);
     assert.equal(storage.get(previousKey), "[999]");
     const categoryButton = elements.get("category-buttons").children.find(button => button.innerText === "zeszły rok");
     assert.ok(categoryButton);
@@ -103,9 +143,80 @@ test("new bank starts a fresh pool, filters by category and displays options A�
         options.map(element => element.textContent.slice(0, 3)),
         ["A. ", "B. ", "C. ", "D. "]
     );
-    const correctOptions = options.filter(option => option.dataset.isCorrect === true);
+    assert.equal(timers.size, 0);
+    assert.ok(elements.get("question-timer").classList.contains("hidden"));
+    advance(180000);
+    const correctOptions = options.filter(option => option.dataset.isCorrect === "true");
     assert.equal(correctOptions.length, 1);
     correctOptions[0].click();
     assert.equal(elements.get("feedback-message").innerText, "Świetnie! Poprawna odpowiedź.");
-    assert.equal(JSON.parse(storage.get(currentKey)).length, 230);
+    assert.equal(JSON.parse(storage.get(currentKey)).length, 270);
+});
+
+test("existing v3 progress is preserved and new questions are added once", () => {
+    const { elements, storage } = createQuiz({ [legacyKey]: "[0,5,249]" });
+    const pool = JSON.parse(storage.get(currentKey));
+    assert.equal(pool.length, 43);
+    assert.deepEqual([...pool].sort((a, b) => a - b), [0, 5, 249, ...Array.from({ length: 40 }, (_, i) => i + 250)]);
+    assert.equal(storage.get(legacyKey), "[0,5,249]");
+    elements.get("reset-pool-btn").click();
+    assert.equal(JSON.parse(storage.get(currentKey)).length, 290);
+});
+
+test("exam expires unanswered questions, resets the timer, and scores the following answer", () => {
+    const { elements, timers, advance } = createQuiz({ [currentKey]: "[0,1]" });
+    elements.get("start-exam-btn").click();
+    const timer = elements.get("question-timer");
+    assert.equal(timer.innerText, "Pozostały czas: 1:30");
+    assert.equal(timers.size, 1);
+    const staleCallback = [...timers.values()][0];
+    const expiredOptions = elements.get("options-container").children;
+    advance(90000);
+    assert.equal(timer.innerText, "Pozostały czas: 0:00");
+    assert.equal(elements.get("feedback-message").innerText, "Czas minął. Pytanie nie zostało zaliczone.");
+    assert.equal(timers.size, 0);
+    expiredOptions.find(option => option.dataset.isCorrect === "true").click();
+    assert.equal(elements.get("feedback-message").innerText, "Czas minął. Pytanie nie zostało zaliczone.");
+    elements.get("next-btn").click();
+    assert.equal(timer.innerText, "Pozostały czas: 1:30");
+    assert.equal(timers.size, 1);
+    staleCallback();
+    assert.equal(timer.innerText, "Pozostały czas: 1:30");
+    assert.equal(elements.get("feedback-message").innerText, "");
+    const options = elements.get("options-container").children;
+    options.find(option => option.dataset.isCorrect === "true").click();
+    options.find(option => option.dataset.isCorrect === "true").click();
+    assert.equal(timers.size, 0);
+    advance(90000);
+    assert.equal(elements.get("feedback-message").innerText, "Świetnie! Poprawna odpowiedź.");
+    elements.get("next-btn").click();
+    assert.equal(elements.get("score").innerText, "1.00 / 2 pkt (50%)");
+    assert.ok(timer.classList.contains("hidden"));
+});
+
+test("deadline is enforced even when the timer callback is delayed", () => {
+    const { elements, advance } = createQuiz({ [currentKey]: "[0]" });
+    elements.get("start-exam-btn").click();
+    const correct = elements.get("options-container").children.find(option => option.dataset.isCorrect === "true");
+    advance(90000, false);
+    correct.click();
+    assert.equal(elements.get("question-timer").innerText, "Pozostały czas: 0:00");
+    assert.equal(elements.get("feedback-message").innerText, "Czas minął. Pytanie nie zostało zaliczone.");
+    elements.get("next-btn").click();
+    assert.equal(elements.get("score").innerText, "0.00 / 1 pkt (0%)");
+});
+
+test("answer just before deadline wins and restart keeps exam mode", () => {
+    const { elements, timers, advance } = createQuiz({ [currentKey]: "[0]" });
+    elements.get("start-exam-btn").click();
+    advance(89999);
+    assert.equal(elements.get("question-timer").innerText, "Pozostały czas: 0:01");
+    elements.get("options-container").children.find(option => option.dataset.isCorrect === "true").click();
+    advance(1);
+    assert.equal(elements.get("feedback-message").innerText, "Świetnie! Poprawna odpowiedź.");
+    elements.get("next-btn").click();
+    assert.equal(elements.get("score").innerText, "1.00 / 1 pkt (100%)");
+    elements.get("restart-btn").click();
+    assert.equal(elements.get("question-timer").innerText, "Pozostały czas: 1:30");
+    assert.equal(timers.size, 1);
 });
