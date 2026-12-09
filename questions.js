@@ -1,2520 +1,1310 @@
 const questionGroups = [
     {
-        name: "Systemy kontroli wersji i Git",
+        name: "Salesforce, SaaS i Org",
         questions: [
             {
-                question: "Do czego służy system kontroli wersji?",
-                options: [
-                    "Do śledzenia zmian, przywracania wcześniejszych wersji i wspierania pracy zespołu",
-                    "Wyłącznie do kompilowania projektu",
-                    "Do automatycznego projektowania interfejsu użytkownika",
-                    "Do zastępowania testów oprogramowania"
-                ],
+                question: "Czym różnią się role SaaS i PaaS Salesforce?",
+                options: ["SaaS udostępnia gotowe aplikacje, PaaS środowisko do tworzenia rozwiązań","SaaS służy wyłącznie do backupu, PaaS do raportów","SaaS jest lokalny, PaaS wyłącznie mobilny","SaaS i PaaS oznaczają to samo"],
                 correct: 0
             },
             {
-                question: "Gdzie przechowuje dane i historię lokalny system kontroli wersji?",
-                options: [
-                    "Wyłącznie na centralnym serwerze",
-                    "Na jednym komputerze użytkownika",
-                    "Na wszystkich komputerach w sieci bez kopii lokalnych",
-                    "Tylko w katalogu tymczasowym"
-                ],
+                question: "Która chmura Salesforce wspiera obsługę klientów i zgłoszeń?",
+                options: ["Apex","Service Cloud","Flow Builder","Object Manager"],
                 correct: 1
             },
             {
-                question: "Jakie jest główne ryzyko lokalnego systemu kontroli wersji opisane w notatce?",
-                options: [
-                    "Nie można zapisywać kolejnych wersji",
-                    "Awaria komputera lub dysku może spowodować utratę projektu i historii",
-                    "Każdy commit wymaga połączenia z Internetem",
-                    "Nie da się pracować z plikami tekstowymi"
-                ],
-                correct: 1
-            },
-            {
-                question: "Czym charakteryzuje się system scentralizowany?",
-                options: [
-                    "Każdy użytkownik ma pełną historię repozytorium i może pracować offline",
-                    "Pełne pliki i historia są przechowywane na jednym centralnym serwerze",
-                    "Nie przechowuje historii zmian",
-                    "Każdy commit tworzy osobny serwer"
-                ],
-                correct: 1
-            },
-            {
-                question: "Jaka jest istotna właściwość rozproszonego systemu kontroli wersji?",
-                options: [
-                    "Każdy klient pobiera kompletną kopię repozytorium wraz z historią",
-                    "Historia istnieje wyłącznie na jednym serwerze",
-                    "Nie można tworzyć commitów bez dostępu do sieci",
-                    "Zmiany zapisuje tylko administrator"
-                ],
-                correct: 0
-            },
-            {
-                question: "Dlaczego większość operacji w Git może być szybka i działać bez połączenia ze zdalnym serwerem?",
-                options: [
-                    "Git nie zapisuje historii projektu",
-                    "Historia i większość potrzebnych danych są dostępne lokalnie",
-                    "Git automatycznie pomija wszystkie zmiany",
-                    "Każdy plik jest pobierany przy każdym poleceniu"
-                ],
-                correct: 1
-            },
-            {
-                question: "Które polecenie inicjalizuje repozytorium Git w bieżącym katalogu?",
-                options: [
-                    "git start",
-                    "git init",
-                    "git create",
-                    "git commit"
-                ],
-                correct: 1
-            },
-            {
-                question: "Jakie trzy sekcje repozytorium Git wyróżnia notatka?",
-                options: [
-                    "Working Directory, Staging Area i katalog .git",
-                    "Source, Build i Deploy",
-                    "Local, Remote i Backup",
-                    "Modified, Deleted i Renamed"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co zapisuje polecenie git commit?",
-                options: [
-                    "Wszystkie pliki z katalogu roboczego, niezależnie od ich stanu",
-                    "Zmiany znajdujące się w poczekalni (Staging Area)",
-                    "Wyłącznie pliki nieśledzone",
-                    "Tylko opis commita, bez zmian"
-                ],
-                correct: 1
-            },
-            {
-                question: "Jaki stan ma nowy plik, którego Git jeszcze nie śledzi?",
-                options: [
-                    "Committed",
-                    "Modified",
-                    "Staged",
-                    "Untracked"
-                ],
-                correct: 3
-            },
-            {
-                question: "Co pokazuje git status?",
-                options: [
-                    "Stan plików, w tym zmiany w poczekalni, zmiany poza nią i pliki nieśledzone",
-                    "Wyłącznie pełną treść ostatniego commita",
-                    "Listę wszystkich zdalnych serwerów w sieci",
-                    "Raport z testów jednostkowych"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza symbol ?? w skróconym wyniku git status --short?",
-                options: [
-                    "Plik zmodyfikowany i zapisany w commicie",
-                    "Plik nieśledzony",
-                    "Plik usunięty ze zdalnego repozytorium",
-                    "Konflikt rozwiązany"
-                ],
-                correct: 1
-            },
-            {
-                question: "Do czego służy git add?",
-                options: [
-                    "Do dodania wybranych plików lub zmian do poczekalni",
-                    "Do zatwierdzenia zmian jako commita",
-                    "Do utworzenia zdalnego repozytorium",
-                    "Do usunięcia historii repozytorium"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co może się stać, gdy po git add ponownie zmienimy ten sam plik?",
-                options: [
-                    "Git automatycznie zatwierdzi obie wersje",
-                    "Wcześniejsza wersja pozostanie staged, a późniejsza zmiana będzie modified",
-                    "Plik zostanie trwale usunięty",
-                    "Repozytorium przestanie śledzić plik"
-                ],
-                correct: 1
-            },
-            {
-                question: "Które polecenie pokazuje zmiany w katalogu roboczym względem poczekalni?",
-                options: [
-                    "git diff",
-                    "git log",
-                    "git diff --staged",
-                    "git remote -v"
-                ],
-                correct: 0
-            },
-            {
-                question: "Które polecenie pokazuje zmiany przygotowane do commita względem ostatniego commita?",
-                options: [
-                    "git status --short",
-                    "git diff --staged",
-                    "git checkout",
-                    "git branch -vv"
-                ],
-                correct: 1
-            },
-            {
-                question: "Czy git commit -a automatycznie dodaje nowe, nieśledzone pliki?",
-                options: [
-                    "Tak, dodaje wszystkie pliki w katalogu",
-                    "Tak, ale tylko pliki tekstowe",
-                    "Nie, obejmuje już śledzone pliki, ale nie nowe nieśledzone",
-                    "Nie, polecenie zawsze wymaga wcześniejszego git push"
-                ],
+                question: "Co zapewnia PaaS w Salesforce?",
+                options: ["Wyłącznie gotowy system sprzedaży","Dedykowany serwer utrzymywany przez klienta","Zarządzaną platformę i narzędzia do budowy aplikacji","Samą bazę bez API"],
                 correct: 2
             },
             {
-                question: "Co robi git rm --cached plik.txt?",
-                options: [
-                    "Usuwa plik z dysku i z poczekalni",
-                    "Usuwa plik ze śledzenia, pozostawiając go w katalogu roboczym",
-                    "Przywraca plik z ostatniego commita",
-                    "Przenosi plik do innej gałęzi"
-                ],
+                question: "Czym jest Org w Salesforce?",
+                options: ["Fizycznym centrum danych klienta","Pojedynczym rekordem CRM","Nazwą dla konta użytkownika","Logicznie odseparowanym środowiskiem platformy"],
+                correct: 3
+            },
+            {
+                question: "Który element należy do Org-u?",
+                options: ["Metadane, dane, użytkownicy i kod","Wyłącznie pliki HTML","Tylko infrastruktura Salesforce","Jedynie rekordy produkcyjne"],
+                correct: 0
+            },
+            {
+                question: "Do czego służy Sandbox?",
+                options: ["Do przechowywania kodu źródłowego jako jedynego repozytorium","Do bezpiecznego testowania zmian poza produkcją","Do obsługi wyłącznie użytkowników zewnętrznych","Do zastępowania wszystkich Org-ów"],
                 correct: 1
             },
             {
-                question: "Co można znaleźć w domyślnym wyniku git log?",
-                options: [
-                    "Zapisane migawki, ich identyfikatory, autorów i komentarze",
-                    "Wyłącznie pliki aktualnie zmodyfikowane",
-                    "Listę zależności projektu",
-                    "Tylko nierozwiązane konflikty"
-                ],
+                question: "Czym typowo jest Scratch Org?",
+                options: ["Stałym środowiskiem z danymi produkcyjnymi","Katalogiem aplikacji AppExchange","Krótkotrwałym, odtwarzalnym środowiskiem deweloperskim","Kopią lokalnego pliku bazy danych"],
+                correct: 2
+            },
+            {
+                question: "Do czego przede wszystkim służy Trailhead Playground?",
+                options: ["Do wdrażania systemu produkcyjnego firmy","Do monitorowania instancji","Do przechowywania kopii zapasowych","Do nauki i wykonywania ćwiczeń"],
+                correct: 3
+            },
+            {
+                question: "Czym Developer Edition różni się od produkcyjnego Org-u?",
+                options: ["Jest środowiskiem do nauki i eksperymentów z ograniczonymi zasobami","Zawiera zawsze rzeczywiste dane firmy","Jest typem raportu","Nie pozwala tworzyć konfiguracji"],
                 correct: 0
             },
             {
-                question: "Czym różnią się git fetch i git pull?",
-                options: [
-                    "fetch pobiera zmiany bez scalania, a pull pobiera je i próbuje scalić z bieżącą wersją",
-                    "fetch wysyła zmiany, a pull je usuwa",
-                    "Oba zawsze tylko wysyłają lokalne commity",
-                    "pull pobiera zmiany bez scalania, a fetch zawsze je scala"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza odrzucenie polecenia git push jako rejected?",
-                options: [
-                    "Na serwerze są wcześniejsze commity, których nie ma w lokalnej bazie",
-                    "Lokalne repozytorium nie ma katalogu .git",
-                    "Każdy plik został dodany do .gitignore",
-                    "Git nie obsługuje gałęzi zdalnych"
-                ],
-                correct: 0
-            },
-            {
-                question: "Czym jest gałąź (branch) w Git?",
-                options: [
-                    "Kopią pliku przechowywaną poza repozytorium",
-                    "Przesuwalnym wskaźnikiem wskazującym ostatni commit danej serii zmian",
-                    "Osobnym typem systemu kontroli wersji",
-                    "Poleceniem do wysyłania zmian na serwer"
-                ],
+                question: "Co opisują metadane Salesforce?",
+                options: ["Wartości konkretnych rekordów","Strukturę i konfigurację aplikacji","Hasła wszystkich użytkowników","Wyłącznie historię logowania"],
                 correct: 1
             },
             {
-                question: "Kiedy Git może zgłosić konflikt podczas merge?",
-                options: [
-                    "Gdy sprzeczne zmiany dotyczą tego samego fragmentu pliku na obu gałęziach",
-                    "Gdy gałąź nie zawiera żadnych plików",
-                    "Za każdym razem, gdy wykonuje się git status",
-                    "Gdy do repozytorium dodano plik .gitignore"
-                ],
+                question: "Który przykład jest danymi, a nie metadanymi?",
+                options: ["Definicja obiektu Account","Konfiguracja pola Industry","Rekord klienta o nazwie Acme","Definicja relacji między obiektami"],
+                correct: 2
+            },
+            {
+                question: "Do czego służy App Launcher?",
+                options: ["Do tworzenia zapytań SOQL","Do konfiguracji triggerów","Do tworzenia kopii Sandbox","Do wyszukiwania i uruchamiania dostępnych aplikacji"],
+                correct: 3
+            },
+            {
+                question: "Czym zajmuje się Experience Cloud?",
+                options: ["Tworzeniem doświadczeń, portali i stron dla użytkowników","Wyłącznie wykonywaniem zapytań analitycznych","Zarządzaniem infrastrukturą sieciową","Tworzeniem klas Apex"],
                 correct: 0
             },
             {
-                question: "Jaka jest podstawowa różnica między merge a rebase?",
-                options: [
-                    "Merge integruje historie gałęzi, a rebase odtwarza commity jednej gałęzi na bazie drugiej, tworząc liniową historię",
-                    "Merge usuwa commity, a rebase je wysyła na serwer",
-                    "Merge działa wyłącznie lokalnie, a rebase wyłącznie zdalnie",
-                    "Oba polecenia zawsze tworzą identyczną historię"
-                ],
-                correct: 0
+                question: "Kto odpowiada za konfigurację własnej aplikacji i jej uprawnienia?",
+                options: ["Wyłącznie dostawca infrastruktury","Organizacja korzystająca z Salesforce","Przeglądarka użytkownika","AppExchange"],
+                correct: 1
             },
             {
-                question: "Dlaczego nie należy wykonywać rebase na opublikowanych rewizjach?",
-                options: [
-                    "Rebase zmienia identyfikatory i historię commitów, utrudniając współpracę osobom, które je pobrały",
-                    "Rebase usuwa zdalne repozytorium",
-                    "Opublikowane rewizje nie mogą zawierać plików tekstowych",
-                    "Rebase wyłącza kontrolę wersji"
-                ],
-                correct: 0
+                question: "Co oznacza low-code na platformie Salesforce?",
+                options: ["Brak jakiejkolwiek logiki aplikacji","Wyłącznie pisanie kodu Apex","Budowanie części rozwiązania przez konfigurację i narzędzia wizualne","Automatyczne wdrożenie bez testów"],
+                correct: 2
             },
-            {
-                question: "Jaki jest skutek git reset --soft HEAD~2?",
-                options: [
-                    "Przesuwa HEAD o dwa commity, pozostawiając zmiany w poczekalni",
-                    "Usuwa wszystkie zmiany z poczekalni i katalogu roboczego",
-                    "Usuwa zdalną gałąź",
-                    "Przywraca zmiany do zdalnego repozytorium"
-                ],
-                correct: 0
-            },
-            {
-                question: "Czym ryzykuje użycie git reset --hard?",
-                options: [
-                    "Utratą zmian z poczekalni i katalogu roboczego",
-                    "Automatycznym wysłaniem zmian na serwer",
-                    "Zmianą typu repozytorium na scentralizowane",
-                    "Utworzeniem konfliktu w każdym pliku"
-                ],
-                correct: 0
-            },
-            {
-                question: "Do czego służy plik .gitignore?",
-                options: [
-                    "Do wskazywania plików i katalogów, które mają być ignorowane przez Git",
-                    "Do zapisywania opisów commitów",
-                    "Do przechowywania pełnej historii repozytorium",
-                    "Do rozwiązywania konfliktów merge"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "Zasady SOLID i dobre praktyki",
+        name: "Komponenty i kontenery",
         questions: [
             {
-                question: "Jaki jest ogólny cel zasad SOLID?",
-                options: [
-                    "Tworzenie kodu łatwiejszego w utrzymaniu i zrozumieniu",
-                    "Zastąpienie wszystkich testów automatycznych",
-                    "Maksymalne zwiększenie liczby klas",
-                    "Unikanie używania interfejsów"
-                ],
+                question: "Co najlepiej opisuje komponent programowy?",
+                options: ["Dowolny plik w repozytorium","Wyłącznie obiekt bazy danych","Jedną instrukcję warunkową","Wyodrębnioną część systemu o określonej odpowiedzialności i granicach"],
+                correct: 3
+            },
+            {
+                question: "Co określa kontrakt komponentu?",
+                options: ["Udostępniane operacje, dane i oczekiwane zachowanie","Szczegóły implementacji ukryte wewnątrz","Harmonogram wdrożeń całej firmy","Liczbę linii kodu"],
                 correct: 0
             },
             {
-                question: "Co postuluje zasada SRP?",
-                options: [
-                    "Klasa powinna mieć jedną odpowiedzialność",
-                    "Każda klasa powinna znać wszystkie pozostałe klasy",
-                    "Każda metoda musi być statyczna",
-                    "Kod powinien być zamknięty na testowanie"
-                ],
+                question: "Na czym polega hermetyzacja komponentu?",
+                options: ["Udostępnianiu wszystkich pól innym komponentom","Ukrywaniu implementacji za uzgodnionym interfejsem","Łączeniu komponentów bez kontraktów","Kopiowaniu całego kodu do konsumenta"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza kompozycja w architekturze komponentowej?",
+                options: ["Dziedziczenie jednej klasy po wielu klasach","Przechowywanie danych wyłącznie w pamięci","Budowanie większej całości z mniejszych elementów","Zastąpienie API przez wspólną bazę"],
+                correct: 2
+            },
+            {
+                question: "Które stwierdzenie rozróżnia komponent i klasę?",
+                options: ["Komponent zawsze jest jedną klasą","Klasa zawsze ma własny interfejs sieciowy","Komponent to inna nazwa dla zmiennej","Klasa jest konstrukcją języka, komponent granicą architektoniczną"],
+                correct: 3
+            },
+            {
+                question: "Czym różni się API od komponentu?",
+                options: ["API jest interfejsem komunikacji, który komponent może udostępniać","API jest zawsze bazą danych","Komponent jest zawsze protokołem sieciowym","API i komponent są synonimami"],
                 correct: 0
             },
             {
-                question: "Jaki podział odpowiedzialności ilustruje przykład SRP z artykułem?",
-                options: [
-                    "Artykuł przechowuje i zarządza danymi, a osobna klasa zajmuje się jego wypisywaniem",
-                    "Artykuł sam przechowuje dane, drukuje je i zarządza bazą danych",
-                    "Wypisywacz przechowuje wszystkie dane zamiast artykułu",
-                    "Każdy artykuł musi mieć własny system kontroli wersji"
-                ],
+                question: "Jaki jest cel ograniczania zależności między komponentami?",
+                options: ["Zwiększenie liczby bezpośrednich odwołań","Zmniejszenie wpływu zmian i ułatwienie wymiany implementacji","Ukrycie wszystkich błędów","Wymuszenie jednego procesu wdrożenia"],
+                correct: 1
+            },
+            {
+                question: "Kiedy komponent można zastąpić inną implementacją?",
+                options: ["Tylko gdy ma identyczny kod źródłowy","Gdy konsumenci korzystają z jej pól prywatnych","Gdy nowa implementacja spełnia wymagany kontrakt","Wyłącznie po zmianie wszystkich interfejsów"],
+                correct: 2
+            },
+            {
+                question: "Dlaczego komponent można testować niezależnie?",
+                options: ["Każdy komponent ma osobną bazę danych","Testy nie potrzebują danych wejściowych","Komponent nie może zależeć od innych elementów","Jego granice i interfejs pozwalają odizolować zachowanie"],
+                correct: 3
+            },
+            {
+                question: "Co jest ryzykiem nadmiernego rozdrobnienia systemu?",
+                options: ["Większa złożoność komunikacji i wdrożeń","Automatyczna poprawa jakości","Brak potrzeby definiowania kontraktów","Usunięcie wszystkich zależności"],
                 correct: 0
             },
             {
-                question: "Co oznacza OCP?",
-                options: [
-                    "Klasa powinna być otwarta na rozszerzenie i zamknięta na modyfikację",
-                    "Klasa powinna być otwarta na każdą modyfikację i zamknięta na rozszerzenie",
-                    "Każdy obiekt powinien być tworzony bez konstruktora",
-                    "Każda zmiana wymaga przepisania całego modułu"
-                ],
+                question: "Jak kontener wspiera komponenty?",
+                options: ["Zastępuje kod biznesowy","Zarządza ich cyklem życia lub współpracą w zakresie danej technologii","Zawsze przechowuje ich dane na dysku","Jest równoznaczny z biblioteką"],
+                correct: 1
+            },
+            {
+                question: "Czym jest cykl życia komponentu?",
+                options: ["Historią zmian w repozytorium","Zestawem uprawnień użytkownika","Sekwencją jego utworzenia, aktywności i zakończenia","Sposobem grupowania raportów"],
+                correct: 2
+            },
+            {
+                question: "Jakie informacje może określać manifest bundle OSGi?",
+                options: ["Wyłącznie styl interfejsu","Tylko dane użytkowników","Wynik zapytania SOQL","Wersję oraz importowane i eksportowane pakiety"],
+                correct: 3
+            },
+            {
+                question: "Która technologia pozwala dynamicznie zarządzać modułami w JVM?",
+                options: ["OSGi","Lightning App Builder","CRM Analytics","SOQL"],
                 correct: 0
             },
             {
-                question: "Jak zgodnie z OCP można dodawać nowe warianty zachowania?",
-                options: [
-                    "Przez rozszerzenie architektury, np. podklasę lub interfejs, bez zmieniania dobrze działającego kodu",
-                    "Przez dopisywanie kolejnych warunków do każdej istniejącej klasy",
-                    "Przez usuwanie istniejących implementacji",
-                    "Wyłącznie przez kopiowanie całego projektu"
-                ],
-                correct: 0
+                question: "Co oznacza odwrócenie sterowania (IoC) w kontekście kontenera?",
+                options: ["Obiekt samodzielnie tworzy wszystkie zależności","Kontener przejmuje tworzenie i łączenie zarządzanych obiektów","Dane trafiają bezpośrednio do przeglądarki","Komponenty przestają mieć interfejsy"],
+                correct: 1
             },
-            {
-                question: "Co wymaga zasada LSP?",
-                options: [
-                    "Obiekt podklasy powinien móc zastąpić obiekt klasy bazowej bez zakłócenia działania programu",
-                    "Każda podklasa musi dodawać nowe pola",
-                    "Klasa bazowa powinna znać wszystkie swoje podklasy",
-                    "Podklasa powinna odrzucać metody klasy bazowej"
-                ],
-                correct: 0
-            },
-            {
-                question: "Dlaczego klasa implementująca interfejs nie powinna rzucać błędu dla metody, której zachowania klient słusznie oczekuje?",
-                options: [
-                    "Może naruszyć LSP, ponieważ nie zapewnia oczekiwanego zachowania typu",
-                    "Powoduje, że wszystkie metody stają się statyczne",
-                    "Jest wymagane przez SRP",
-                    "Automatycznie usuwa obiekt z repozytorium"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co postuluje ISP?",
-                options: [
-                    "Duże, ogólne interfejsy należy dzielić na mniejsze i wyspecjalizowane",
-                    "Każda klasa musi implementować wszystkie dostępne interfejsy",
-                    "Interfejs powinien zawierać jak najwięcej niezwiązanych metod",
-                    "Interfejsy należy zastępować komentarzami"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jaki problem ogranicza ISP?",
-                options: [
-                    "Zmuszanie klasy do implementowania metod, których nie potrzebuje",
-                    "Tworzenie zbyt małej liczby testów",
-                    "Dodawanie plików do poczekalni",
-                    "Wykonywanie refaktoryzacji"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co postuluje DIP?",
-                options: [
-                    "Moduły wysokiego i niskiego poziomu powinny zależeć od abstrakcji, a nie bezpośrednio od siebie",
-                    "Moduły wysokiego poziomu powinny tworzyć wszystkie szczegóły przez operator new",
-                    "Abstrakcje powinny zależeć od szczegółów implementacyjnych",
-                    "Zależności należy przechowywać wyłącznie w zmiennych globalnych"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jak w przykładzie DIP zmniejszono zależność klasy Komputer od konkretnych elementów?",
-                options: [
-                    "Zdefiniowano abstrakcje i przekazano implementacje do konstruktora",
-                    "Usunięto wszystkie interfejsy i wpisano klasy konkretnie do metod",
-                    "Utworzono globalny obiekt współdzielony",
-                    "Zastąpiono konstruktor metodą statyczną"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza zasada DRY?",
-                options: [
-                    "Należy unikać niepotrzebnego powtarzania czynności i wiedzy",
-                    "Każdy fragment kodu należy powielić w kilku klasach",
-                    "Należy unikać tworzenia funkcji",
-                    "Wszystkie dane powinny być przechowywane w jednym pliku"
-                ],
-                correct: 0
-            },
-            {
-                question: "Które działanie jest zgodne z DRY?",
-                options: [
-                    "Wydzielenie powtarzalnego kodu do funkcji lub użycie nazwanej stałej",
-                    "Ręczne poprawianie tej samej wartości w wielu miejscach",
-                    "Kopiowanie tej samej logiki do każdej klasy",
-                    "Usunięcie wszystkich nazw zmiennych"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co zaleca KISS?",
-                options: [
-                    "Wybierać proste rozwiązanie, jeśli spełnia wymagania, i unikać zbędnej złożoności",
-                    "Zawsze wybierać najbardziej złożony algorytm",
-                    "Rezygnować z testowania prostych funkcji",
-                    "Umieszczać całą logikę w jednej metodzie"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza YAGNI?",
-                options: [
-                    "Nie należy tworzyć funkcjonalności na przyszłość, dopóki nie wiadomo, że jest potrzebna",
-                    "Należy zawsze implementować wszystkie możliwe przyszłe warianty",
-                    "Każdy projekt powinien zaczynać się od optymalizacji",
-                    "Każdy moduł powinien mieć wiele abstrakcyjnych warstw"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jak należy rozumieć brzytwę Ockhama w kontekście wyjaśniania zjawisk?",
-                options: [
-                    "Spośród wyjaśnień zgodnych z obserwacjami zwykle wybiera się to, które opiera się na mniejszej liczbie założeń",
-                    "Najprostsze wyjaśnienie musi być zawsze prawdziwe",
-                    "Każdy problem wymaga wielu niezależnych hipotez",
-                    "Złożoność rozwiązania gwarantuje jego poprawność"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "Refaktoryzacja i czysty kod",
+        name: "Model danych Salesforce",
         questions: [
             {
-                question: "Czym jest refaktoryzacja?",
-                options: [
-                    "Zmianą struktury i czytelności kodu bez zmiany jego zewnętrznej funkcjonalności",
-                    "Dodaniem nowych funkcji widocznych dla użytkownika",
-                    "Usunięciem wszystkich testów z projektu",
-                    "Zastąpieniem kodu produkcyjnego dokumentacją"
-                ],
+                question: "Co w przybliżeniu reprezentuje obiekt Salesforce?",
+                options: ["Pojedynczy komponent interfejsu","Zawsze klasę Apex","Typ danych biznesowych, którego rekordy opisują konkretne elementy","Serwer aplikacyjny"],
+                correct: 2
+            },
+            {
+                question: "Jaką analogię do relacyjnej bazy danych stosuje się dla obiektu, pola i rekordu?",
+                options: ["Kolumna, indeks i tabela","Wiersz, tabela i widok","Schemat, baza i serwer","Tabela, kolumna i wiersz"],
+                correct: 3
+            },
+            {
+                question: "Dlaczego analogia Salesforce do tabel relacyjnych jest niepełna?",
+                options: ["Platforma dodaje metadane, zabezpieczenia i zachowania aplikacji","Salesforce nie przechowuje rekordów","Każdy rekord musi być plikiem","Obiekty nie mają pól"],
                 correct: 0
             },
             {
-                question: "Która sytuacja może być sygnałem, że warto refaktoryzować kod?",
-                options: [
-                    "Występują bardzo duże klasy, długie metody lub powtarzający się kod",
-                    "Każda metoda ma jedną odpowiedzialność",
-                    "Testy są niezależne i szybkie",
-                    "Kod jest zgodny z przyjętymi konwencjami"
-                ],
+                question: "Co odróżnia rekord Salesforce od obiektu w programowaniu obiektowym?",
+                options: ["Rekord zawsze jest klasą Apex","Rekord jest elementem danych obiektu CRM, a niekoniecznie instancją klasy","Obiekt Salesforce nie może zawierać rekordów","To pojęcia identyczne w każdym kontekście"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy pole Id rekordu?",
+                options: ["Do wyświetlania jego nazwy użytkownikowi","Do przechowywania kodu Apex","Do jednoznacznego wskazania konkretnego rekordu","Do określania typu relacji"],
+                correct: 2
+            },
+            {
+                question: "Czy pole Name jest zawsze unikalnym kluczem rekordu?",
+                options: ["Tak, zawsze zastępuje Id","Tak, ale tylko w obiektach standardowych","Nie, bo nie może zawierać tekstu","Nie, to nazwa prezentacyjna i może się powtarzać"],
+                correct: 3
+            },
+            {
+                question: "Dlaczego 18-znakowa postać Salesforce ID jest przydatna w integracjach?",
+                options: ["Pozwala bezpiecznie rozróżniać identyfikatory w systemach ignorujących wielkość liter","Jest nazwą rekordu wpisaną przez użytkownika","Jest kluczem obowiązującym we wszystkich Org-ach","Zawsze wskazuje obiekt niestandardowy"],
                 correct: 0
             },
             {
-                question: "Jak należy postępować z nieaktualnym komentarzem?",
-                options: [
-                    "Zaktualizować go albo usunąć, aby nie wprowadzał w błąd",
-                    "Zostawić go, bo komentarzy nie należy zmieniać",
-                    "Skopiować go do każdego pliku",
-                    "Zakomentować dodatkowo cały plik"
-                ],
+                question: "Czy pole External ID jest automatycznie unikatowe?",
+                options: ["Tak, w każdej konfiguracji","Nie, unikatowość wymaga odpowiedniej konfiguracji","Tak, ale tylko przy relacji Lookup","Nie, ponieważ nie może być używane do dopasowania"],
+                correct: 1
+            },
+            {
+                question: "Co daje pole External ID?",
+                options: ["Automatyczne nadanie uprawnień administratora","Wymuszenie relacji Master-Detail","Możliwość identyfikowania lub dopasowania rekordu kluczem zewnętrznego systemu","Zastąpienie wszystkich rekordów przez kopie"],
+                correct: 2
+            },
+            {
+                question: "Czym różni się Lookup od Master-Detail?",
+                options: ["Lookup zawsze kasuje rekord nadrzędny","Master-Detail nie łączy rekordów","Lookup służy tylko do raportów","Lookup pozwala rekordom istnieć niezależniej, Master-Detail wiąże rekord podrzędny z nadrzędnym"],
+                correct: 3
+            },
+            {
+                question: "Jaki jest skutek silniejszego powiązania Master-Detail?",
+                options: ["Dostęp do rekordu podrzędnego może zależeć od rekordu nadrzędnego","Rekord podrzędny nie ma pól","Relacja staje się tekstem","Rekord nadrzędny przestaje mieć Id"],
                 correct: 0
             },
             {
-                question: "Czego powinien unikać komentarz?",
-                options: [
-                    "Opisywania dokładnie tego, co już jasno wynika z czytelnego kodu",
-                    "Wyjaśniania przyczyny nietypowej decyzji",
-                    "Przekazywania istotnej informacji technicznej",
-                    "Informowania o kontekście projektu"
-                ],
+                question: "Dla jakiej relacji dostępny jest standardowy Roll-Up Summary Field?",
+                options: ["Każdej relacji Lookup bez ograniczeń","Master-Detail","Relacji między Org-ami","Relacji w pliku JavaScript"],
+                correct: 1
+            },
+            {
+                question: "Która operacja jest możliwa w Roll-Up Summary?",
+                options: ["Wysłanie wiadomości do komponentu","Utworzenie klasy Apex","Zliczenie rekordów podrzędnych","Zmiana uprawnień profilu"],
+                correct: 2
+            },
+            {
+                question: "Co robi Formula Field?",
+                options: ["Przechowuje wartość ręcznie wpisywaną jako niezależne źródło","Tworzy nowy obiekt","Uruchamia kod w przeglądarce","Wylicza wartość na podstawie innych pól lub dostępnych danych"],
+                correct: 3
+            },
+            {
+                question: "Kiedy używa się Validation Rule?",
+                options: ["Aby zablokować zapis, gdy warunek biznesowy nie jest spełniony","Aby agregować rekordy podrzędne","Aby sortować wyniki raportu","Aby opublikować zdarzenie platformowe"],
                 correct: 0
             },
             {
-                question: "Dlaczego nie należy pozostawiać zakomentowanego starego kodu?",
-                options: [
-                    "Szybko się dezaktualizuje i utrudnia czytanie aktualnego kodu",
-                    "Zawsze automatycznie zmienia wynik programu",
-                    "Uniemożliwia uruchomienie systemu kontroli wersji",
-                    "Powoduje, że wszystkie testy są pomijane"
-                ],
+                question: "Czym różnią się Matching Rule i Duplicate Rule?",
+                options: ["Matching Rule blokuje zapis, Duplicate Rule definiuje pola","Matching Rule określa dopasowanie, Duplicate Rule reakcję na duplikat","Obie służą wyłącznie do raportowania","Duplicate Rule tworzy External ID"],
+                correct: 1
+            },
+            {
+                question: "Co zapewnia typ pola Auto Number?",
+                options: ["Wartość wyliczaną z formuły użytkownika","Relację do obiektu zewnętrznego","Automatycznie nadawaną wartość numeru rekordu","Uprawnienia do edycji"],
+                correct: 2
+            },
+            {
+                question: "Czym jest External Lookup?",
+                options: ["Bezpośrednim dostępem do dowolnej tabeli SQL","Kopią rekordu w Salesforce","Typem pola tekstowego bez relacji","Relacją z rekordem udostępnionym przez skonfigurowany obiekt zewnętrzny"],
+                correct: 3
+            },
+            {
+                question: "Co należy rozważyć przed utworzeniem własnego obiektu?",
+                options: ["Czy standardowy obiekt już odpowiada wymaganiu","Czy każdy atrybut stanie się osobnym Org-iem","Czy da się pominąć uprawnienia","Czy rekordy będą przechowywane w klasie Apex"],
                 correct: 0
             },
             {
-                question: "Co może oznaczać argument typu boolean w funkcji, np. drukuj(artykul, true)?",
-                options: [
-                    "Funkcja może wykonywać różne czynności zależnie od wartości argumentu, więc warto rozważyć osobne funkcje",
-                    "Funkcja nie ma żadnych argumentów",
-                    "Funkcja zawsze wykonuje tylko jedną operację",
-                    "Wartość boolean jest równoważna nazwanej stałej"
-                ],
-                correct: 0
+                question: "Jakie pytanie odpowiada perspektywa pola w modelu danych?",
+                options: ["Który użytkownik jest najwyżej w hierarchii?","Jaki typ wartości i jakie reguły ma pojedyncza właściwość rekordu?","Jak dashboard odświeża wykres?","Który bundle ładuje klasę?"],
+                correct: 1
             },
-            {
-                question: "Dlaczego nadmierna liczba argumentów funkcji jest niekorzystna?",
-                options: [
-                    "Utrudnia zrozumienie, testowanie i prawidłowe wywołanie funkcji",
-                    "Uniemożliwia używanie zmiennych lokalnych",
-                    "Zawsze powoduje błąd kompilacji",
-                    "Automatycznie tworzy martwy kod"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jaka jest zalecana rola wyniku funkcji zamiast argumentu wyjściowego?",
-                options: [
-                    "Zwykle funkcja powinna zwracać wynik jako swoją wartość",
-                    "Funkcja powinna zapisywać wynik w dowolnej zmiennej globalnej",
-                    "Wynik powinien być przekazywany przez komentarz",
-                    "Funkcja nie powinna zwracać żadnej wartości"
-                ],
-                correct: 0
-            },
-            {
-                question: "Czym jest martwa funkcja?",
-                options: [
-                    "Definicją, do której nie ma żadnego wywołania",
-                    "Funkcją, która zwraca wartość logiczną",
-                    "Funkcją testowaną automatycznie",
-                    "Funkcją, która zawiera jeden argument"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co powinno być główną zasadą budowy funkcji według notatki?",
-                options: [
-                    "Funkcja powinna wykonywać jedną logiczną operację i składać się z jasnych części",
-                    "Funkcja powinna łączyć jak najwięcej niezależnych zadań",
-                    "Funkcja powinna mieć jak najwięcej argumentów",
-                    "Funkcja powinna ukrywać wszystkie warunki brzegowe"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jak należy traktować martwy kod, taki jak nieosiągalna gałąź lub nieużywany import?",
-                options: [
-                    "Usunąć go, ponieważ utrudnia analizę i może się dezaktualizować",
-                    "Zostawić go jako dokumentację zamiast komentarzy",
-                    "Powielić go w innych modułach",
-                    "Przenieść go do pliku konfiguracyjnego"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jakie przypadki warto uwzględniać podczas testowania warunków granicznych?",
-                options: [
-                    "Zero, pustą wartość, pierwszy i ostatni element oraz maksymalną dopuszczalną wartość",
-                    "Wyłącznie typowe wartości ze środka zakresu",
-                    "Tylko wartości wygenerowane automatycznie",
-                    "Wyłącznie poprawne przypadki bez granic"
-                ],
-                correct: 0
-            },
-            {
-                question: "Dlaczego warto stosować nazwane stałe zamiast surowych liczb w kodzie?",
-                options: [
-                    "Nazwa wyjaśnia znaczenie wartości i pozwala zmieniać ją w jednym miejscu",
-                    "Stałe automatycznie tworzą testy",
-                    "Surowe liczby są nieczytelne dla kompilatora",
-                    "Stałe eliminują potrzebę obsługi warunków"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co zaleca notatka w przypadku rozbudowanego łańcucha if-else lub switch-case?",
-                options: [
-                    "Rozważyć polimorfizm i odpowiednie metody w klasach pochodnych",
-                    "Zamienić wszystkie warunki na komentarze",
-                    "Przenieść wszystkie przypadki do jednej globalnej zmiennej",
-                    "Usunąć obsługę wariantów"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jak można zwiększyć czytelność złożonego warunku?",
-                options: [
-                    "Przenieść go do funkcji, której nazwa opisuje znaczenie decyzji",
-                    "Zastąpić go nieopisaną liczbą",
-                    "Powtórzyć go w wielu miejscach",
-                    "Ukryć go w komentarzu"
-                ],
-                correct: 0
-            },
-            {
-                question: "Czego należy unikać, umieszczając dane konfiguracyjne?",
-                options: [
-                    "Ukrywania wartości domyślnych i stałych konfiguracyjnych w funkcjach niskiego poziomu",
-                    "Przekazywania konfiguracji z warstwy wyższego poziomu",
-                    "Używania nazw opisujących konfigurację",
-                    "Trzymania konfiguracji na wysokim poziomie abstrakcji"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "TDD i testy jednostkowe",
+        name: "Apex — język i kontekst",
         questions: [
             {
-                question: "Co sprawdza test jednostkowy?",
-                options: [
-                    "Poprawność działania pojedynczego elementu programu, np. metody lub małego komponentu",
-                    "Wyłącznie wygląd całej aplikacji",
-                    "Tylko komunikację z użytkownikiem końcowym",
-                    "Zgodność dokumentacji z wymaganiami prawnymi"
-                ],
+                question: "Czym jest Apex?",
+                options: ["Językiem zapytań przeglądarki","Typem pola w Salesforce","Obiektowym językiem programowania wykonywanym na platformie Salesforce","Frameworkiem do stylowania CSS"],
+                correct: 2
+            },
+            {
+                question: "Do czego najczęściej służy Apex?",
+                options: ["Do tworzenia folderów raportów","Do przechowywania metadanych w HTML","Do zastępowania wszystkich Flow","Do logiki serwerowej, gdy konfiguracja platformy nie wystarcza"],
+                correct: 3
+            },
+            {
+                question: "Który typ reprezentuje rekord obiektu Salesforce w Apex?",
+                options: ["sObject","Map","Datetime","Aura"],
                 correct: 0
             },
             {
-                question: "Jaka jest właściwa kolejność cyklu TDD?",
-                options: [
-                    "Red, Green, Refactor",
-                    "Green, Deploy, Red",
-                    "Refactor, Merge, Build",
-                    "Test, Commit, Ignore"
-                ],
+                question: "Który typ kolekcji zachowuje kolejność i może zawierać powtórzenia?",
+                options: ["Set","List","Map","Id"],
+                correct: 1
+            },
+            {
+                question: "Która kolekcja przechowuje unikalne elementy bez gwarancji kolejności?",
+                options: ["List","Map","Set","sObject"],
+                correct: 2
+            },
+            {
+                question: "Do czego służy Map w Apex?",
+                options: ["Do przechowywania wyłącznie unikalnych rekordów bez kluczy","Do tworzenia relacji Master-Detail","Do formatowania dat","Do przechowywania par klucz-wartość"],
+                correct: 3
+            },
+            {
+                question: "Co zwraca keySet() dla Map?",
+                options: ["Zbiór kluczy mapy","Wszystkie rekordy z bazy","Wartość dla wskazanego klucza","Listę błędów DML"],
                 correct: 0
             },
             {
-                question: "Co oznacza etap Red w cyklu TDD?",
-                options: [
-                    "Test nie przechodzi, ponieważ wymagana funkcjonalność nie jest jeszcze zaimplementowana",
-                    "Kod produkcyjny został już wdrożony",
-                    "Test został usunięty",
-                    "Wszystkie testy są pomijane"
-                ],
+                question: "Czym różnią się Date i Datetime?",
+                options: ["Date zawiera strefę, Datetime nie","Date nie zawiera godziny, Datetime opisuje konkretny moment","Datetime przechowuje tylko rok","Nie różnią się"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza static dla pola Apex?",
+                options: ["Pole jest trwałą wartością globalną Org-u","Pole jest widoczne wyłącznie w HTML","Pole należy do klasy i współdzieli stan w obrębie kontekstu wykonania","Pole zawsze zapisuje się do bazy"],
+                correct: 2
+            },
+            {
+                question: "Jak długo należy zakładać, że istnieje stan static?",
+                options: ["Przez cały czas życia Org-u","Do momentu usunięcia użytkownika","Na zawsze po wdrożeniu klasy","W obrębie danego kontekstu wykonania"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza null dla zmiennej referencyjnej?",
+                options: ["Nie wskazuje aktualnie żadnego obiektu","Zawiera pusty rekord z Id","Zawiera zawsze zero","Jest równoważne false"],
                 correct: 0
             },
             {
-                question: "Ile kodu produkcyjnego należy napisać na etapie Green?",
-                options: [
-                    "Tylko tyle, ile potrzeba, aby bieżący test przeszedł",
-                    "Cały moduł i wszystkie przyszłe funkcje",
-                    "Wyłącznie kod służący do konfiguracji środowiska",
-                    "Żadnego kodu, nawet jeśli test nie przechodzi"
-                ],
+                question: "Co może się stać przy wywołaniu metody na null?",
+                options: ["Rekord zostanie automatycznie utworzony","Może wystąpić błąd wykonania","Salesforce nada wartość domyślną","Metoda wykona się w nowym Org-u"],
+                correct: 1
+            },
+            {
+                question: "Ile klas bazowych może rozszerzać klasa Apex według materiału?",
+                options: ["Dowolnie wiele","Żadnej","Jedną","Dwie, jeśli są abstrakcyjne"],
+                correct: 2
+            },
+            {
+                question: "Ile interfejsów może implementować klasa Apex?",
+                options: ["Dokładnie jeden","Żadnego","Jeden tylko w trybie asynchronicznym","Wiele"],
+                correct: 3
+            },
+            {
+                question: "Co deklaruje interfejs Apex?",
+                options: ["Wymagane operacje, które implementująca klasa musi udostępnić","Pola instancji i domyślne wartości bazy","Gotowy kod każdej implementacji","Zakres widoczności rekordów"],
                 correct: 0
             },
             {
-                question: "Co dzieje się podczas etapu Refactor w TDD?",
-                options: [
-                    "Porządkuje się kod bez zmiany jego funkcjonalności",
-                    "Dodaje się funkcjonalność bez testowania",
-                    "Usuwa się wszystkie wcześniejsze testy",
-                    "Zmienia się wymagania użytkownika"
-                ],
+                question: "Czym różnią się virtual i abstract klasy?",
+                options: ["virtual nie może mieć instancji, abstract zawsze ma","virtual pozwala rozszerzać, abstract wymaga uzupełnienia w podklasie","Są zawsze równoważne","abstract oznacza pole statyczne"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza final dla pola?",
+                options: ["Dostęp ma każdy Org","Pole jest zawsze zapisane w bazie","Po przypisaniu nie można mu przypisać nowej wartości","Podklasa musi nadpisać pole"],
+                correct: 2
+            },
+            {
+                question: "Czym jest przeciążenie metody?",
+                options: ["Nadpisanie metody w podklasie","Metoda bez parametrów","Wywołanie metody asynchronicznie","Kilka metod o tej samej nazwie i różnych listach parametrów"],
+                correct: 3
+            },
+            {
+                question: "Czym różnią się private i protected?",
+                options: ["private ogranicza dostęp do klasy, protected obejmuje też klasy potomne","private jest dostępne w każdym Org-u","protected oznacza publiczne REST API","Nie różnią się"],
                 correct: 0
             },
             {
-                question: "Kiedy według TDD należy napisać test jednostkowy?",
-                options: [
-                    "Przed kodem produkcyjnym realizującym daną funkcjonalność",
-                    "Dopiero po wdrożeniu aplikacji",
-                    "Wyłącznie wtedy, gdy pojawi się błąd na produkcji",
-                    "Po usunięciu implementacji"
-                ],
-                correct: 0
+                question: "Co oznacza global w Apex?",
+                options: ["Dostęp tylko w obrębie jednej metody","Szerszą widoczność, także poza bieżącą organizacją w odpowiednich kontekstach","Wykonanie kodu w tle","Pominięcie wszystkich limitów"],
+                correct: 1
             },
-            {
-                question: "Co oznacza litera F w zasadzie F.I.R.S.T.?",
-                options: [
-                    "Fast — testy powinny być szybkie",
-                    "Flexible — testy powinny zmieniać wynik",
-                    "Final — testy wykonuje się tylko na końcu",
-                    "Full — każdy test musi obejmować cały system"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jaka jest korzyść z niezależnych testów?",
-                options: [
-                    "Można je uruchamiać osobno i w dowolnej kolejności bez kaskady zależnych awarii",
-                    "Nie trzeba w nich sprawdzać wyników",
-                    "Wszystkie testy współdzielą wymagany stan",
-                    "Wynik jednego testu ustala wynik pozostałych"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza Repeatable w F.I.R.S.T.?",
-                options: [
-                    "Test powinien dawać ten sam wynik w różnych środowiskach",
-                    "Test powinien być wykonywany tylko raz",
-                    "Test powinien wymagać konkretnego komputera autora",
-                    "Test powinien zależeć od kolejności pozostałych testów"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co powinna zapewniać właściwość Self-validating?",
-                options: [
-                    "Jednoznaczny wynik pass albo fail bez ręcznej analizy",
-                    "Konieczność porównywania logów ręcznie",
-                    "Automatyczne poprawianie kodu produkcyjnego",
-                    "Uruchomienie testu tylko przez autora"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jaka jest rola asercji w teście?",
-                options: [
-                    "Porównuje wartość oczekiwaną z uzyskaną lub sprawdza inne założenie testu",
-                    "Określa, czy test ma być uruchomiony w danym środowisku",
-                    "Zapisuje commit w repozytorium",
-                    "Zastępuje testowane wywołanie"
-                ],
-                correct: 0
-            },
-            {
-                question: "Czym różni się asumpcja od asercji?",
-                options: [
-                    "Asercja sprawdza poprawność działania, a asumpcja warunek, czy test powinien zostać wykonany",
-                    "Asercja pomija test, a asumpcja zawsze go oblewa",
-                    "Asumpcja sprawdza wyłącznie wartość zwracaną metody",
-                    "Nie ma między nimi różnicy"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co zwykle oznacza niespełnienie asumpcji w JUnit?",
-                options: [
-                    "Test zostaje pominięty, a nie uznany za zwykłą porażkę",
-                    "Cała klasa testowa zostaje usunięta",
-                    "Test zawsze przechodzi",
-                    "Kod produkcyjny jest automatycznie poprawiany"
-                ],
-                correct: 0
-            },
-            {
-                question: "Do czego służy adnotacja @BeforeEach?",
-                options: [
-                    "Oznacza metodę uruchamianą przed każdą metodą testową",
-                    "Oznacza metodę uruchamianą raz po wszystkich testach",
-                    "Oznacza test parametryzowany",
-                    "Pomija test, gdy warunek środowiskowy nie jest spełniony"
-                ],
-                correct: 0
-            },
-            {
-                question: "Kiedy wykonywana jest metoda oznaczona @BeforeAll?",
-                options: [
-                    "Raz przed wszystkimi testami danej klasy",
-                    "Przed każdą asercją",
-                    "Po każdej metodzie testowej",
-                    "Wyłącznie po nieudanym teście"
-                ],
-                correct: 0
-            },
-            {
-                question: "Do czego służy test sparametryzowany?",
-                options: [
-                    "Do wielokrotnego uruchomienia tej samej metody testowej z różnymi wartościami",
-                    "Do sprawdzania wielu aplikacji jednocześnie",
-                    "Do uruchamiania testu tylko dla jednej wartości",
-                    "Do zastępowania asercji konfiguracją"
-                ],
-                correct: 0
-            },
-            {
-                question: "Dlaczego testy powinny uwzględniać przypadki brzegowe?",
-                options: [
-                    "Wiele błędów pojawia się przy zerze, pustych wartościach, granicach zakresu i podobnych sytuacjach",
-                    "Przypadki brzegowe są zawsze jedynymi poprawnymi danymi",
-                    "Dzięki nim nie trzeba testować typowych danych",
-                    "Służą wyłącznie do sprawdzania wyglądu interfejsu"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co pokazuje narzędzie do kontroli pokrycia kodu?",
-                options: [
-                    "Fragmenty kodu wykonane i niewykonane przez testy",
-                    "Czy wszystkie wymagania użytkowników są poprawne",
-                    "Czy każdy commit został wysłany na serwer",
-                    "Czy projekt nie zawiera żadnych błędów"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "Testy integracyjne i funkcjonalne",
+        name: "Apex — DML, SOQL i triggery",
         questions: [
             {
-                question: "Jaki problem wykrywa test integracyjny?",
-                options: [
-                    "Defekty współpracy modułów, komunikacji, interfejsów lub konfiguracji",
-                    "Wyłącznie błąd w pojedynczej instrukcji metody",
-                    "Tylko problemy z czytelnością komentarzy",
-                    "Wyłącznie niezadowolenie użytkownika z koloru przycisku"
-                ],
+                question: "Do czego służy DML w Apex?",
+                options: ["Do wyszukiwania tekstu w wielu obiektach","Do renderowania komponentów LWC","Do tworzenia, aktualizowania i usuwania rekordów","Do definiowania uprawnień użytkownika"],
+                correct: 2
+            },
+            {
+                question: "Która instrukcja DML tworzy nowy rekord?",
+                options: ["select","query","find","insert"],
+                correct: 3
+            },
+            {
+                question: "Która operacja DML przywraca dostępny rekord z Recycle Bin?",
+                options: ["undelete","restoreAll","recover","reinsert"],
                 correct: 0
             },
             {
-                question: "Czym różni się test integracyjny od jednostkowego?",
-                options: [
-                    "Integracyjny sprawdza współpracę modułów, a jednostkowy pojedynczy element",
-                    "Integracyjny sprawdza tylko pojedynczą metodę, a jednostkowy cały system",
-                    "Nie ma między nimi różnicy",
-                    "Jednostkowy zawsze wymaga działającego serwera WWW"
-                ],
+                question: "Jak działa upsert?",
+                options: ["Zawsze tworzy nowy rekord","Aktualizuje dopasowany rekord albo tworzy nowy","Usuwa rekordy zduplikowane","Pobiera rekordy do listy"],
+                correct: 1
+            },
+            {
+                question: "Na czym może opierać się dopasowanie w upsert?",
+                options: ["Wyłącznie na polu Name","Na nazwie klasy Apex","Na Id lub wskazanym polu External ID","Na kolejności rekordów w liście"],
+                correct: 2
+            },
+            {
+                question: "Kiedy samo utworzenie obiektu Account w pamięci zapisuje go do bazy?",
+                options: ["Zawsze natychmiast","Po przypisaniu pola Name","Po zakończeniu metody","Nie zapisuje; potrzebna jest operacja insert"],
+                correct: 3
+            },
+            {
+                question: "Co zapewnia Database.insert(records, false)?",
+                options: ["Możliwość częściowego powodzenia dla rekordów zbioru","Wyłączenie walidacji dla całej organizacji","Wykonanie zapytania SOQL","Automatyczne cofnięcie udanych zapisów"],
                 correct: 0
             },
             {
-                question: "Na czym polega podejście Top-Down do integracji?",
-                options: [
-                    "Testowanie rozpoczyna się od modułów najwyższego poziomu i przechodzi w dół",
-                    "Testowanie rozpoczyna się od bazy danych i przechodzi ku górze",
-                    "Wszystkie moduły łączy się naraz",
-                    "Testuje się wyłącznie interfejs użytkownika"
-                ],
+                question: "Gdzie odczytuje się szczegóły nieudanego Database.SaveResult?",
+                options: ["Z Trigger.old","Z getErrors() wyniku zapisu","Z keySet()","Z AuraHandledException"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy Database.setSavepoint()?",
+                options: ["Do zatwierdzenia transakcji","Do zachowania stanu static między transakcjami","Do wyznaczenia punktu, do którego można wycofać zmiany transakcji","Do ograniczenia zapytania SOQL"],
+                correct: 2
+            },
+            {
+                question: "Co robi Database.rollback(savepoint)?",
+                options: ["Cofa dowolną wcześniej zatwierdzoną transakcję","Omija reguły walidacyjne","Usuwa rekord z Recycle Bin na stałe","Wycofuje niezakończone zmiany do punktu zapisu w transakcji"],
+                correct: 3
+            },
+            {
+                question: "Do czego służy SOQL?",
+                options: ["Do pobierania rekordów Salesforce i wskazanych pól","Do modyfikowania CSS komponentu","Do wyszukiwania tekstu w dowolnym pliku","Do konfiguracji użytkowników"],
                 correct: 0
             },
             {
-                question: "Czym jest stub w testowaniu Top-Down?",
-                options: [
-                    "Prostą implementacją udającą moduł niższego poziomu, który jeszcze nie jest gotowy",
-                    "Raportem z końcowego wdrożenia",
-                    "Poleceniem do scalania gałęzi",
-                    "Testem mierzącym pokrycie kodu"
-                ],
+                question: "Do czego służy SOSL?",
+                options: ["Do aktualizacji jednego wskazanego pola","Do wyszukiwania tekstu w rekordach różnych obiektów","Do tworzenia obiektów niestandardowych","Do sortowania raportów"],
+                correct: 1
+            },
+            {
+                question: "Który wybór poprawnie odróżnia SOQL i SOSL?",
+                options: ["SOQL służy do zapisu, SOSL do usuwania","SOQL działa tylko w LWC, SOSL tylko w Flow","SOQL wybiera rekordy według obiektu i pól, SOSL wyszukuje tekst w wielu obiektach","To dwie nazwy tej samej składni"],
+                correct: 2
+            },
+            {
+                question: "Jak obsłużyć zapytanie SOQL, które może zwrócić wiele rekordów?",
+                options: ["Przypisać wynik do pojedynczego Id","Użyć pola static","Zwrócić wynik jako CSS","Przypisać wynik do List"],
+                correct: 3
+            },
+            {
+                question: "Dlaczego trzeba sprawdzić, czy lista wyników SOQL jest pusta?",
+                options: ["Zapytanie może zwrócić zero rekordów","SOQL zawsze zwraca jeden rekord","Pusta lista oznacza błąd składni","Platforma usuwa pustą listę automatycznie"],
                 correct: 0
             },
             {
-                question: "Na czym polega podejście Bottom-Up?",
-                options: [
-                    "Rozpoczyna się od najniższych komponentów i stopniowo łączy je z wyższymi warstwami",
-                    "Rozpoczyna się od całego systemu bez testowania komponentów",
-                    "Testuje się tylko wymagania biznesowe",
-                    "Najpierw testuje się wyłącznie interfejs użytkownika"
-                ],
+                question: "Co umożliwia bind variable w SOQL?",
+                options: ["Pominięcie uprawnień do obiektu","Przekazanie wartości bez ręcznego składania jej w tekst zapytania","Zamianę SOQL na SOSL","Zapisanie wyniku jako metadanych"],
+                correct: 1
+            },
+            {
+                question: "Jakie ryzyko wiąże się ze składaniem zapytania SOQL z nieoczyszczonego tekstu użytkownika?",
+                options: ["Liczbę pól obiektu","Widoczność komponentu na stronie","Ryzyko błędów formatowania i wstrzyknięcia zapytania","Dostępność sandboxa"],
+                correct: 2
+            },
+            {
+                question: "Co robi klauzula WHERE w SOQL?",
+                options: ["Definiuje kolejność pól w obiekcie","Tworzy nową relację","Aktualizuje rekordy","Ogranicza zwracane rekordy warunkiem"],
+                correct: 3
+            },
+            {
+                question: "Do czego służy agregacja w SOQL?",
+                options: ["Do podsumowania wartości, np. sumy lub liczby rekordów","Do aktualizowania CSS","Do nadawania uprawnień","Do wywoływania Flow"],
                 correct: 0
             },
             {
-                question: "Jakie jest główne ryzyko podejścia Big-Bang?",
-                options: [
-                    "Błędy ujawniają się późno i trudniej ustalić ich przyczynę",
-                    "Nie można przetestować naturalnego przepływu całego systemu",
-                    "Wymaga użycia stubów w każdym module",
-                    "Nie pozwala połączyć więcej niż dwóch modułów"
-                ],
+                question: "Co zapewnia FOR UPDATE w zapytaniu SOQL?",
+                options: ["Zapisuje wyniki do pliku","Blokuje znalezione rekordy do edycji w bieżącej transakcji","Aktualizuje wszystkie pola","Tworzy punkt zapisu"],
+                correct: 1
+            },
+            {
+                question: "Kiedy uruchamia się Apex Trigger?",
+                options: ["Wyłącznie po kliknięciu komponentu LWC","Tylko podczas ręcznego wdrożenia","W odpowiedzi na zdarzenia dotyczące rekordów","Po każdym odświeżeniu dashboardu"],
+                correct: 2
+            },
+            {
+                question: "Kiedy przydaje się trigger before insert?",
+                options: ["Gdy trzeba wysłać raport po zapisie","Gdy trzeba pobrać plik CSS","Gdy należy usunąć użytkownika","Gdy trzeba sprawdzić lub zmienić dane przed zapisem"],
+                correct: 3
+            },
+            {
+                question: "Co zwykle umożliwia trigger after insert?",
+                options: ["Reakcję po utworzeniu rekordu, np. aktualizację powiązanych danych","Edycję danych przed ich walidacją","Pominięcie transakcji","Zamianę rekordu na metadane"],
                 correct: 0
             },
             {
-                question: "Dlaczego notatka zaleca zwykle integrację inkrementalną zamiast Big-Bang?",
-                options: [
-                    "Umożliwia wcześniejsze wykrywanie usterek i łatwiejsze wskazanie ich miejsca",
-                    "Eliminuje całkowicie potrzebę testowania",
-                    "Zawsze wymaga mniej modułów",
-                    "Zastępuje wszystkie testy jednostkowe"
-                ],
-                correct: 0
+                question: "Dlaczego trigger powinien obsługiwać kolekcję rekordów?",
+                options: ["Trigger zawsze otrzymuje pustą listę","Operacja zbiorcza może uruchomić go dla wielu rekordów naraz","Apex nie obsługuje pojedynczych rekordów","Każdy rekord ma osobny Org"],
+                correct: 1
             },
             {
-                question: "Co sprawdzają testy funkcjonalne?",
-                options: [
-                    "Zgodność systemu lub jego fragmentu ze zdefiniowanymi wymaganiami funkcjonalnymi",
-                    "Wyłącznie wewnętrzne nazwy zmiennych",
-                    "Tylko szybkość kompilacji",
-                    "Wyłącznie sposób zapisu commitów"
-                ],
-                correct: 0
+                question: "Co robi addError() wywołane dla rekordu w triggerze?",
+                options: ["Przywraca rekord z kosza","Zapisuje ostrzeżenie bez wpływu na zapis","Blokuje zapis wskazanego rekordu","Uruchamia asynchroniczny Flow"],
+                correct: 2
             },
-            {
-                question: "Co charakteryzuje test czarnoskrzynkowy?",
-                options: [
-                    "Tester zna wejścia i oczekiwane wyniki, ale nie musi znać implementacji",
-                    "Tester musi znać wszystkie klasy i instrukcje programu",
-                    "Test sprawdza tylko kod źródłowy bez uruchamiania",
-                    "Test polega na ręcznej zmianie implementacji"
-                ],
-                correct: 0
-            },
-            {
-                question: "Na czym koncentruje się test białoskrzynkowy?",
-                options: [
-                    "Na strukturze systemu, gałęziach kodu, metodach i przepływie wykonania",
-                    "Wyłącznie na specyfikacji bez znajomości kodu",
-                    "Na wyglądzie raportu z testów",
-                    "Na komunikacji użytkownika z zespołem"
-                ],
-                correct: 0
-            },
-            {
-                question: "Jaka jest podstawowa kolejność przygotowania testu funkcjonalnego?",
-                options: [
-                    "Zidentyfikować funkcję, przygotować wejścia, określić wynik, wykonać test i porównać rezultat",
-                    "Najpierw zmienić kod, potem usunąć wymagania i pominąć wynik",
-                    "Zbudować artefakt, wysłać go na produkcję i dopiero wtedy określić dane",
-                    "Napisać komentarz i uznać test za zakończony"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co umożliwia MockMvc w przykładowych testach Spring MVC z notatki?",
-                options: [
-                    "Testowanie warstwy webowej bez pełnego uruchamiania zewnętrznego serwera WWW",
-                    "Automatyczne tworzenie repozytorium Git",
-                    "Zastąpienie wszystkich testów jednostkowych",
-                    "Wysłanie aplikacji bezpośrednio na produkcję"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co sprawdza asercja andExpect(view().name(\"index\")) w przykładzie?",
-                options: [
-                    "Czy żądanie zwróciło widok o nazwie index",
-                    "Czy odpowiedź ma kod HTTP 500",
-                    "Czy aplikacja zapisała commit",
-                    "Czy test został pominięty przez asumpcję"
-                ],
-                correct: 0
-            },
-            {
-                question: "Co oznacza status HTTP 200 OK w przykładzie testu endpointu?",
-                options: [
-                    "Żądanie zostało poprawnie obsłużone",
-                    "Plik nie jest śledzony przez Git",
-                    "Test nie został uruchomiony",
-                    "Wystąpił konflikt integracji"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "Testy dymne, regresji i użyteczności",
+        name: "Lightning Web Components",
         questions: [
             {
-                question: "Jaki jest cel testu dymnego?",
-                options: [
-                    "Szybko sprawdzić podstawowe funkcje i ocenić, czy warto dalej testować wersję",
-                    "Szczegółowo sprawdzić każdy warunek w całym systemie",
-                    "Zastąpić testy integracyjne i jednostkowe",
-                    "Ocenić wyłącznie wygląd dokumentacji"
-                ],
+                question: "Z jakich podstawowych technologii buduje się LWC?",
+                options: ["Apex, SQL i XML wyłącznie","Java, JSP i WAR","Flow, SOSL i CSV","HTML, JavaScript i CSS"],
+                correct: 3
+            },
+            {
+                question: "Jaki element zawiera główny szablon HTML LWC?",
+                options: ["<template>","<layout>","<component>","<view>"],
                 correct: 0
             },
             {
-                question: "Który zestaw czynności pasuje do przykładowego testu dymnego aplikacji sklepowej?",
-                options: [
-                    "Otworzyć stronę, zalogować się, otworzyć produkt, dodać go do koszyka i otworzyć koszyk",
-                    "Sprawdzić wyłącznie jedną prywatną metodę",
-                    "Przeanalizować historię wszystkich commitów",
-                    "Przepisać konfigurację aplikacji"
-                ],
+                question: "Do czego służy plik .html komponentu LWC?",
+                options: ["Do definiowania triggera","Do definiowania widoku i struktury interfejsu","Do konfiguracji roli użytkownika","Do zapisywania wyników SOQL"],
+                correct: 1
+            },
+            {
+                question: "Jaka jest typowa rola pliku .css w LWC?",
+                options: ["Wywoływanie operacji DML","Deklarowanie pól Apex","Stylizowanie komponentu","Konfigurowanie raportów"],
+                correct: 2
+            },
+            {
+                question: "Czym różni się Shadow DOM od Virtual DOM?",
+                options: ["Shadow DOM jest wyłącznie kopią danych Salesforce","Virtual DOM jest natywnym mechanizmem izolacji przeglądarki","Oba pojęcia oznaczają to samo","Shadow DOM kapsułkuje poddrzewo DOM, a Virtual DOM wspiera strategię aktualizacji UI"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza zapis value={name} w szablonie LWC?",
+                options: ["Wartość jest przekazywana z JavaScript do szablonu","Pole name zawsze aktualizuje się dwukierunkowo","Komponent wywołuje Apex synchronicznie","Wartość jest zapisywana do bazy"],
                 correct: 0
             },
             {
-                question: "Czym różni się test racjonalności od testu dymnego?",
-                options: [
-                    "Racjonalności sprawdza konkretną funkcję lub poprawkę, a dymny szerszy zestaw podstawowych funkcji",
-                    "Racjonalności zawsze sprawdza cały system, a dymny tylko jedną linijkę",
-                    "Test dymny wykonuje się wyłącznie po poprawce",
-                    "Nie ma między nimi żadnej różnicy"
-                ],
+                question: "Jak obsłużyć zmianę wartości wpisywanej przez użytkownika w polu LWC?",
+                options: ["Oczekiwać automatycznego dwukierunkowego wiązania","Odczytać zdarzenie wejściowe i zaktualizować stan w JavaScript","Dodać pole do Shadow DOM ręcznie","Wywołać Trigger.new"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy @api w LWC?",
+                options: ["Do subskrypcji na Platform Event","Do definiowania prywatnego pola CSS","Do udostępnienia publicznej właściwości lub metody komponentu","Do wywoływania zapytania SOSL"],
+                correct: 2
+            },
+            {
+                question: "Co powinno zrobić dziecko LWC, gdy chce zmienić stan należący do rodzica?",
+                options: ["Bezpośrednio nadpisać prywatny stan rodzica","Zmienić DOM rodzica bez jego wiedzy","Zapisać wartość do Trigger.old","Zgłosić zamiar zdarzeniem i pozwolić rodzicowi zaktualizować stan"],
+                correct: 3
+            },
+            {
+                question: "Co powinno zawierać zdarzenie dziecka LWC, jeżeli rodzic potrzebuje szczegółów akcji?",
+                options: ["Potrzebne dane przekazane w szczegółach zdarzenia","Hasło użytkownika w nazwie zdarzenia","Cały prywatny stan rodzica","Instrukcję SOQL do wykonania w przeglądarce"],
                 correct: 0
             },
             {
-                question: "Kiedy zwykle wykonuje się test racjonalności?",
-                options: [
-                    "Po zmianie lub naprawie, aby sprawdzić, czy konkretna poprawka działa sensownie",
-                    "Wyłącznie przed napisaniem pierwszego testu jednostkowego",
-                    "Zamiast wszystkich testów po każdym wdrożeniu",
-                    "Tylko po zamknięciu całego projektu"
-                ],
+                question: "Jak opisać typowy przepływ danych między komponentami rodzic-dziecko?",
+                options: ["Właściwości i zdarzenia zawsze płyną tylko w dół","Dane płyną w dół właściwościami, zdarzenia informują w górę","Dziecko bezpośrednio nadpisuje stan rodzica","Dane są współdzielone wyłącznie przez CSS"],
+                correct: 1
+            },
+            {
+                question: "Kiedy Lightning Message Service jest przydatny?",
+                options: ["Gdy komponent zmienia kolor przycisku","Gdy Apex musi wykonać insert","Gdy niezależne komponenty Lightning muszą wymieniać wiadomości","Gdy raport wymaga grupowania"],
+                correct: 2
+            },
+            {
+                question: "Co należy zrobić z subskrypcją LMS przy odłączeniu komponentu?",
+                options: ["Zachować ją na zawsze","Przenieść ją do arkusza CSS","Zamienić ją na rekord Salesforce","Zwolnić ją, aby zakończyć niepotrzebny odbiór wiadomości"],
+                correct: 3
+            },
+            {
+                question: "Do czego służy connectedCallback()?",
+                options: ["Do reakcji na podłączenie komponentu do DOM","Do obsługi zapisu rekordu Apex","Do usuwania pola z obiektu","Do inicjalizacji raportu"],
                 correct: 0
             },
             {
-                question: "Czym jest test regresji?",
-                options: [
-                    "Ponownym uruchomieniem testów po zmianie, aby sprawdzić, czy wcześniejsze działanie nie zostało zepsute",
-                    "Testem uruchamianym tylko przed utworzeniem repozytorium",
-                    "Testem służącym do zmiany wymagań",
-                    "Testem sprawdzającym wyłącznie nowe funkcje"
-                ],
+                question: "Kiedy przydaje się disconnectedCallback()?",
+                options: ["Do przekazania właściwości rodzicowi","Do sprzątania zasobów, np. anulowania subskrypcji","Do tworzenia nowego Org-u","Do definiowania szablonu HTML"],
+                correct: 1
+            },
+            {
+                question: "Co jest celem @wire w LWC?",
+                options: ["Zapisanie pliku CSS do bazy","Utworzenie rekordu bez serwera","Udostępnienie reaktywnych danych z obsługiwanej usługi","Pominięcie cyklu życia komponentu"],
+                correct: 2
+            },
+            {
+                question: "Jak powinna być oznaczona metoda Apex wywoływana przez @wire?",
+                options: ["@future","@isTest","@InvocableVariable","@AuraEnabled(cacheable=true)"],
+                correct: 3
+            },
+            {
+                question: "Jak przekazuje się argumenty do metody Apex z LWC?",
+                options: ["Obiektem, którego nazwy właściwości odpowiadają parametrom metody","Jako tekst SQL doklejony do adresu","Przez globalne pola CSS","Przez Trigger.new"],
                 correct: 0
             },
             {
-                question: "Po jakich zmianach warto wykonywać testy regresji?",
-                options: [
-                    "Po naprawie błędu, ulepszeniu, zmianie konfiguracji lub zmianie środowiska",
-                    "Wyłącznie po zmianie komentarza",
-                    "Tylko przed pierwszym commitem",
-                    "Wyłącznie wtedy, gdy nie zmieniono systemu"
-                ],
+                question: "Kiedy preferować Lightning Data Service?",
+                options: ["Gdy trzeba utworzyć klasę OSGi","Gdy standardowa operacja na rekordzie może być wykonana przez usługę danych","Gdy komponent nie używa danych Salesforce","Gdy trzeba zastąpić wszystkie testy"],
+                correct: 1
+            },
+            {
+                question: "Który adapter LDS odczytuje rekord według Id?",
+                options: ["updateRecord","getObjectInfo","getRecord","createRecord"],
+                correct: 2
+            },
+            {
+                question: "Do czego służy updateRecord z UI API?",
+                options: ["Do pobierania wszystkich obiektów w Org-u","Do tworzenia raportu","Do publikacji zdarzenia LMS","Do aktualizacji rekordu z poziomu komponentu Lightning"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza Promise zwracane przez updateRecord?",
+                options: ["Operacja jest asynchroniczna i jej wynik można obsłużyć","Rekord został zapisany synchronicznie przed wywołaniem","Wartość jest zawsze błędem","LDS nie może odświeżać danych"],
                 correct: 0
             },
             {
-                question: "Co jest zaletą ponownego testowania całej funkcjonalności w regresji?",
-                options: [
-                    "Daje największą pewność, ale jest najmniej ekonomiczne",
-                    "Jest zawsze najszybsze i najtańsze",
-                    "Sprawdza wyłącznie nową linię kodu",
-                    "Nie wymaga żadnych przypadków testowych"
-                ],
+                question: "Dlaczego warto warunkowo renderować dane po sprawdzeniu account.data?",
+                options: ["Aby wyłączyć wszystkie błędy sieciowe","Aby nie odwoływać się do danych przed ich udostępnieniem","Aby ukryć uprawnienia rekordu","Aby wymusić odświeżanie strony"],
+                correct: 1
+            },
+            {
+                question: "Jak poprawnie renderować treść pochodzącą od użytkownika?",
+                options: ["Zawsze jako surowy HTML","Jako kod Apex","Jako bezpiecznie renderowaną wartość, bez niebezpiecznej interpolacji HTML","Wyłącznie w atrybucie style"],
+                correct: 2
+            },
+            {
+                question: "Co należy zrobić przed użyciem pola zwróconego przez Apex?",
+                options: ["Założyć, że każda odpowiedź jest poprawna","Wyłączyć uprawnienia FLS","Wczytać ponownie całą aplikację","Sprawdzić dostępność danych i obsłużyć możliwy błąd"],
+                correct: 3
+            },
+            {
+                question: "Czy samo wdrożenie LWC zawsze dodaje komponent do strony?",
+                options: ["Nie, komponent może wymagać umieszczenia na stronie lub udostępnienia jej użytkownikom","Tak, każda klasa pojawia się na każdej stronie","Nie, bo LWC nie może działać w interfejsie","Tak, jeśli ma plik CSS"],
                 correct: 0
             },
             {
-                question: "Jak testy użyteczności oceniają oprogramowanie?",
-                options: [
-                    "Przez obserwację prawdziwych lub reprezentatywnych użytkowników podczas korzystania z produktu",
-                    "Wyłącznie przez analizę liczby commitów",
-                    "Przez sprawdzenie składni kodu bez udziału użytkowników",
-                    "Przez pomiar wyłącznie czasu kompilacji"
-                ],
-                correct: 0
+                question: "Co ułatwia ponowne użycie komponentu LWC?",
+                options: ["Bezpośredni dostęp do prywatnego stanu rodzica","Jasna odpowiedzialność i stabilny interfejs publiczny","Kopiowanie implementacji w każdym widoku","Zależność od konkretnego układu strony"],
+                correct: 1
             },
             {
-                question: "Co odróżnia inspekcję użyteczności od testów użyteczności?",
-                options: [
-                    "Inspekcję wykonują eksperci bez bezpośredniego angażowania użytkowników",
-                    "Inspekcję zawsze wykonuje wyłącznie użytkownik końcowy",
-                    "Testy użyteczności nie oceniają interfejsu",
-                    "Nie ma między nimi różnicy"
-                ],
-                correct: 0
+                question: "Jak ograniczyć niepotrzebne aktualizacje w interfejsie LWC?",
+                options: ["Tworzyć jak najwięcej elementów DOM","Odświeżać całą stronę po każdej zmianie","Unikać zbędnych zmian stanu i renderowania dużej liczby elementów","Wysyłać te same dane wieloma kanałami"],
+                correct: 2
             },
             {
-                question: "Która metoda została wymieniona jako sposób testowania użyteczności?",
-                options: [
-                    "Testy na korytarzu z udziałem przypadkowych użytkowników",
-                    "Rebase historii gałęzi",
-                    "Testowanie wyłącznie przez kompilator",
-                    "Dodawanie plików do poczekalni"
-                ],
-                correct: 0
+                question: "Dlaczego źródło prawdy dla współdzielonego stanu warto ograniczyć?",
+                options: ["Aby stan był przechowywany w każdym komponencie osobno","Aby wyłączyć komunikację","Aby każda zmiana wymagała restartu Org-u","Łatwiej ustalić, który element odpowiada za aktualizację danych"],
+                correct: 3
             },
             {
-                question: "Co może zrobić zespół po wykryciu błędu w testach regresji?",
-                options: [
-                    "Dodać do zestawu regresji przypadek, który pokrywa ten defekt",
-                    "Usunąć wszystkie testy tego modułu",
-                    "Pominąć ponowne testowanie poprawki",
-                    "Zastąpić testy dokumentacją"
-                ],
+                question: "Co jest ryzykiem przekazywania tych samych danych wieloma kanałami?",
+                options: ["Trudność ustalenia, która wartość jest aktualna","Automatyczne wyłączenie LDS","Utrata wszystkich zdarzeń DOM","Zmiana typu pola Salesforce"],
                 correct: 0
             },
-            {
-                question: "Jaki jest cel testu dymnego na poziomie funkcjonalnym?",
-                options: [
-                    "Sprawdzić wejścia i wyjścia podstawowego przepływu kompletnej aplikacji",
-                    "Sprawdzić każdą ścieżkę wewnętrzną algorytmu",
-                    "Zmierzyć wyłącznie pokrycie kodu",
-                    "Zastąpić testy użyteczności"
-                ],
-                correct: 0
-            }
-        ]
+        ],
     },
     {
-        name: "Zapewnianie jakości i CI/CD",
+        name: "Flow i automatyzacja danych",
         questions: [
             {
-                question: "Czym jest zapewnianie jakości (QA)?",
-                options: [
-                    "Wieloetapowym, zapobiegawczym procesem obejmującym cały proces wytwarzania",
-                    "Wyłącznie końcowym testem gotowego produktu",
-                    "Zamiennikiem zarządzania zmianami",
-                    "Jednym testem uruchamianym przez użytkownika"
-                ],
+                question: "Czym jest Salesforce Flow?",
+                options: ["Językiem programowania zastępującym Apex","Deklaratywnym mechanizmem automatyzacji procesów","Typem relacji między rekordami","Frameworkiem komponentów przeglądarki"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy Flow Builder?",
+                options: ["Do pisania wyłącznie stylów CSS","Do zarządzania instancjami JVM","Do graficznego tworzenia i konfigurowania przepływów","Do eksportowania kodu do SQL"],
+                correct: 2
+            },
+            {
+                question: "Który typ Flow prowadzi użytkownika przez ekrany?",
+                options: ["Autolaunched Flow","Schedule-Triggered Flow","Platform Event-Triggered Flow","Screen Flow"],
+                correct: 3
+            },
+            {
+                question: "Który typ Flow nie wyświetla ekranów i wymaga wywołania przez inny mechanizm?",
+                options: ["Autolaunched Flow","Screen Flow","Dashboard Flow","Record Page Flow"],
                 correct: 0
             },
             {
-                question: "Czym kontrola jakości różni się od zapewniania jakości?",
-                options: [
-                    "Kontrola jakości jest częścią działań sprawdzających wynik, a QA obejmuje szerszy proces",
-                    "Kontrola jakości obejmuje cały proces, a QA tylko jeden test",
-                    "Kontrola jakości dotyczy wyłącznie kodowania",
-                    "Nie ma między nimi żadnej różnicy"
-                ],
+                question: "Kiedy uruchamia się Record-Triggered Flow?",
+                options: ["Wyłącznie według kalendarza","W reakcji na utworzenie lub aktualizację rekordu","Po każdym otwarciu App Launcher","Po wdrożeniu klasy Apex"],
+                correct: 1
+            },
+            {
+                question: "Do czego nadaje się before-save Record-Triggered Flow?",
+                options: ["Do wysyłania powiadomień po zakończeniu transakcji","Do tworzenia dashboardów","Do szybkiej zmiany pól rekordu, który jest właśnie zapisywany","Do wyświetlania formularza w portalu"],
+                correct: 2
+            },
+            {
+                question: "Kiedy wybrać after-save Flow?",
+                options: ["Gdy należy zmienić pole przed zapisem","Gdy nie ma rekordu wyzwalającego","Gdy trzeba zdefiniować rolę","Gdy dalsze działanie dotyczy innych rekordów lub powiadomień"],
+                correct: 3
+            },
+            {
+                question: "Jak uruchamia się Schedule-Triggered Flow?",
+                options: ["Według harmonogramu dla rekordów spełniających kryteria","Po odebraniu zdarzenia DOM","Wyłącznie po kliknięciu użytkownika","Przy każdej zmianie klasy Apex"],
                 correct: 0
             },
             {
-                question: "Który zestaw zawiera etapy zapewniania jakości wymienione w notatce?",
-                options: [
-                    "Zbieranie wymagań, projektowanie, kodowanie, zarządzanie zmianami i zamknięcie projektu",
-                    "Kompilacja, publikacja, usunięcie repozytorium i archiwizacja",
-                    "Logowanie, zakup, wysyłka i zwrot",
-                    "Planowanie, rebase, merge i reset"
-                ],
+                question: "Jak uruchamia się Platform Event-Triggered Flow?",
+                options: ["Po kliknięciu przycisku w Screen Flow","Po odebraniu zdarzenia platformowego","Według kolejności pól w formularzu","Po każdym zapisie dashboardu"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy Subflow?",
+                options: ["Do otwarcia podstrony w iframe","Do tworzenia podrekordu automatycznie","Do wywołania innego Flow i ponownego użycia jego logiki","Do zatrzymania wszystkich triggerów"],
+                correct: 2
+            },
+            {
+                question: "Co robi element Get Records?",
+                options: ["Tworzy nowy rekord","Usuwa kolekcję z pamięci","Wyświetla formularz użytkownikowi","Wyszukuje rekordy według określonych kryteriów"],
+                correct: 3
+            },
+            {
+                question: "Który element Flow rozgałęzia ścieżkę na podstawie warunków?",
+                options: ["Decision","Assignment","Get Records","Screen"],
                 correct: 0
             },
             {
-                question: "Czym jest Continuous Integration (CI)?",
-                options: [
-                    "Praktyką regularnego i częstego integrowania zmian z głównym repozytorium",
-                    "Ręcznym wdrażaniem każdej zmiany bez budowania",
-                    "Procesem tworzenia wyłącznie testów funkcjonalnych",
-                    "Jednorazowym połączeniem wszystkich modułów na końcu projektu"
-                ],
+                question: "Do czego służy Assignment?",
+                options: ["Do wyszukiwania rekordów w bazie","Do przypisania wartości do zmiennej lub pola rekordu","Do uruchomienia harmonogramu","Do obsługi CSS"],
+                correct: 1
+            },
+            {
+                question: "Jak działa element Loop?",
+                options: ["Sortuje rekordy w bazie bez pobierania","Wywołuje Flow tylko raz","Przetwarza kolejno elementy kolekcji","Łączy dwa Org-i"],
+                correct: 2
+            },
+            {
+                question: "Czym różnią się Collection Filter i Get Records?",
+                options: ["Get Records filtruje tylko HTML","Filter zapisuje rekordy, Get Records je usuwa","To te same elementy","Filter wybiera elementy z kolekcji już dostępnej w pamięci, Get Records pobiera rekordy"],
+                correct: 3
+            },
+            {
+                question: "Co robi Fault Connector?",
+                options: ["Prowadzi do zaplanowanej ścieżki obsługi błędu","Gwarantuje, że błąd nie wystąpi","Cofa każdą zatwierdzoną transakcję","Zastępuje wszystkie Decision"],
                 correct: 0
             },
             {
-                question: "Co może uruchomić typowy proces CI po zmianie?",
-                options: [
-                    "Pobranie kodu, budowanie projektu, uruchomienie testów i wygenerowanie raportu",
-                    "Wyłącznie ręczną edycję dokumentacji",
-                    "Usunięcie lokalnej historii projektu",
-                    "Automatyczne wyłączenie wszystkich testów"
-                ],
+                question: "Czy zmienna Flow jest trwałym zapisem danych?",
+                options: ["Tak, każda zmienna jest automatycznie rekordem","Nie, jej wartość należy do wykonania Flow, chyba że zapisze się ją do rekordu","Tak, jest globalna dla Org-u","Nie, zmienne mogą być tylko stałymi"],
+                correct: 1
+            },
+            {
+                question: "Czym różnią się zasoby Variable i Constant?",
+                options: ["Constant przechowuje rekordy, Variable tylko tekst","Variable jest trwała, Constant jest tymczasowa","Variable może się zmieniać, Constant przechowuje niezmienną wartość w trakcie Flow","Nie różnią się"],
+                correct: 2
+            },
+            {
+                question: "Kiedy Flow i Apex mogą współpracować?",
+                options: ["Wyłącznie gdy oba są w osobnych Org-ach","Nigdy, bo są wzajemnie wykluczające","Tylko podczas edycji CSS","Flow może wywołać kod Apex, gdy proces wymaga takiej logiki"],
+                correct: 3
+            },
+            {
+                question: "Dlaczego należy pobierać w Flow tylko potrzebne rekordy i pola?",
+                options: ["Aby ograniczyć zbędne przetwarzanie i uwzględnić limity platformy","Aby ominąć bezpieczeństwo Salesforce","Aby wymusić zapis każdej zmiennej","Aby wyłączyć wszystkie błędy"],
+                correct: 0
+            },
+        ],
+    },
+    {
+        name: "Raportowanie, CRM Analytics i AI",
+        questions: [
+            {
+                question: "Czym jest raport Salesforce?",
+                options: ["Pojedynczym rekordem bez kryteriów","Zapisanym artefaktem określającym źródło, filtry i sposób prezentacji danych","Zawsze wykresem bez tabeli","Kluczem do dostępu do Org-u"],
+                correct: 1
+            },
+            {
+                question: "Co określa Report Type?",
+                options: ["Kolor każdego wykresu","Poziom sesji użytkownika","Dostępne źródłowe obiekty, pola i zakres rekordów raportu","Kolejność wykonywania triggerów"],
+                correct: 2
+            },
+            {
+                question: "Czym różni się filtr raportu od grupowania?",
+                options: ["Filtr zmienia kolejność, grupowanie usuwa rekordy","Filtr tworzy pola, grupowanie ustala uprawnienia","Nie ma różnicy","Filtr wybiera rekordy, grupowanie dzieli wybrane rekordy na kategorie"],
+                correct: 3
+            },
+            {
+                question: "Który układ raportu grupuje dane jednocześnie według wierszy i kolumn?",
+                options: ["Matrix","Tabular","Summary","Joined"],
                 correct: 0
             },
             {
-                question: "Jaka powinna być automatyzacja budowania w praktyce CI?",
-                options: [
-                    "Szybka, łatwa, możliwa do uruchomienia jedną komendą i zdarzeniem, np. commitem",
-                    "Zależna od długiej, ręcznej listy kroków",
-                    "Dostępna wyłącznie na komputerze autora",
-                    "Oddzielona od repozytorium i testów"
-                ],
+                question: "Który układ raportu przedstawia płaską listę bez grupowania?",
+                options: ["Matrix","Tabular","Joined","Summary"],
+                correct: 1
+            },
+            {
+                question: "Co umożliwia Custom Report Type?",
+                options: ["Zmianę poziomu FLS użytkownika","Tworzenie Apex Triggera","Zdefiniowanie obiektu głównego, powiązanych obiektów i dostępnych pól","Ustawienie harmonogramu Flow"],
+                correct: 2
+            },
+            {
+                question: "Czy dostęp do folderu raportu automatycznie przyznaje dostęp do wszystkich jego danych?",
+                options: ["Tak, folder zawsze omija FLS","Tak, jeśli raport jest publiczny","Nie, foldery nie przechowują raportów","Nie, dostęp do rekordów i pól zależy także od uprawnień użytkownika"],
+                correct: 3
+            },
+            {
+                question: "Do czego służy Historical Trending?",
+                options: ["Do porównywania historii wybranych pól w czasie","Do zapisywania całej bazy w pliku","Do aktualizacji rekordów przez Flow","Do wykrywania błędów składni"],
                 correct: 0
             },
             {
-                question: "Dlaczego naprawa błędu w CI powinna mieć test, który potrafi go wywołać?",
-                options: [
-                    "Aby wykryć ponowne pojawienie się tego samego błędu",
-                    "Aby uniknąć uruchamiania jakichkolwiek innych testów",
-                    "Aby test zastąpił poprawkę w kodzie",
-                    "Aby każda poprawka wymagała nowego repozytorium"
-                ],
+                question: "Jak Reporting Snapshot zapisuje dane?",
+                options: ["Zmienia dane źródłowe raportu","Zapisuje wyniki raportu jako rekordy w obiekcie docelowym","Dodaje wersję do Salesforce Id","Zamienia wszystkie rekordy w dashboard"],
+                correct: 1
+            },
+            {
+                question: "Jaka jest różnica między Historical Trending a Reporting Snapshot?",
+                options: ["Pierwszy służy tylko do tworzenia wykresu, drugi do profili","Oba są identycznym mechanizmem","Pierwszy śledzi wybrane pola, drugi zapisuje wyniki raportu do obiektu","Snapshot przechowuje wyłącznie metadane"],
+                correct: 2
+            },
+            {
+                question: "Z czego korzystają komponenty dashboardu jako źródła danych?",
+                options: ["Z plików CSS","Z profili użytkowników","Z historii commitów","Z raportów Salesforce"],
+                correct: 3
+            },
+            {
+                question: "Co określa Running User dashboardu?",
+                options: ["Kontekst uprawnień używany do generowania danych dashboardu","Osobę, która edytowała jego kolory","Właściciela raportu źródłowego","Użytkownika tworzącego Salesforce Id"],
                 correct: 0
             },
             {
-                question: "Co dodaje Continuous Delivery do CI?",
-                options: [
-                    "Przygotowanie przetestowanego artefaktu gotowego do wdrożenia, które zwykle wymaga osobnej decyzji lub operacji",
-                    "Automatyczne wdrożenie każdej zmiany na produkcję bez zatwierdzenia",
-                    "Wyłącznie lokalne testy bez generowania artefaktu",
-                    "Ręczne pobieranie plików przez użytkownika"
-                ],
+                question: "Jak działa Dynamic Dashboard?",
+                options: ["Zawsze używa jednego stałego administratora","Pokazuje dane w kontekście aktualnie przeglądającego użytkownika","Nie korzysta z raportów","Zawsze odświeża się według harmonogramu"],
+                correct: 1
+            },
+            {
+                question: "Co robi filtr dashboardu?",
+                options: ["Zmienia konfigurację OWD","Dodaje rekord do obiektu","Pozwala interaktywnie zawęzić dane prezentowane przez obsługujące go komponenty","Ustala pola w Report Type"],
+                correct: 2
+            },
+            {
+                question: "Czym jest Dataset w CRM Analytics?",
+                options: ["Typ profilu użytkownika","Zestaw stylów LWC","Pojedynczy komponent dashboardu","Przygotowany zbiór danych do eksploracji i analizy"],
+                correct: 3
+            },
+            {
+                question: "Czym różnią się Dimension i Measure w analizie?",
+                options: ["Dimension dzieli dane, Measure jest wartością mierzoną lub agregowaną","Dimension jest liczbą, Measure zawsze nazwą","Dimension to wykres, Measure to raport","Nie różnią się"],
                 correct: 0
             },
             {
-                question: "Co charakteryzuje Continuous Deployment?",
-                options: [
-                    "Artefakt jest automatycznie wdrażany po przejściu procesu",
-                    "Artefakt jest tylko gotowy do wdrożenia i zawsze czeka na ręczną decyzję",
-                    "Zmiany nie są budowane ani testowane",
-                    "Wdrożenie odbywa się przed integracją"
-                ],
+                question: "Do czego służy Lens w CRM Analytics?",
+                options: ["Do zarządzania uprawnieniami","Do interaktywnej eksploracji datasetu","Do uruchamiania Apex Triggerów","Do zapisywania pól w obiekcie"],
+                correct: 1
+            },
+            {
+                question: "Jaką rolę pełni Recipe w CRM Analytics?",
+                options: ["Przyznaje dostęp do rekordów","Tworzy niestandardowe elementy HTML","Wizualnie przygotowuje i przekształca dane","Uruchamia kod asynchroniczny"],
+                correct: 2
+            },
+            {
+                question: "Co oznacza Outcome Variable w modelu nadzorowanym?",
+                options: ["Każdą cechę wejściową","Zbiór raportów","Metrykę dashboardu","Wynik, który model ma przewidywać"],
+                correct: 3
+            },
+            {
+                question: "Dlaczego wynik modelu predykcyjnego nie jest pewnością co do przyszłości?",
+                options: ["Model opisuje wzorce z danych, a korelacja nie dowodzi przyczynowości","Model zawsze używa wyłącznie danych przyszłych","Prediction jest identyczna z rekordem","Model nie jest oceniany przed wdrożeniem"],
+                correct: 0
+            },
+        ],
+    },
+    {
+        name: "Bezpieczeństwo i wielodostępność",
+        questions: [
+            {
+                question: "Co określa licencja użytkownika?",
+                options: ["Dostęp do każdego rekordu","Maksymalny zakres funkcji i typów dostępu","Kolejność wykonywania Flow","Nazwa profilu"],
+                correct: 1
+            },
+            {
+                question: "Jaki jest typowy zakres profilu Salesforce?",
+                options: ["Hierarchia właścicieli rekordów","Wyłącznie widoczność dashboardów","Podstawowy zestaw uprawnień użytkownika","Lista danych w Data Cloud"],
+                correct: 2
+            },
+            {
+                question: "Do czego służy Permission Set Group?",
+                options: ["Do tworzenia relacji między obiektami","Do nadania licencji wszystkim użytkownikom","Do określenia struktury raportu","Do grupowania zestawów uprawnień potrzebnych danej funkcji"],
+                correct: 3
+            },
+            {
+                question: "Czy przyznanie dostępu do obiektu oznacza dostęp do wszystkich jego rekordów?",
+                options: ["Nie, dostęp do poszczególnych rekordów jest kontrolowany osobno","Tak, CRUD zawsze znosi ograniczenia rekordowe","Tak, jeśli użytkownik ma profil","Nie, ponieważ CRUD dotyczy tylko pól"],
                 correct: 0
             },
             {
-                question: "Które stwierdzenie o CI, Continuous Delivery i Continuous Deployment jest prawdziwe?",
-                options: [
-                    "CI samo w sobie nie oznacza automatycznego wdrożenia, a Continuous Deployment automatyzuje wdrażanie",
-                    "CI zawsze wdraża każdą zmianę na produkcję",
-                    "Continuous Delivery oznacza, że testy nie są uruchamiane",
-                    "Continuous Deployment jest możliwe bez CI i bez gotowego artefaktu"
-                ],
+                question: "Na jakie pytanie odpowiada CRUD?",
+                options: ["Które konkretne rekordy widzi?","Czy użytkownik może wykonać operację na typie obiektu?","Które pola może odczytać?","Który dashboard otwiera?"],
+                correct: 1
+            },
+            {
+                question: "Na jakie pytanie odpowiada FLS?",
+                options: ["Czy użytkownik może zalogować się do Org-u?","Które rekordy są w koszu?","Które pola użytkownik może odczytać lub edytować?","Czy aplikacja jest SaaS?"],
+                correct: 2
+            },
+            {
+                question: "Co określa OWD?",
+                options: ["Dostępność metod Apex","Układ pól w raporcie","Sposób renderowania LWC","Bazowy poziom dostępu do rekordów w organizacji"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza OWD Private?",
+                options: ["Dostęp do rekordu jest domyślnie ograniczony, z wyjątkami przez udostępnianie","Każdy użytkownik może edytować wszystkie rekordy","Rekord jest ukryty także przed właścicielem","Pola obiektu są automatycznie szyfrowane"],
                 correct: 0
-            }
-        ]
-    }
+            },
+            {
+                question: "Jaki jest typowy skutek Sharing Rule?",
+                options: ["Odbiera dostęp nadany przez OWD","Rozszerza dostęp do rekordów wybranej grupie","Zmienia uprawnienia CRUD","Ukrywa pole na stronie"],
+                correct: 1
+            },
+            {
+                question: "Czy ukrycie pola w Page Layout zabezpiecza je przed odczytem przez API?",
+                options: ["Tak, Page Layout jest jedynym mechanizmem bezpieczeństwa","Tak, ale wyłącznie w Sandbox","Nie, do ochrony pola służy FLS i właściwe sprawdzanie w kodzie","Nie, ponieważ Salesforce nie ma dostępu do pól"],
+                correct: 2
+            },
+            {
+                question: "Co zapewnia with sharing w klasie Apex?",
+                options: ["Automatyczne wymuszenie wszystkich CRUD/FLS","Ominięcie OWD","Wykonanie kodu bez limitów","Respektowanie dostępu rekordowego w odpowiednim kontekście"],
+                correct: 3
+            },
+            {
+                question: "Czy with sharing samo egzekwuje CRUD i FLS?",
+                options: ["Nie, te uprawnienia trzeba uwzględnić osobno","Tak, zawsze wymusza wszystkie poziomy","Tak, ale tylko dla rekordów Case","Nie, wyłącza kontrolę rekordów"],
+                correct: 0
+            },
+            {
+                question: "Co robi WITH USER_MODE w SOQL?",
+                options: ["Wykonuje zapytanie jako administrator bez ograniczeń","Egzekwuje odpowiednie uprawnienia użytkownika przy zapytaniu","Zapisuje wynik w metadanych","Omija wszystkie reguły udostępniania"],
+                correct: 1
+            },
+            {
+                question: "Do czego służy Security.stripInaccessible?",
+                options: ["Do usuwania rekordów z bazy","Do zmiany licencji użytkownika","Do usunięcia z danych pól niedostępnych dla danego kontekstu","Do filtrowania klas Apex"],
+                correct: 2
+            },
+            {
+                question: "Dlaczego Apex wywoływany z LWC powinien walidować wejście?",
+                options: ["Komponent zawsze wysyła poprawne dane","Walidacja jest wykonywana tylko w CSS","Dane wejściowe są metadanymi","Żądanie można wywołać z parametrami innymi niż te z interfejsu"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza zasadę least privilege?",
+                options: ["Przyznawanie wyłącznie uprawnień niezbędnych do pracy","Nadawanie wszystkim uprawnień administratora","Używanie wyłącznie licencji bez profilu","Ukrywanie wszystkich rekordów"],
+                correct: 0
+            },
+            {
+                question: "Czym jest multi-tenant w kontekście Salesforce?",
+                options: ["Wszyscy klienci mają dostęp do wspólnych rekordów","Wspólna platforma obsługuje wielu klientów z logiczną izolacją Org-ów","Każdy Org musi mieć osobny fizyczny serwer","Wielu użytkowników używa jednego profilu"],
+                correct: 1
+            },
+            {
+                question: "Czym różnią się Org i instance?",
+                options: ["Org to fizyczna maszyna, instance to profil","Są synonimami","Org to odrębne środowisko klienta, instance to środowisko infrastrukturalne obsługujące organizacje","Instance to rekord, Org to pole"],
+                correct: 2
+            },
+            {
+                question: "Po co istnieją Governor Limits?",
+                options: ["Aby ograniczyć liczbę kategorii quizu","Aby wymusić jedną klasę na Org","Aby zastąpić testy","Aby kontrolować użycie współdzielonych zasobów platformy"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza przekroczenie limitu w transakcji Apex?",
+                options: ["Może zakończyć transakcję błędem, dlatego operacje należy projektować zbiorczo","Zawsze zwiększa limity automatycznie","Usuwa tylko bieżący rekord i kontynuuje bez wyjątku","Nie ma wpływu na wykonanie"],
+                correct: 0
+            },
+        ],
+    },
+    {
+        name: "Style architektoniczne",
+        questions: [
+            {
+                question: "Co opisuje styl architektoniczny?",
+                options: ["Konkretny język programowania","Powtarzalny sposób organizacji elementów, odpowiedzialności i komunikacji systemu","Zestaw instrukcji SQL","Wyłącznie sposób rozmieszczenia przycisków"],
+                correct: 1
+            },
+            {
+                question: "Jak architektura warstwowa dzieli aplikację?",
+                options: ["Na zdarzenia i ich odbiorców","Na rdzeń i wtyczki","Na poziome warstwy o odrębnych rolach technicznych","Na rekordy i pola"],
+                correct: 2
+            },
+            {
+                question: "Co oznacza lej architektoniczny (architecture sinkhole)?",
+                options: ["Warstwa danych odrzuca każdy zapis","Filtry przetwarzają dane w pętli","System nie ma interfejsów","Żądania przechodzą przez warstwy pośrednie bez dodanej tam logiki"],
+                correct: 3
+            },
+            {
+                question: "Co wykonuje filtr w architekturze potokowej?",
+                options: ["Ograniczone przetwarzanie danych i przekazanie wyniku dalej","Zarządza użytkownikami Org-u","Przechowuje wszystkie wtyczki","Koordynuje każdą usługę centralnie"],
+                correct: 0
+            },
+            {
+                question: "Czym jest potok w modelu pipes and filters?",
+                options: ["Bazą współdzieloną przez usługi","Kanałem przekazującym wynik jednego kroku jako wejście następnego","Zbiorem uprawnień","Interfejsem komponentu UI"],
+                correct: 1
+            },
+            {
+                question: "Co jest rdzeniem architektury mikrojądra?",
+                options: ["Centralna baza danych","Jeden długi potok","Mały system podstawowy z kontraktami rozszerzeń","Zestaw warstw prezentacji"],
+                correct: 2
+            },
+            {
+                question: "Czy wtyczka mikrojądra musi być osobną mikrousługą?",
+                options: ["Tak, zawsze działa w osobnym kontenerze","Tak, musi mieć własną bazę","Nie, bo wtyczki są zawsze klasami","Nie, może być biblioteką, modułem lub osobnym procesem"],
+                correct: 3
+            },
+            {
+                question: "Co opisuje architektura bazująca na usługach?",
+                options: ["Kilka większych usług dziedzinowych współpracujących przez interfejsy","Wyłącznie jeden proces bez granic","Przetwarzanie danych przez filtry bez usług","Komponenty UI z Shadow DOM"],
+                correct: 0
+            },
+            {
+                question: "Czy architektura bazująca na usługach zawsze wymaga wspólnej bazy?",
+                options: ["Tak, wspólna baza jest obowiązkowa","Nie, dane mogą być wspólne lub rozdzielone zależnie od projektu","Tak, ale tylko dla danych historycznych","Nie, bo usługi nie mogą używać baz"],
+                correct: 1
+            },
+            {
+                question: "Co jest zdarzeniem w EDA?",
+                options: ["Poleceniem, które musi wykonać wskazana usługa","Odpowiedzią na każde zapytanie synchroniczne","Informacją o fakcie, który już zaszedł","Zmianą typu pola"],
+                correct: 2
+            },
+            {
+                question: "Jaką rolę pełni broker w modelu zdarzeniowym?",
+                options: ["Centralnie decyduje o każdym kroku procesu","Zastępuje producenta zdarzeń","Przechowuje profile użytkowników","Przekazuje zdarzenia zainteresowanym odbiorcom"],
+                correct: 3
+            },
+            {
+                question: "Czym w tym kontekście różni się mediator od brokera?",
+                options: ["Mediator centralnie koordynuje kroki, broker pośredniczy w przekazywaniu komunikatów","Mediator tylko przechowuje pliki, broker uruchamia Apex","Broker zawsze zna cały proces, mediator nie","Nie ma różnicy"],
+                correct: 0
+            },
+            {
+                question: "Co jest typową jednostką architektury mikrousług?",
+                options: ["Warstwa techniczna współdzielona przez cały system","Mała, autonomiczna usługa realizująca zdolność biznesową","Pojedynczy komponent CSS","Wspólny rekord danych"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza bounded context w DDD?",
+                options: ["Wspólny kontener wszystkich Org-ów","Limit liczby rekordów w raporcie","Granicę, wewnątrz której model i język domeny mają określone znaczenie","Warstwę abstrakcji przeglądarki"],
+                correct: 2
+            },
+            {
+                question: "Dlaczego mikrousługi nie mają automatycznie jednej transakcji atomowej?",
+                options: ["CRUD nie działa w usługach","Każda usługa musi działać synchronicznie","Wspólne API zapewnia pełny rollback","Operacje wielu usług wymagają zaprojektowania spójności i kompensacji"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza spójność ostateczna?",
+                options: ["Różni odbiorcy mogą zaktualizować swoje dane w różnym czasie","Wszystkie usługi zapisują jednocześnie do jednej transakcji","Dane nigdy nie są replikowane","Każde żądanie zwraca wynik natychmiast"],
+                correct: 0
+            },
+            {
+                question: "Co powinna uwzględniać obsługa zdarzeń dostarczonych ponownie?",
+                options: ["Założenie, że zdarzenie pojawi się dokładnie raz","Idempotencję odbiorcy i możliwe duplikaty","Brak logowania","Usunięcie kontraktu zdarzenia"],
+                correct: 1
+            },
+            {
+                question: "Czym różnią się orkiestracja i choreografia?",
+                options: ["Orkiestracja jest asynchroniczna, choreografia zawsze synchroniczna","To synonimy","Orkiestracja ma centralnego koordynatora, choreografia opiera się na reakcjach usług na zdarzenia","Choreografia wymaga wspólnej bazy"],
+                correct: 2
+            },
+            {
+                question: "Co opisuje prawo Conwaya?",
+                options: ["Każda usługa musi mieć jeden endpoint","Wszystkie zespoły muszą pracować w jednej warstwie","Architektura określa strukturę firmy","Systemy odzwierciedlają strukturę komunikacji organizacji, które je projektują"],
+                correct: 3
+            },
+            {
+                question: "Co oznacza heterogeniczność usług?",
+                options: ["Usługi mogą używać różnych technologii, jeśli współpracują przez uzgodnione kontrakty","Każda usługa musi mieć inny protokół","Usługi nie mają interfejsów","Wszystkie usługi używają tej samej bazy"],
+                correct: 0
+            },
+            {
+                question: "Kiedy warto wybrać architekturę potokową?",
+                options: ["Gdy każda odpowiedź wymaga natychmiastowej koordynacji","Gdy problem naturalnie składa się z kolejnych przekształceń danych","Gdy system ma tylko jedną tabelę","Gdy trzeba zarządzać hierarchią ról"],
+                correct: 1
+            },
+            {
+                question: "Jaką rolę pełni rejestr wtyczek w architekturze mikrojądra?",
+                options: ["Przechowuje wyłącznie rekordy użytkowników","Zastępuje kontrakt każdej wtyczki","Pomaga wykrywać dostępne wtyczki, ich metadane i zależności","Wymusza wspólną bazę danych wszystkich usług"],
+                correct: 2
+            },
+            {
+                question: "Jaki jest koszt nadmiernej liczby warstw lub usług?",
+                options: ["Zawsze szybsza odpowiedź systemu","Automatyczna izolacja błędów","Brak potrzeby testów kontraktowych","Większa złożoność komunikacji, wdrożeń i diagnozowania"],
+                correct: 3
+            },
+            {
+                question: "Czy jeden system może łączyć kilka stylów architektonicznych?",
+                options: ["Tak, style mogą współistnieć na różnych poziomach systemu","Nie, system musi wybrać tylko jeden styl","Tak, ale tylko w Salesforce","Nie, bo style są językami programowania"],
+                correct: 0
+            },
+            {
+                question: "Co mierzy złożoność cyklomatyczna?",
+                options: ["Liczbę usług w Org-u","Przybliżoną liczbę niezależnych ścieżek wykonania kodu","Liczbę rekordów w bazie","Ilość warstw interfejsu"],
+                correct: 1
+            },
+        ],
+    },
+    {
+        name: "zeszły rok",
+        questions: [
+            {
+                question: "Który mechanizm buduje hierarchię dostępu do rekordów w Org-u?",
+                options: ["Profile","Licencje","Role","Report Types"],
+                correct: 2
+            },
+            {
+                question: "Czym można rozszerzyć uprawnienia bazowe przypisane profilem?",
+                options: ["Sharing Rules","Role Hierarchy","Page Layouts","Permission Sets"],
+                correct: 3
+            },
+            {
+                question: "Co opisuje pole typu Lookup?",
+                options: ["Odniesienie do rekordu innego obiektu","Grupowanie wielu tabel w jedną","Pole tekstowe bez relacji","Dziedziczenie klasy Apex"],
+                correct: 0
+            },
+            {
+                question: "Jak Apex korzysta ze standardowych obiektów Salesforce?",
+                options: ["Trzeba je instalować z AppExchange","Są dostępne jako typy platformy bez ręcznego importu","Nie są dostępne w kodzie","Każdy z nich trzeba zadeklarować jako klasę"],
+                correct: 1
+            },
+            {
+                question: "Co oznacza sufiks __c w nazwie Salesforce?",
+                options: ["Odwołanie do powiązanego rekordu","Stałą w języku Apex","Obiekt lub pole niestandardowe","Typ relacji Lookup"],
+                correct: 2
+            },
+            {
+                question: "Co może określać kontekst wykonania Apex?",
+                options: ["Hierarchię wszystkich Org-ów","Liczbę użytkowników licencji","Rodzaj raportu","Zakres życia stanu static i warunki uruchomienia kodu"],
+                correct: 3
+            },
+            {
+                question: "Czy Apex obsługuje dziedziczenie klas?",
+                options: ["Tak, klasa może rozszerzyć klasę bazową","Nie, Apex nie obsługuje klas","Tylko w kodzie synchronicznym","Tylko dla triggerów"],
+                correct: 0
+            },
+            {
+                question: "Jaką postać ma Trigger.new w triggerze wielorekordowym?",
+                options: ["Zawsze pojedynczy rekord","Kolekcję nowych rekordów","Zawsze tekst JSON","Obiekt dostępny tylko po usunięciu"],
+                correct: 1
+            },
+            {
+                question: "Do czego może odnosić się adnotacja @isTest?",
+                options: ["Wyłącznie do triggera","Wyłącznie do pola obiektu","Do klasy testowej lub metody testowej","Do metody REST bez testu"],
+                correct: 2
+            },
+            {
+                question: "Jak dziecko LWC komunikuje się z rodzicem w typowym wzorcu?",
+                options: ["Wywołuje prywatną metodę rodzica bezpośrednio","Zmienia DOM rodzica","Przekazuje mu @wire","Wysyła zdarzenie obsługiwane przez rodzica"],
+                correct: 3
+            },
+            {
+                question: "Który produkt Salesforce jest przeznaczony przede wszystkim do sprzedaży i zarządzania klientami?",
+                options: ["Sales Cloud","Commerce Cloud","Marketing Cloud","Field Service"],
+                correct: 0
+            },
+            {
+                question: "Do czego służy AppExchange?",
+                options: ["Do zarządzania hierarchią ról","Do wyszukiwania aplikacji i rozszerzeń Salesforce","Do monitorowania komunikacji między Org-ami","Do definiowania pól standardowych"],
+                correct: 1
+            },
+            {
+                question: "Co najtrafniej opisuje relację Master-Detail?",
+                options: ["Zwykłe pole tekstowe z nazwą tabeli","Grupowanie dowolnych obiektów","Relację między rekordem nadrzędnym a zależnym rekordem podrzędnym","Kopię rekordu w innym Org-u"],
+                correct: 2
+            },
+            {
+                question: "Co oznacza __r w odwołaniu do pola relacyjnego obiektu niestandardowego?",
+                options: ["Własny obiekt bez relacji","Stałą w Apex","Standardowe pole Name","Odwołanie relacyjne, np. Lookup lub Master-Detail"],
+                correct: 3
+            },
+            {
+                question: "Co reprezentuje transakcja DML w Apex?",
+                options: ["Jednostkę pracy grupującą powiązane operacje danych","Operację natychmiastową i nieodwracalną","Wywołanie interfejsu użytkownika","Zapytanie wyszukujące tekst"],
+                correct: 0
+            },
+            {
+                question: "Czy można deklarować interfejsy w Apex?",
+                options: ["Nie, interfejsy istnieją tylko w Javie","Tak, klasa może implementować interfejs","Wyłącznie w kodzie synchronicznym","Tylko w pliku LWC HTML"],
+                correct: 1
+            },
+            {
+                question: "Co zawiera Trigger.old w kontekście aktualizacji?",
+                options: ["Nowe rekordy tworzone przez trigger","Zawsze pojedynczą wartość tekstową","Poprzednie wartości rekordów dostępne dla danego zdarzenia","Pola wszystkich obiektów w Org-u"],
+                correct: 2
+            },
+            {
+                question: "Jaki warunek dotyczy metody oznaczonej @future według materiału egzaminacyjnego?",
+                options: ["Adnotację można stosować tylko do klasy","Metoda musi zwracać sObject","Metoda działa synchronicznie","Metoda musi być statyczna"],
+                correct: 3
+            },
+            {
+                question: "Jak rodzic LWC udostępnia właściwość dziecku?",
+                options: ["Dziecko oznacza właściwość publiczną adnotacją @api","Rodzic wysyła zdarzenie w górę","Dziecko wywołuje Trigger.new","Rodzic odczytuje prywatne pola dziecka"],
+                correct: 0
+            },
+            {
+                question: "Który obszar zarządza cyklem życia komponentów w modelu kontenerowym?",
+                options: ["Biblioteka ikon","Kontener","Arkusz CSS","Serwer raportów"],
+                correct: 1
+            },
+            {
+                question: "W jakim środowisku działa framework OSGi?",
+                options: ["Bezpośrednio w przeglądarce","Wyłącznie w systemie operacyjnym bez JVM","Wewnątrz JVM","W silniku SOQL"],
+                correct: 2
+            },
+            {
+                question: "Jaka jest typowa postać modułu OSGi?",
+                options: ["Pojedynczy plik CSS","Rekord Salesforce","Kontener Docker wymagany przez specyfikację","Bundle będący plikiem JAR z metadanymi"],
+                correct: 3
+            },
+            {
+                question: "Jak nazywa się obiekt zarządzany przez kontener CDI w Quarkus?",
+                options: ["Bean","Bundle","Pod","Custom Element"],
+                correct: 0
+            },
+            {
+                question: "Który projekt jest implementacją frameworka OSGi?",
+                options: ["Quarkus","Eclipse Equinox","Spring MVC","Lightning App Builder"],
+                correct: 1
+            },
+            {
+                question: "Która technologia jest przykładem frameworka Java projektowanego dla aplikacji cloud-native?",
+                options: ["OSGi","Web Components","Quarkus","SOQL"],
+                correct: 2
+            },
+            {
+                question: "Który framework Java jest przykładem alternatywy dla Quarkus?",
+                options: ["Shadow DOM","CRM Analytics","Apex","Spring"],
+                correct: 3
+            },
+            {
+                question: "Czym są Web Components?",
+                options: ["Zestaw natywnych mechanizmów przeglądarkowych do tworzenia elementów wielokrotnego użytku","Komponenty dostępne wyłącznie w React","Usługa do zarządzania Org-ami","Zestaw typów pól Salesforce"],
+                correct: 0
+            },
+            {
+                question: "Do czego służy HTML <template> w Web Components?",
+                options: ["Zawsze renderuje zawartość natychmiast","Przechowuje fragment struktury, który można sklonować i wstawić","Zastępuje Shadow DOM","Definiuje kontrolę dostępu"],
+                correct: 1
+            },
+            {
+                question: "Jaki mechanizm Web Components może kapsułkować poddrzewo DOM?",
+                options: ["Virtual DOM","App Launcher","Shadow DOM","Apex Trigger"],
+                correct: 2
+            },
+            {
+                question: "Do której warstwy aplikacji należą typowo Web Components?",
+                options: ["Warstwy fizycznej bazy danych","Warstwy licencji","Warstwy transportowej JVM","Warstwy prezentacji"],
+                correct: 3
+            },
+            {
+                question: "Jaki charakter ma główny podział w architekturze warstwowej?",
+                options: ["Techniczny, np. prezentacja, logika i dostęp do danych","Wyłącznie geograficzny","Tylko podział według użytkownika","Podział według nazw rekordów"],
+                correct: 0
+            },
+            {
+                question: "W których modelach izolacji może wystąpić lej architektoniczny?",
+                options: ["Tylko w otwartym modelu","W otwartym i zamkniętym modelu warstw","Tylko w zamkniętym modelu","W żadnym modelu warstwowym"],
+                correct: 1
+            },
+            {
+                question: "Który styl architektoniczny nie zakłada jednej centralnej bazy jako typowej cechy?",
+                options: ["Architektura warstwowa","Architektura bazująca na usługach","Mikrousługi","Aplikacja z jednym modułem"],
+                correct: 2
+            },
+            {
+                question: "Jak można wdrożyć aplikację opartą na mikrojądrze?",
+                options: ["Wyłącznie jako pojedynczy plik JAR","Wyłącznie jako mikrousługi","Tylko w przeglądarce","Monolitycznie albo rozproszenie, zależnie od implementacji"],
+                correct: 3
+            },
+            {
+                question: "Jakiego rodzaju podziału oczekuje się w architekturze bazującej na usługach?",
+                options: ["Na większe obszary dziedzinowe","Na pojedyncze pola obiektu","Na wyłącznie techniczne warstwy UI","Na filtry jednego potoku"],
+                correct: 0
+            },
+            {
+                question: "Co zwykle przekazuje zdarzenia zainteresowanym procesorom w modelu choreografii?",
+                options: ["Mediator sterujący wszystkimi krokami","Broker lub kanał zdarzeń","Report Type","Profile użytkownika"],
+                correct: 1
+            },
+            {
+                question: "Co powinna oznaczać świadomość protokołu w komunikacji usług?",
+                options: ["Używanie wyłącznie protokołów prywatnych","Brak walidacji danych wejściowych","Korzystanie z jawnego, uzgodnionego kontraktu komunikacyjnego","Wymóg, by wszystkie usługi używały tego samego języka"],
+                correct: 2
+            },
+            {
+                question: "Kiedy kontener Quarkus zarządza beanami aplikacji?",
+                options: ["Wyłącznie przed kompilacją, bez runtime","Dopiero po wdrożeniu każdego beana jako mikrousługi","Tylko w przeglądarce","Podczas działania aplikacji, choć część analizy odbywa się przy budowaniu"],
+                correct: 3
+            },
+            {
+                question: "Co opisuje Custom Elements w Web Components?",
+                options: ["Rejestrowanie własnych znaczników HTML","Tworzenie kopii Virtual DOM","Zarządzanie stylami wszystkich stron","Definiowanie pól niestandardowych Salesforce"],
+                correct: 0
+            },
+            {
+                question: "Który element nie jest natywnym mechanizmem Web Components?",
+                options: ["Custom Elements","OSGi","Shadow DOM","HTML Templates"],
+                correct: 1
+            },
+        ],
+    },
 ];
-
-questionGroups[0].questions.push(
-    {
-        question: "Po co Git oblicza sumę kontrolną przed zapisaniem danych?",
-        options: [
-            "Aby identyfikować obiekty i wykrywać niekontrolowane zmiany danych",
-            "Aby automatycznie rozwiązywać wszystkie konflikty",
-            "Aby wyznaczać autora następnego commita",
-            "Aby zastąpić kopię repozytorium na dysku"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakiego algorytmu sum kontrolnych używa Git według notatki?",
-        options: [
-            "SHA-1",
-            "MD5 wyłącznie dla nazw gałęzi",
-            "AES",
-            "RSA"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co przechowuje katalog .git?",
-        options: [
-            "Metadane i bazę danych wersji repozytorium",
-            "Wyłącznie pliki ignorowane",
-            "Tylko aktualnie zmodyfikowane pliki",
-            "Raporty z testów funkcjonalnych"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co pokazuje git status w sekcji Changes not staged for commit?",
-        options: [
-            "Zmiany, które nie zostały dodane do poczekalni",
-            "Wyłącznie commity wysłane na serwer",
-            "Zmiany przygotowane do następnego commita",
-            "Listę wszystkich zdalnych gałęzi"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co robi git commit --amend?",
-        options: [
-            "Pozwala uzupełnić ostatni commit lub poprawić jego opis",
-            "Tworzy pusty commit dla każdej gałęzi",
-            "Wysyła wszystkie lokalne zmiany na serwer",
-            "Usuwa całą historię repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co robi git reset HEAD nazwa_pliku?",
-        options: [
-            "Usuwa plik ze staging area, zachowując jego zmiany w katalogu roboczym",
-            "Usuwa plik z dysku i repozytorium",
-            "Przywraca zdalną gałąź do poprzedniego stanu",
-            "Zatwierdza plik jako nowy commit"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki skutek ma git checkout -- nazwa_pliku według notatki?",
-        options: [
-            "Przywraca plik do stanu z ostatniej migawki, odrzucając niezapisane zmiany",
-            "Dodaje plik do poczekalni",
-            "Tworzy nową gałąź o nazwie pliku",
-            "Pobiera plik z każdej zdalnej gałęzi"
-        ],
-        correct: 0
-    },
-    {
-        question: "Które polecenie zmienia nazwę pliku i przygotowuje tę zmianę w Git?",
-        options: [
-            "git mv stara_nazwa nowa_nazwa",
-            "git rename stara_nazwa nowa_nazwa",
-            "git branch stara_nazwa nowa_nazwa",
-            "git amend stara_nazwa nowa_nazwa"
-        ],
-        correct: 0
-    },
-    {
-        question: "Które polecenie wyświetla pełne zmiany dołączone do rewizji w historii?",
-        options: [
-            "git log -p",
-            "git status --short",
-            "git remote -v",
-            "git branch -vv"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak wyszukać w historii commity, których komentarz zawiera słowo „naprawa”?",
-        options: [
-            "git log --grep=\"naprawa\"",
-            "git diff --grep=\"naprawa\"",
-            "git add --author=\"naprawa\"",
-            "git status --since=\"naprawa\""
-        ],
-        correct: 0
-    },
-    {
-        question: "Które polecenie tworzy lokalną kompletną kopię zdalnego repozytorium?",
-        options: [
-            "git clone <url>",
-            "git fetch --clone <url>",
-            "git commit <url>",
-            "git branch --remote <url>"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co wyświetla git remote -v?",
-        options: [
-            "Skrócone nazwy zdalnych repozytoriów i ich adresy URL",
-            "Listę lokalnych commitów bez adresów",
-            "Wszystkie pliki nieśledzone",
-            "Różnice między katalogiem roboczym a poczekalnią"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak zmienić zarejestrowaną nazwę zdalnego repozytorium?",
-        options: [
-            "git remote rename stara_nazwa nowa_nazwa",
-            "git remote branch stara_nazwa nowa_nazwa",
-            "git rename remote stara_nazwa nowa_nazwa",
-            "git push --rename stara_nazwa nowa_nazwa"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak usunąć z rejestru Git zdalne repozytorium o wskazanej nazwie?",
-        options: [
-            "git remote rm nazwa_repozytorium",
-            "git rm nazwa_repozytorium",
-            "git branch -d nazwa_repozytorium",
-            "git reset remote nazwa_repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaką dodatkową informację może pokazać git remote show nazwa_repozytorium?",
-        options: [
-            "Śledzone gałęzie i gałąź, z którą scalane są pobierane zmiany",
-            "Treść wszystkich plików lokalnych",
-            "Wszystkie niewysłane komentarze do commitów",
-            "Wyniki testów jednostkowych"
-        ],
-        correct: 0
-    },
-    {
-        question: "Który zestaw warunków jest potrzebny, aby wykonać git push?",
-        options: [
-            "Odpowiednie prawa zapisu i aktualna baza względem serwera",
-            "Wyłącznie pusty katalog roboczy",
-            "Brak jakichkolwiek lokalnych commitów",
-            "Utworzenie nowego repozytorium lokalnego przed każdym wysłaniem"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza stan ahead 3 w informacji o synchronizacji gałęzi?",
-        options: [
-            "Lokalna gałąź ma trzy commity, których nie ma odpowiadająca jej gałąź zdalna",
-            "Zdalna gałąź ma trzy commity, których brakuje lokalnie",
-            "Lokalna gałąź ma trzy konflikty",
-            "Repozytorium ma trzy nieśledzone pliki"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza stan behind 1?",
-        options: [
-            "W gałęzi zdalnej jest commit, którego brakuje lokalnie",
-            "Lokalna gałąź ma commit, którego brakuje zdalnie",
-            "Lokalny katalog roboczy ma jeden plik zmodyfikowany",
-            "Ostatni commit został zmieniony przez amend"
-        ],
-        correct: 0
-    },
-    {
-        question: "Na co wskazuje HEAD?",
-        options: [
-            "Na bieżącą gałąź i bieżącą pozycję użytkownika",
-            "Na wszystkie pliki ignorowane",
-            "Na adres zdalnego serwera",
-            "Na ostatni raport testów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co robi git branch nazwa_galęzi?",
-        options: [
-            "Tworzy gałąź, ale nie przełącza na nią",
-            "Tworzy gałąź i natychmiast ją scala",
-            "Usuwa bieżącą gałąź",
-            "Wysyła nową gałąź na serwer"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest równoważne sekwencji git branch nazwa_galęzi, a następnie git checkout nazwa_galęzi?",
-        options: [
-            "git checkout -b nazwa_galęzi",
-            "git merge -b nazwa_galęzi",
-            "git reset nazwa_galęzi",
-            "git remote add nazwa_galęzi"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co dzieje się po przełączeniu na inną gałąź?",
-        options: [
-            "HEAD wskazuje inną gałąź, a katalog roboczy odpowiada jej ostatniej migawce",
-            "Wszystkie gałęzie są automatycznie scalane",
-            "Historia bieżącej gałęzi jest usuwana",
-            "Zmiany są automatycznie wysyłane do zdalnego repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy przełączenie gałęzi może zostać wstrzymane?",
-        options: [
-            "Gdy niezatwierdzone zmiany lub konflikt stanu plików uniemożliwiają bezpieczne przełączenie",
-            "Gdy repozytorium ma co najmniej dwa commity",
-            "Gdy istnieje plik .gitignore",
-            "Gdy gałąź główna nazywa się main"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy możliwe jest scalanie typu fast-forward?",
-        options: [
-            "Gdy gałąź docelowa nie otrzymała nowych commitów od momentu rozgałęzienia",
-            "Wyłącznie wtedy, gdy obie gałęzie zmieniły ten sam fragment",
-            "Gdy repozytorium nie ma wspólnego przodka",
-            "Po rozwiązaniu każdego konfliktu tekstowego"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie migawki bierze pod uwagę three-way merge?",
-        options: [
-            "Wspólnego przodka oraz ostatnie migawki obu scalanych gałęzi",
-            "Wyłącznie pierwszy commit repozytorium",
-            "Tylko ostatnią migawkę gałęzi zdalnej",
-            "Wszystkie pliki z katalogu .gitignore"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co robi git merge --abort?",
-        options: [
-            "Anuluje trwającą operację scalania i przywraca stan sprzed próby merge",
-            "Zatwierdza nierozwiązane konflikty",
-            "Usuwa wszystkie gałęzie lokalne",
-            "Wysyła merge na serwer"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co należy zrobić z plikiem po ręcznym rozwiązaniu konfliktu merge?",
-        options: [
-            "Usunąć znaczniki konfliktu, dodać rozwiązany plik do poczekalni i zatwierdzić merge",
-            "Zostawić znaczniki i wykonać git pull",
-            "Usunąć cały katalog .git",
-            "Wykonać rebase opublikowanych commitów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak Git opisuje rebase w skrócie?",
-        options: [
-            "Odtwarza commity bieżącej gałęzi na wierzchu gałęzi docelowej",
-            "Usuwa wszystkie commity gałęzi bieżącej",
-            "Kopiuje wyłącznie pliki nieśledzone do gałęzi docelowej",
-            "Scalamy nim repozytorium z katalogiem .gitignore"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[1].questions.push(
-    {
-        question: "Która korzyść wynika z przestrzegania SRP?",
-        options: [
-            "Mniej zależności i przypadków testowych oraz łatwiejsze zrozumienie klasy",
-            "Większa liczba niezależnych odpowiedzialności w jednej klasie",
-            "Konieczność modyfikowania wielu klas przy każdej zmianie",
-            "Brak możliwości testowania komponentów osobno"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czego OCP nie zabrania?",
-        options: [
-            "Naprawiania błędów w istniejącym kodzie",
-            "Dodawania nowych wariantów przez rozszerzenie",
-            "Używania interfejsów",
-            "Rozszerzania systemu o nową funkcjonalność"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może być konsekwencją naruszenia LSP?",
-        options: [
-            "Kod wywołujący musi rozpoznawać konkretne typy i obsługiwać dodatkowe przypadki",
-            "Podklasy stają się automatycznie niezależne od klasy bazowej",
-            "Wszystkie metody interfejsu stają się opcjonalne",
-            "Testy zawsze wykrywają błąd przed uruchomieniem programu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak należy postąpić z zachowaniem, które nie jest wspólne dla wszystkich podtypów?",
-        options: [
-            "Oddzielić je tak, aby typy nie musiały udawać obsługi niepasującej operacji",
-            "Wymusić rzucanie wyjątku w każdej podklasie",
-            "Dodać wszystkie możliwe metody do jednej klasy bazowej",
-            "Ukryć różnicę w komentarzu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie metody powinien implementować typ zgodnie z ISP?",
-        options: [
-            "Tylko metody należące do potrzebnych mu, wyspecjalizowanych interfejsów",
-            "Każdą metodę ze wszystkich interfejsów w systemie",
-            "Wyłącznie metody statyczne",
-            "Tylko metody, których nazwy zaczynają się od „get”"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki podział pokazuje zastosowanie ISP w przykładzie dystrybucji artykułu?",
-        options: [
-            "Oddziela interfejs sposobów dostawy od interfejsu obliczania kosztów",
-            "Łączy wszystkie operacje dostawy i kosztów w każdej klasie",
-            "Usuwa wszystkie interfejsy i przenosi metody do jednej klasy",
-            "Zastępuje interfejsy zdalnym repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest przykładem naruszenia DIP w klasie Komputer?",
-        options: [
-            "Bezpośrednie tworzenie konkretnych klas systemu operacyjnego i monitora",
-            "Przyjmowanie abstrakcji jako argumentów konstruktora",
-            "Korzystanie z interfejsów opisujących urządzenia",
-            "Wstrzykiwanie zależności z zewnątrz"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak bezpośrednia zależność od konkretnych klas wpływa na testowanie?",
-        options: [
-            "Utrudnia podanie alternatywnych implementacji i testowanie klasy niezależnie",
-            "Zawsze upraszcza testowanie wszystkich wariantów",
-            "Gwarantuje izolację testów",
-            "Nie ma wpływu na testowanie"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co według DIP powinno zależeć od abstrakcji?",
-        options: [
-            "Moduły wysokiego i niskiego poziomu",
-            "Wyłącznie testy jednostkowe",
-            "Tylko klasy bazowe",
-            "Wyłącznie konfiguracja repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie rodzaje powtórzeń obejmuje DRY?",
-        options: [
-            "Niepotrzebne powtarzanie czynności i wiedzy, np. w kodzie lub konfiguracji",
-            "Powtarzalne uruchamianie niezależnych testów",
-            "Wielokrotne zapisywanie historii w Git",
-            "Wyłącznie powtarzanie komentarzy w dokumentacji"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czy KISS oznacza, że każdy algorytm musi być najprostszy z możliwych?",
-        options: [
-            "Nie; oznacza unikanie zbędnej złożoności, gdy prostsze rozwiązanie spełnia wymagania",
-            "Tak; wymagania nie mają znaczenia",
-            "Tak; nie wolno używać żadnych algorytmów",
-            "Nie; zasada zaleca maksymalną złożoność"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego tworzenie kodu „na zapas” może być niekorzystne według YAGNI?",
-        options: [
-            "Pochłania czas i zasoby, a wymagania mogą się zmienić lub funkcjonalność zostać porzucona",
-            "Zawsze zmniejsza koszt utrzymania",
-            "Gwarantuje, że przyszłe wymagania się nie zmienią",
-            "Uniemożliwia używanie systemu kontroli wersji"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czego brzytwa Ockhama nie rozstrzyga?",
-        options: [
-            "Nie służy do oceniania prawdziwości hipotezy",
-            "Nie pozwala porównywać liczby założeń",
-            "Nie pomaga w ekonomii myślenia",
-            "Nie może być stosowana w rozumowaniu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest wymienione jako praktyka obok zasad SOLID?",
-        options: [
-            "DRY, KISS, YAGNI i wzorce projektowe",
-            "Wyłącznie git reset i git rebase",
-            "Tylko testy dymne i testy regresji",
-            "Formaty XML, JSON i HTML"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki cel mają dobre praktyki programowania obiektowego opisane w notatce?",
-        options: [
-            "Kod ma być bardziej poprawny, wydajny oraz łatwiejszy w zarządzaniu i utrzymaniu",
-            "Kod ma zawierać jak najwięcej zależności",
-            "Każda zmiana ma wymagać przebudowy całego systemu",
-            "Programowanie ma być pozbawione testów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie rozwiązanie wspiera zarówno SRP, jak i testowalność przykładowej klasy?",
-        options: [
-            "Oddzielenie formatowania i drukowania od klasy przechowującej dane artykułu",
-            "Dodanie drukowania, zapisu i formatowania do każdej klasy danych",
-            "Zastąpienie metod klasy komentarzami",
-            "Zależność wszystkich klas od jednego globalnego obiektu"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[2].questions.push(
-    {
-        question: "Co oznacza uproszczenie kodu bez zmiany zachowania dla użytkownika?",
-        options: [
-            "Zmianę wewnętrznej struktury przy zachowaniu zewnętrznej funkcjonalności",
-            "Zmianę wymagań bez aktualizacji implementacji",
-            "Dodanie nowych funkcji do interfejsu",
-            "Usunięcie testów, aby przyspieszyć kompilację"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czym może być dług techniczny?",
-        options: [
-            "Niedoskonałością kodu wynikającą z niepełnego zastosowania dobrych technik i wzorców",
-            "Listą commitów wysłanych do zdalnego repozytorium",
-            "Wymaganiem, aby każdy test był sparametryzowany",
-            "Rodzajem sumy kontrolnej pliku"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może być pomocne podczas refaktoryzacji?",
-        options: [
-            "IDE oraz znajomość technik czystego kodu",
-            "Wyłączenie wszystkich ostrzeżeń i testów",
-            "Usunięcie repozytorium przed zmianą",
-            "Zastąpienie kodu binarnym artefaktem"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co powinien wyjaśniać komentarz, gdy jego treść nie jest oczywista z kodu?",
-        options: [
-            "Przyczynę nietypowej decyzji technicznej",
-            "Każdy operator i nazwę zmiennej",
-            "Historię wszystkich commitów",
-            "Kod, który został już usunięty"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak powinna wyglądać budowa projektu według notatki?",
-        options: [
-            "Powinna być prosta i nie wymagać wielu zależnych skryptów ani skomplikowanych poleceń",
-            "Powinna wymagać wielu ręcznie wykonywanych kroków",
-            "Powinna działać wyłącznie na komputerze autora",
-            "Powinna omijać system kontroli wersji"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak łatwo powinno dać się uruchomić testy jednostkowe?",
-        options: [
-            "Jednym kliknięciem lub jednym krótkim poleceniem",
-            "Wyłącznie przez ręczne przejście każdego pliku",
-            "Tylko przez pełne wdrożenie aplikacji",
-            "Po wyłączeniu wszystkich narzędzi kontrolnych"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak należy postępować z ostrzeżeniami, kontrolami i testami?",
-        options: [
-            "Nie wyłączać ich bez potrzeby, ponieważ chronią przed błędami i nieprzewidzianymi sytuacjami",
-            "Wyłączać je przed każdą zmianą",
-            "Zastępować je komentarzami",
-            "Uruchamiać wyłącznie po wdrożeniu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego samo przejście testów nie wystarcza do zrozumienia algorytmu?",
-        options: [
-            "Programista powinien rozumieć algorytm i świadomie obsłużyć przypadki brzegowe",
-            "Testy nigdy nie mają żadnej wartości",
-            "Algorytm można zrozumieć tylko po wdrożeniu",
-            "Testy sprawdzają wyłącznie komentarze"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie położenie zmiennej może poprawić czytelność kodu?",
-        options: [
-            "Deklaracja blisko miejsca pierwszego użycia",
-            "Deklaracja zawsze w osobnym, odległym pliku",
-            "Deklaracja na końcu każdego modułu",
-            "Deklaracja wyłącznie w komentarzu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co powinno być wspólne w konwencjach zespołu?",
-        options: [
-            "Sposób nazewnictwa, formatowania, użycia nawiasów i organizacji kodu",
-            "Wyłącznie liczba commitów na osobę",
-            "Kolejność wszystkich testów w systemie",
-            "Nazwa prywatnego komputera każdego programisty"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy metoda może być dobrym kandydatem na metodę statyczną?",
-        options: [
-            "Gdy dane są przekazywane jako argumenty, funkcja nie korzysta ze stanu obiektu i nie potrzeba polimorfizmu",
-            "Zawsze, gdy metoda ma nazwę opisową",
-            "Gdy funkcja musi korzystać ze stanu zmiennego obiektu",
-            "Gdy podklasy muszą nadpisywać jej zachowanie"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego klasy bazowe nie powinny zależeć od podklas?",
-        options: [
-            "Niezależna klasa bazowa może być używana i dystrybuowana bez znajomości konkretnych podtypów",
-            "Podklasy nie mogą dziedziczyć po klasach bazowych",
-            "Klasa bazowa zawsze musi być statyczna",
-            "Zależność ta jest wymagana przez polimorfizm"
-        ],
-        correct: 0
-    },
-    {
-        question: "Na czym polega unikanie nawigacji przechodniej?",
-        options: [
-            "Klasa zna najbliższych współpracowników, a nie cały łańcuch zagnieżdżonych obiektów",
-            "Klasa przechowuje wszystkie obiekty w zmiennych globalnych",
-            "Każda klasa musi znać wszystkie warstwy aplikacji",
-            "Metody nie mogą wywoływać innych metod"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego nie należy dziedziczyć stałych bez potrzeby?",
-        options: [
-            "Dziedziczenie stałych, zwłaszcza przez wiele poziomów, utrudnia ustalenie ich definicji i zależności",
-            "Stałe nie mogą być używane w klasach",
-            "Dziedziczenie stałych usuwa historię repozytorium",
-            "Stałe mogą istnieć wyłącznie w interfejsach testowych"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak należy dobierać nazwy metod?",
-        options: [
-            "Powinny jasno informować o działaniu metody",
-            "Powinny być jak najkrótsze, nawet jeśli nic nie opisują",
-            "Powinny ukrywać efekty uboczne",
-            "Powinny być identyczne dla wszystkich klas"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza właściwy poziom abstrakcji w kodzie?",
-        options: [
-            "Niemieszanie koncepcji wysokiego poziomu ze szczegółami implementacyjnymi",
-            "Umieszczanie wszystkich szczegółów w klasie bazowej",
-            "Zastąpienie nazw metod numerami",
-            "Przeniesienie każdej logiki do konfiguracji"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[3].questions.push(
-    {
-        question: "Która jednostka może być najmniejszą testowaną jednostką w przykładach z notatki?",
-        options: [
-            "Metoda, funkcja, klasa albo mały obiekt lub komponent",
-            "Wyłącznie cały system produkcyjny",
-            "Tylko kompletna infrastruktura sieciowa",
-            "Wyłącznie dokumentacja projektu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki jest cel JUnit?",
-        options: [
-            "Tworzenie powtarzalnych testów jednostkowych dla programów Java",
-            "Automatyczne tworzenie zdalnych repozytoriów",
-            "Zarządzanie gałęziami i commitami",
-            "Generowanie interfejsu użytkownika"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak oznacza się pojedynczy przypadek testowy w przykładzie JUnit?",
-        options: [
-            "Metodą opatrzoną adnotacją @Test",
-            "Plikiem o nazwie .gitignore",
-            "Klasą bez żadnych metod",
-            "Poleceniem git commit"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaka nazwa metody testowej jest bardziej użyteczna?",
-        options: [
-            "powinienZwrocicBladGdyPierwszyArgumentNieJestLiczba",
-            "test1",
-            "abc",
-            "metoda"
-        ],
-        correct: 0
-    },
-    {
-        question: "Ile koncepcji lub wymagań najlepiej testować w jednej metodzie testowej?",
-        options: [
-            "Jedną, aby przypadek był czytelny i jasno wskazywał zachowanie",
-            "Wszystkie wymagania systemu naraz",
-            "Żadnej, test powinien być pusty",
-            "Dokładnie tyle, ile jest klas w projekcie"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza happy path w testach?",
-        options: [
-            "Typowy przepływ z poprawnymi danymi i spełnionymi warunkami",
-            "Przypadek awarii infrastruktury",
-            "Najtrudniejszy możliwy błąd wejścia",
-            "Test, który nie sprawdza wyniku"
-        ],
-        correct: 0
-    },
-    {
-        question: "Który zestaw zawiera przypadki brzegowe kalkulatora z przykładu?",
-        options: [
-            "Null, pusty tekst, tekst nieliczbowy, liczby ujemne i przekroczenie zakresu",
-            "Wyłącznie dodatnie liczby w środku zakresu",
-            "Tylko poprawne teksty bez pustych wartości",
-            "Wyłącznie nazwy klas i metod"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co powinien sprawdzić test metody odejmującej tekstowe reprezentacje liczb?",
-        options: [
-            "Poprawny wynik dla prawidłowych danych oraz obsługę nieprawidłowych argumentów",
-            "Wyłącznie czas kompilacji całego projektu",
-            "Tylko wygląd interfejsu",
-            "Czy metoda utworzyła zdalną gałąź"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki problem może powodować testowanie często zmienianego komunikatu wyjątku?",
-        options: [
-            "Test może być zbyt sztywny i przestać odzwierciedlać istotne zachowanie",
-            "Test automatycznie stanie się testem integracyjnym",
-            "JUnit nie będzie mógł uruchomić żadnych testów",
-            "Komunikat zostanie zapisany jako commit"
-        ],
-        correct: 0
-    },
-    {
-        question: "Do czego służy @AfterEach?",
-        options: [
-            "Do oznaczenia metody sprzątającej wykonywanej po każdej metodzie testowej",
-            "Do jednorazowego uruchomienia przed całą klasą",
-            "Do oznaczenia parametru testu",
-            "Do pominięcia testu jednostkowego"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy wykonuje się metodę oznaczoną @AfterAll?",
-        options: [
-            "Raz po wszystkich testach danej klasy, np. aby zamknąć współdzielone zasoby",
-            "Przed każdym testem",
-            "Po każdej asercji",
-            "Tylko wtedy, gdy test zakończy się błędem"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest zaletą niezależnego przygotowania stanu każdego testu?",
-        options: [
-            "Testy można uruchamiać pojedynczo i w różnej kolejności bez kaskady awarii",
-            "Jeden test może bezpiecznie zmieniać stan pozostałych",
-            "Nie trzeba tworzyć żadnych obiektów",
-            "Testy zawsze kończą się tym samym błędem"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jak raportowane są wartości testu używającego @ValueSource?",
-        options: [
-            "Ta sama metoda jest wykonywana dla kolejnych wartości źródłowych",
-            "Metoda jest wykonywana tylko dla pierwszej wartości",
-            "Wartości są automatycznie pomijane",
-            "Każda wartość tworzy osobny projekt"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza zielony fragment na raporcie pokrycia kodu?",
-        options: [
-            "Fragment został pokryty testami",
-            "Fragment zawiera na pewno poprawny algorytm",
-            "Fragment nie został skompilowany",
-            "Fragment został wysłany do repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czy wysokie pokrycie kodu samo gwarantuje poprawność testów?",
-        options: [
-            "Nie; pokrycie jest wskaźnikiem, ale samo nie gwarantuje poprawności testów",
-            "Tak; każdy wykonany wiersz jest automatycznie poprawny",
-            "Tak; nie trzeba wtedy sprawdzać wyników",
-            "Nie; pokrycie nie może być mierzone"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co zrobić, jeśli niejasne wymaganie powoduje pominięcie testu lub oznaczenie go jako ignorowany?",
-        options: [
-            "Doprecyzować wymagania i przebieg testu",
-            "Zostawić test bezterminowo ignorowany",
-            "Usunąć wymaganie z dokumentacji",
-            "Uznać wynik testu za pozytywny"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może podpowiedzieć wzorzec podobnych awarii w wielu testach?",
-        options: [
-            "Może pomóc zawęzić źródło problemu, np. wspólny rodzaj danych wejściowych",
-            "Że należy wyłączyć cały zestaw testów",
-            "Że każdy test ma niezależny i niepowiązany błąd",
-            "Że pokrycie kodu nie ma znaczenia"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego warto dokładniej przetestować otoczenie znalezionego błędu?",
-        options: [
-            "Ponieważ w pobliżu jednego błędu może znajdować się kolejny",
-            "Aby uniknąć dodawania testu regresji",
-            "Ponieważ sąsiednie dane nigdy nie mają znaczenia",
-            "Aby zastąpić wszystkie testy integracyjne"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[4].questions.push(
-    {
-        question: "Jakie obszary infrastruktury mogą być objęte testami integracyjnymi?",
-        options: [
-            "Bazę danych, system plików, konfigurację i komunikację z innymi systemami",
-            "Wyłącznie pojedynczą metodę bez jej zależności",
-            "Tylko kolor elementów interfejsu",
-            "Wyłącznie historię commitów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czy testy integracyjne powinny powtarzać wszystkie szczegóły testów jednostkowych?",
-        options: [
-            "Nie; powinny koncentrować się na współpracy i interfejsach między modułami",
-            "Tak; każdy test jednostkowy trzeba wykonać ponownie w każdej integracji",
-            "Tak; muszą testować wyłącznie pojedyncze instrukcje",
-            "Nie; nie powinny sprawdzać żadnych rezultatów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może zastępować jeszcze niegotowy moduł wyższego poziomu w podejściu Bottom-Up?",
-        options: [
-            "Symulator potrzebny do uruchomienia i przetestowania modułu niższego poziomu",
-            "Commit z gałęzi zdalnej",
-            "Plik .gitignore",
-            "Test dymny całej aplikacji"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy podejście Bottom-Up jest szczególnie użyteczne?",
-        options: [
-            "Gdy większość modułów niskiego poziomu jest już gotowa",
-            "Gdy nie istnieje jeszcze żaden moduł",
-            "Wyłącznie wtedy, gdy wszystkie testy są ręczne",
-            "Gdy projekt nie ma konfiguracji"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest jedną z zalet podejścia Big-Bang?",
-        options: [
-            "Możliwość szybkiego przetestowania kompletnego, naturalnego przepływu systemu",
-            "Wczesne i łatwe wskazanie miejsca każdego błędu",
-            "Brak ryzyka późnego wykrycia usterek",
-            "Eliminacja potrzeby testów integracyjnych"
-        ],
-        correct: 0
-    },
-    {
-        question: "Dlaczego test integracyjny może używać MockMvc?",
-        options: [
-            "Aby wykonać żądanie testowe i sprawdzić rezultat warstwy webowej bez zewnętrznego serwera",
-            "Aby automatycznie rozwiązać konflikty Git",
-            "Aby zastąpić serwis i bazę danych w produkcji",
-            "Aby utworzyć nową gałąź dla każdego żądania"
-        ],
-        correct: 0
-    },
-    {
-        question: "Do czego służy andDo(print()) w pokazanym teście MockMvc?",
-        options: [
-            "Drukuje żądanie i odpowiedź, co pomaga diagnozować błąd",
-            "Zatwierdza żądanie jako commit",
-            "Sprawdza nazwę widoku",
-            "Pomija dalsze asercje"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co zwraca andReturn() w przykładzie testu webowego?",
-        options: [
-            "Pełny rezultat żądania, którego części można dalej sprawdzać",
-            "Nową gałąź Git",
-            "Wyłącznie status repozytorium",
-            "Listę parametrów testu sparametryzowanego"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co sprawdza wyrażenie jsonPath(\"$.message\") w teście odpowiedzi?",
-        options: [
-            "Wartość pola message w zwróconym dokumencie JSON",
-            "Nazwę widoku HTML",
-            "Kod źródłowy kontrolera",
-            "Adres zdalnego repozytorium"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki dodatkowy element odpowiedzi weryfikuje przykład testu JSON?",
-        options: [
-            "Typ treści application/json;charset=UTF-8",
-            "Nazwa bieżącej gałęzi",
-            "Liczbę lokalnych commitów",
-            "Zawartość pliku .gitignore"
-        ],
-        correct: 0
-    },
-    {
-        question: "Na czym skupia się test funkcjonalny w odróżnieniu od sprawdzania implementacji?",
-        options: [
-            "Na zachowaniu systemu widocznym z perspektywy wymagania lub użytkownika",
-            "Wyłącznie na strukturze klas i metod",
-            "Tylko na liczbie wykonywanych instrukcji",
-            "Na wewnętrznej nazwie każdego pola"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czym testy funkcjonalne różnią się od systemowych?",
-        options: [
-            "Funkcjonalne sprawdzają konkretny wycinek lub funkcję, a systemowe cały system",
-            "Systemowe sprawdzają pojedynczą metodę, a funkcjonalne tylko serwer",
-            "Funkcjonalne nie korzystają z wymagań",
-            "Nie różnią się zakresem"
-        ],
-        correct: 0
-    },
-    {
-        question: "Na czym powinien opierać się test funkcjonalny?",
-        options: [
-            "Na wymaganiach i specyfikacji, danych wejściowych oraz oczekiwanym rezultacie",
-            "Wyłącznie na prywatnych szczegółach implementacji",
-            "Na założeniu, że każdy wynik jest poprawny",
-            "Na nazwie ostatniego commita"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki jest ważny cel oceny wyniku testu funkcjonalnego?",
-        options: [
-            "Ocena zgodności działania z potrzebami zamawiającego",
-            "Ocena liczby klas abstrakcyjnych",
-            "Ocena wyłącznie szybkości pracy Git",
-            "Ocena nazwy repozytorium"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[5].questions.push(
-    {
-        question: "Czy testy dymne muszą być manualne?",
-        options: [
-            "Nie; mogą być manualne lub zautomatyzowane",
-            "Tak; automatyzacja testów dymnych jest niemożliwa",
-            "Tak; wykonuje je wyłącznie użytkownik końcowy",
-            "Nie; mogą być wyłącznie testami jednostkowymi"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może sprawdzać test dymny na poziomie jednostkowym?",
-        options: [
-            "Czy podstawowa funkcja lub metoda daje się uruchomić",
-            "Czy każda funkcja całego systemu spełnia wszystkie wymagania",
-            "Czy gałąź Git została prawidłowo scalona",
-            "Czy wszyscy użytkownicy rozumieją interfejs"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kiedy test dymny pomaga uniknąć niepotrzebnego wysiłku?",
-        options: [
-            "Gdy wcześnie wykryje krytyczny błąd i pozwoli wstrzymać dalsze testy wadliwej wersji",
-            "Gdy zastąpi wszystkie testy po zakończeniu projektu",
-            "Gdy wykonuje się go dopiero po pełnej regresji",
-            "Gdy pomija sprawdzanie podstawowych przepływów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaka jest typowa rola testu racjonalności po poprawce?",
-        options: [
-            "Szybkie sprawdzenie konkretnego zmienionego zachowania przed dalszymi szczegółowymi testami",
-            "Pełne sprawdzenie wszystkich funkcji systemu",
-            "Testowanie wszystkich możliwych ścieżek aplikacji",
-            "Zastąpienie dokumentacji wymagań"
-        ],
-        correct: 0
-    },
-    {
-        question: "Które podejście regresyjne daje największą pewność, ale jest najmniej ekonomiczne?",
-        options: [
-            "Ponowne testowanie całej funkcjonalności",
-            "Uruchomienie tylko testów priorytetowych",
-            "Uruchomienie tylko testów kosztowo uzasadnionych",
-            "Pominięcie wszystkich testów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Na czym polega kosztowo uzasadniony wybór testów regresji?",
-        options: [
-            "Na wyborze testów, których ponowne uruchomienie jest opłacalne względem czasu i kosztów",
-            "Na uruchomieniu wyłącznie najdłuższych testów",
-            "Na losowym usuwaniu testów z zestawu",
-            "Na ponownym testowaniu każdego wiersza osobno"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza priorytetowe podejście do regresji?",
-        options: [
-            "Najpierw uruchamia się przypadki o najwyższym znaczeniu",
-            "Najpierw pomija się krytyczne funkcje",
-            "Testy wykonuje się w kolejności alfabetycznej nazw",
-            "Uruchamia się tylko nowe funkcje"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czym jest hybrydowe podejście do testów regresji?",
-        options: [
-            "Połączeniem wyboru testów ze względu na koszt i ich priorytet",
-            "Połączeniem testów manualnych bez automatycznych",
-            "Uruchomieniem wszystkich testów równocześnie",
-            "Zastąpieniem regresji testami dymnymi"
-        ],
-        correct: 0
-    },
-    {
-        question: "Które aspekty ocenia użyteczność produktu?",
-        options: [
-            "Czy użytkownik skutecznie osiąga cel, sprawnie wykonuje zadania i rozumie interfejs",
-            "Wyłącznie liczbę plików źródłowych",
-            "Tylko czas tworzenia commita",
-            "Wyłącznie zgodność z formatem JSON"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co jest ważne podczas testów użyteczności z udziałem użytkowników?",
-        options: [
-            "Obserwowanie rzeczywistych zachowań, które mogą ujawnić nieprzewidziane problemy",
-            "Unikanie obserwacji użytkowników",
-            "Sprawdzanie wyłącznie kodu bez uruchamiania produktu",
-            "Ocenianie tylko zgodności z konwencją nazewniczą"
-        ],
-        correct: 0
-    },
-    {
-        question: "Która metoda użyteczności polega na kontrolowanej obserwacji w laboratorium?",
-        options: [
-            "Testy laboratoryjne",
-            "Testy na korytarzu",
-            "Testy regresji",
-            "Testy sparametryzowane"
-        ],
-        correct: 0
-    },
-    {
-        question: "Kto przeprowadza testy eksperckie użyteczności?",
-        options: [
-            "Specjaliści oceniający rozwiązanie na podstawie swojej wiedzy i doświadczenia",
-            "Wyłącznie przypadkowi użytkownicy na korytarzu",
-            "Automatycznie system kontroli wersji",
-            "Tylko autor ostatniego commita"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[6].questions.push(
-    {
-        question: "Który zespół działań należy do zapewniania jakości?",
-        options: [
-            "Zarządzanie kodem, dobre praktyki, refaktoryzacja, testowanie i nadzór nad całym procesem",
-            "Wyłącznie jednorazowe uruchomienie aplikacji",
-            "Tylko poprawianie formatowania po wdrożeniu",
-            "Usunięcie dokumentacji i kontroli zmian"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co może obejmować kontrola jakości?",
-        options: [
-            "Testowanie wersji, dokumentację testów, zgodność ze standardami i weryfikację poprawek",
-            "Wyłącznie planowanie budżetu",
-            "Tylko tworzenie gałęzi Git",
-            "Automatyczne wdrożenie każdej zmiany na produkcję"
-        ],
-        correct: 0
-    },
-    {
-        question: "Które metodyki są wymienione jako wspierające zapewnianie jakości?",
-        options: [
-            "PRINCE2, PMBOK, RUP i MSF",
-            "JUnit, MockMvc, JSONPath i Git",
-            "HTML, XML, CSS i TCP",
-            "Top-Down, Bottom-Up, Big-Bang i fast-forward"
-        ],
-        correct: 0
-    },
-    {
-        question: "Czy metodyki zarządzania procesem zastępują testowanie i kontrolę zmian?",
-        options: [
-            "Nie; organizują zarządzanie i procesy, ale ich nie zastępują",
-            "Tak; po ich wdrożeniu testy nie są potrzebne",
-            "Tak; zastępują repozytorium kodu",
-            "Nie; nie mają związku z organizacją procesu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jaki jest sens częstego przesyłania zmian w praktyce CI?",
-        options: [
-            "Ogranicza konflikty i pozwala szybciej wykrywać oraz lokalizować problemy",
-            "Zwiększa liczbę dużych, nieznanych zmian",
-            "Uniemożliwia aktualizowanie głównej gałęzi",
-            "Zastępuje proces budowania projektu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie wymaganie dotyczące gałęzi podlegających CI podaje notatka?",
-        options: [
-            "Ich liczba powinna być ograniczona, a każda powinna zawierać kod nadający się do wdrożenia",
-            "Powinna istnieć nieograniczona liczba gałęzi z niedziałającym kodem",
-            "Każda gałąź musi być odłączona od repozytorium",
-            "Do CI można używać wyłącznie gałęzi bez commitów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co powinno znajdować się w repozytorium, aby budowanie w CI było możliwe?",
-        options: [
-            "Wszystkie elementy potrzebne do zbudowania artefaktu",
-            "Wyłącznie gotowe zrzuty ekranu aplikacji",
-            "Tylko pliki tymczasowe z komputera autora",
-            "Jedynie opisy commitów"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie rezultaty CI powinny być widoczne dla zespołu?",
-        options: [
-            "Status pipeline'u, raporty testów, wykryte błędy i wygenerowane artefakty",
-            "Wyłącznie lokalny katalog roboczy jednej osoby",
-            "Tylko nazwy wszystkich gałęzi",
-            "Wyłącznie treści komentarzy w kodzie"
-        ],
-        correct: 0
-    },
-    {
-        question: "Co oznacza, że Continuous Delivery przygotowuje artefakt do wdrożenia?",
-        options: [
-            "Po CI artefakt jest zbudowany, przetestowany i gotowy, ale samo wdrożenie zwykle wymaga decyzji lub osobnej operacji",
-            "Artefakt nie jest budowany ani testowany",
-            "Każda zmiana jest automatycznie wdrażana bez żadnej decyzji",
-            "Dostarczanie wyklucza generowanie artefaktu"
-        ],
-        correct: 0
-    },
-    {
-        question: "Jakie mechanizmy wspierają bezpieczne Continuous Deployment?",
-        options: [
-            "Sprawne testy, monitorowanie, rollback, konfiguracja środowisk i nadzór nad wersjami",
-            "Wyłączone testy i brak monitorowania",
-            "Wyłącznie ręczne kopiowanie plików",
-            "Brak konfiguracji środowisk"
-        ],
-        correct: 0
-    }
-);
-
-questionGroups[0].questions.push(
-    {
-        question: "Zaznacz prawdziwe stwierdzenia o Git i rozproszonych systemach kontroli wersji.",
-        type: "multiple",
-        options: [
-            "Każdy klient pobiera kompletną kopię repozytorium wraz z historią",
-            "Większość operacji można wykonywać lokalnie bez połączenia z serwerem",
-            "Można pracować z wieloma zdalnymi repozytoriami",
-            "Każdy commit wymaga połączenia z centralnym serwerem"
-        ],
-        correct: [0, 1, 2]
-    },
-    {
-        question: "Które stwierdzenia poprawnie opisują git fetch?",
-        type: "multiple",
-        options: [
-            "Pobiera rewizje, których brakuje lokalnie",
-            "Automatycznie scala pobrane zmiany z bieżącą gałęzią",
-            "Nie zmienia stanu plików w katalogu roboczym",
-            "Pobrane zmiany można scalić osobnym poleceniem"
-        ],
-        correct: [0, 2, 3]
-    }
-);
-
-questionGroups[1].questions.push(
-    {
-        question: "Które stwierdzenia poprawnie opisują zasady SOLID?",
-        type: "multiple",
-        options: [
-            "SRP zaleca jedną odpowiedzialność klasy",
-            "OCP zaleca otwartość na rozszerzenie i zamknięcie na modyfikację",
-            "LSP wymaga, by podtyp mógł zastąpić typ bazowy bez zakłócenia działania",
-            "ISP wymaga, by każda klasa implementowała wszystkie metody systemu"
-        ],
-        correct: [0, 1, 2]
-    },
-    {
-        question: "Które rozwiązania są zgodne z zasadą odwrócenia zależności (DIP)?",
-        type: "multiple",
-        options: [
-            "Moduły wysokiego i niskiego poziomu zależą od abstrakcji",
-            "Abstrakcje zależą od szczegółów implementacyjnych",
-            "Konkretne implementacje zależą od abstrakcji",
-            "Zależności można przekazać do obiektu przez konstruktor"
-        ],
-        correct: [0, 2, 3]
-    }
-);
-
-questionGroups[2].questions.push(
-    {
-        question: "Które praktyki wspierają czytelny i czysty kod?",
-        type: "multiple",
-        options: [
-            "Aktualizowanie lub usuwanie nieaktualnych komentarzy",
-            "Używanie nazwanych stałych zamiast powtarzanych surowych wartości",
-            "Usuwanie nieużywanego i nieosiągalnego kodu",
-            "Pozostawianie zakomentowanego kodu jako archiwum implementacji"
-        ],
-        correct: [0, 1, 2]
-    },
-    {
-        question: "Które sytuacje są sygnałami do rozważenia refaktoryzacji?",
-        type: "multiple",
-        options: [
-            "Występują bardzo duże klasy lub długie metody",
-            "Dodanie funkcjonalności staje się trudne",
-            "Kod zawiera martwe lub powtarzające się fragmenty",
-            "Każda zmiana zachowuje zewnętrzne działanie programu"
-        ],
-        correct: [0, 1, 2]
-    }
-);
-
-questionGroups[3].questions.push(
-    {
-        question: "Które działania należą do typowego cyklu TDD?",
-        type: "multiple",
-        options: [
-            "Najpierw napisać test, który jeszcze nie przechodzi",
-            "Uruchomić test i potwierdzić, że wykrywa brakującą funkcjonalność",
-            "Napisać tylko tyle kodu, ile potrzeba do przejścia testu",
-            "Po przejściu testu uporządkować kod bez zmiany jego działania",
-            "Najpierw napisać całą implementację, a testy dodać po wdrożeniu"
-        ],
-        correct: [0, 1, 2, 3]
-    },
-    {
-        question: "Które stwierdzenia opisują właściwości F.I.R.S.T.?",
-        type: "multiple",
-        options: [
-            "Fast: testy powinny działać szybko",
-            "Independent: testy powinny dać się uruchamiać osobno i w dowolnej kolejności",
-            "Repeatable: wynik powinien być taki sam w różnych środowiskach",
-            "Self-validating: wynik testu powinien być jednoznaczny",
-            "Timely: test jednostkowy powinien powstać bezpośrednio przed testowanym kodem"
-        ],
-        correct: [0, 1, 2, 3, 4]
-    }
-);
-
-questionGroups[4].questions.push(
-    {
-        question: "Które stwierdzenia poprawnie rozróżniają testy czarnoskrzynkowe i białoskrzynkowe?",
-        type: "multiple",
-        options: [
-            "Test czarnoskrzynkowy opiera się na wejściach, oczekiwanych wynikach i specyfikacji",
-            "Test czarnoskrzynkowy wymaga znajomości wewnętrznej implementacji",
-            "Test białoskrzynkowy może wykorzystywać wiedzę o strukturze i przepływie kodu",
-            "Testy czarnoskrzynkowe mogą być używane na różnych poziomach testowania"
-        ],
-        correct: [0, 2, 3]
-    },
-    {
-        question: "Które stwierdzenia prawidłowo opisują strategie integracji modułów?",
-        type: "multiple",
-        options: [
-            "Top-Down rozpoczyna się od modułów wysokiego poziomu i może używać stubów",
-            "Bottom-Up rozpoczyna się od niższych warstw i łączy je stopniowo z wyższymi",
-            "Big-Bang integruje wiele modułów jednocześnie, przez co błędy mogą być trudniejsze do zlokalizowania",
-            "Big-Bang zwykle pozwala najwcześniej i najłatwiej wskazać moduł powodujący usterkę"
-        ],
-        correct: [0, 1, 2]
-    }
-);
-
-questionGroups[5].questions.push(
-    {
-        question: "Które cechy pasują do testu dymnego?",
-        type: "multiple",
-        options: [
-            "Jest szybkim, wstępnym sprawdzeniem podstawowych funkcji",
-            "Pomaga zdecydować, czy wersję warto dalej testować",
-            "Może być wykonywany ręcznie lub automatycznie",
-            "Musi szczegółowo sprawdzać każdy warunek w całym systemie"
-        ],
-        correct: [0, 1, 2]
-    },
-    {
-        question: "Które stwierdzenia dotyczące testów regresji są prawdziwe?",
-        type: "multiple",
-        options: [
-            "Uruchamia się je ponownie po zmianach, by wykryć zepsucie wcześniej działającej funkcjonalności",
-            "Są przydatne po naprawie błędu lub zmianie konfiguracji",
-            "Można wybierać testy według kosztu, priorytetu lub podejścia hybrydowego",
-            "Zastępują testy jednostkowe po każdej zmianie"
-        ],
-        correct: [0, 1, 2]
-    }
-);
-
-questionGroups[6].questions.push(
-    {
-        question: "Które działania są typowymi praktykami ciągłej integracji (CI)?",
-        type: "multiple",
-        options: [
-            "Częste integrowanie zmian z głównym repozytorium",
-            "Automatyczne budowanie projektu i uruchamianie testów",
-            "Udostępnianie zespołowi wyników pipeline'u i raportów",
-            "Dodawanie testu, który wykryje ponowne wystąpienie naprawionego błędu",
-            "Wymaganie ręcznego wdrożenia każdej zmiany na produkcję jako części CI"
-        ],
-        correct: [0, 1, 2, 3]
-    },
-    {
-        question: "Które stwierdzenia poprawnie odróżniają CI, Continuous Delivery i Continuous Deployment?",
-        type: "multiple",
-        options: [
-            "CI obejmuje regularną integrację zmian, budowanie i testowanie",
-            "Continuous Delivery przygotowuje przetestowany artefakt gotowy do wdrożenia",
-            "Continuous Delivery zwykle pozostawia decyzję o wdrożeniu osobnej operacji lub zatwierdzeniu",
-            "Continuous Deployment automatycznie wdraża artefakt po przejściu procesu",
-            "Samo CI oznacza automatyczne wdrożenie każdej zmiany na produkcję"
-        ],
-        correct: [0, 1, 2, 3]
-    }
-);
 
 const allQuestions = [];
 const categoryRanges = [];

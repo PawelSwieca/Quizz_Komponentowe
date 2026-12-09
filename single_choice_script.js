@@ -1,5 +1,5 @@
 document.getElementById("total-q-count").innerText = allQuestions.length;
-let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v2`;
+let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v3`;
 
 let currentSessionQuestions = [];
 let currentQuestionIndex = 0;
@@ -159,10 +159,10 @@ function showQuestion() {
     }));
     optionsWithIndex = shuffle(optionsWithIndex);
 
-    optionsWithIndex.forEach((optObj) => {
+    optionsWithIndex.forEach((optObj, displayedIndex) => {
         const optDiv = document.createElement("div");
         optDiv.className = "option";
-        optDiv.textContent = optObj.text;
+        optDiv.textContent = `${String.fromCharCode(65 + displayedIndex)}. ${optObj.text}`;
         optDiv.dataset.isCorrect = correctAnswers.includes(optObj.originalIndex);
         optDiv.dataset.optionIndex = optObj.originalIndex;
         optDiv.setAttribute("role", isMultipleChoice ? "checkbox" : "button");
