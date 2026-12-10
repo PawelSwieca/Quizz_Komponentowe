@@ -1,6 +1,6 @@
 document.getElementById("total-q-count").innerText = allQuestions.length;
 const quizId = document.getElementsByName("quiz-name")[0].id;
-let quiz_name = `${quizId}-v4`;
+let quiz_name = `${quizId}-v5`;
 
 let currentSessionQuestions = [];
 let currentQuestionIndex = 0;
@@ -98,10 +98,20 @@ document.getElementById("check-answer-btn").addEventListener("click", submitMult
 document.getElementById("home-btn").addEventListener("click", showHome);
 
 // Inicjalizacja przy starcie strony
-const previousPool = localStorage.getItem(`${quizId}-v3`);
-if (!localStorage.getItem(quiz_name) && previousPool !== null) {
-    const newIndices = Array.from({length: allQuestions.length - 250}, (_, i) => i + 250);
-    localStorage.setItem(quiz_name, JSON.stringify(shuffle([...JSON.parse(previousPool), ...newIndices])));
+const previousV4Pool = localStorage.getItem(`${quizId}-v4`);
+const previousV3Pool = localStorage.getItem(`${quizId}-v3`);
+if (!localStorage.getItem(quiz_name) && (previousV4Pool !== null || previousV3Pool !== null)) {
+    const previousPool = JSON.parse(previousV4Pool ?? previousV3Pool);
+    const addedIndices = previousV4Pool === null
+        ? Array.from({length: allQuestions.length - 250}, (_, i) => i + 250)
+        : [];
+    const revisedIndices = [
+        ...Array.from({length: 15}, (_, i) => i),
+        ...Array.from({length: 10}, (_, i) => i + 30),
+        ...Array.from({length: 50}, (_, i) => i + 40),
+    ];
+    const pool = [...new Set([...previousPool, ...addedIndices, ...revisedIndices])];
+    localStorage.setItem(quiz_name, JSON.stringify(shuffle(pool)));
 }
 renderCategoryButtons();
 updatePoolInfo();
