@@ -3,78 +3,78 @@ const questionGroups = [
         name: "Salesforce, SaaS i Org",
         questions: [
             {
-                question: "Czym różnią się role SaaS i PaaS Salesforce?",
-                options: ["SaaS udostępnia gotowe aplikacje, PaaS środowisko do tworzenia rozwiązań","SaaS służy wyłącznie do backupu, PaaS do raportów","SaaS jest lokalny, PaaS wyłącznie mobilny","SaaS i PaaS oznaczają to samo"],
+                question: "Firma chce zarządzać wizytami techników wykonywanymi u klientów. Który obszar platformy odpowiada temu procesowi?",
+                options: ["Field Service","Service Cloud","Commerce Cloud","Marketing Cloud"],
                 correct: 0
             },
             {
-                question: "Która chmura Salesforce wspiera obsługę klientów i zgłoszeń?",
-                options: ["Apex","Service Cloud","Flow Builder","Object Manager"],
+                question: "Zespół ma konfigurować strony Lightning, rozmieszczając na nich istniejące komponenty. Którego narzędzia użyje?",
+                options: ["Object Manager","Lightning App Builder","Flow Builder","Schema Builder"],
                 correct: 1
             },
             {
-                question: "Co zapewnia PaaS w Salesforce?",
-                options: ["Wyłącznie gotowy system sprzedaży","Dedykowany serwer utrzymywany przez klienta","Zarządzaną platformę i narzędzia do budowy aplikacji","Samą bazę bez API"],
+                question: "Firma przygotowuje portal samoobsługowy dla partnerów, korzystający z danych organizacji. Który obszar wybrać?",
+                options: ["Sales Cloud","Service Cloud","Experience Cloud","Commerce Cloud"],
                 correct: 2
             },
             {
-                question: "Czym jest Org w Salesforce?",
-                options: ["Fizycznym centrum danych klienta","Pojedynczym rekordem CRM","Nazwą dla konta użytkownika","Logicznie odseparowanym środowiskiem platformy"],
+                question: "Który rodzaj środowiska służy do wykonywania ćwiczeń połączonych ze ścieżkami edukacyjnymi Salesforce?",
+                options: ["Production Org","Developer Edition","Scratch Org","Trailhead Playground"],
                 correct: 3
             },
             {
-                question: "Który element należy do Org-u?",
-                options: ["Metadane, dane, użytkownicy i kod","Wyłącznie pliki HTML","Tylko infrastruktura Salesforce","Jedynie rekordy produkcyjne"],
+                question: "Jak nazywa się identyfikator organizacji używany przez platformę w kontekście izolacji środowisk?",
+                options: ["OrgID","Record ID","External ID","User ID"],
                 correct: 0
             },
             {
-                question: "Do czego służy Sandbox?",
-                options: ["Do przechowywania kodu źródłowego jako jedynego repozytorium","Do bezpiecznego testowania zmian poza produkcją","Do obsługi wyłącznie użytkowników zewnętrznych","Do zastępowania wszystkich Org-ów"],
+                question: "Zespół potrzebuje środowiska do testowania zmian, powiązanego ze środowiskiem produkcyjnym. Który typ Org-u pasuje najlepiej?",
+                options: ["Scratch Org","Sandbox","Production Org","Trailhead Playground"],
                 correct: 1
             },
             {
-                question: "Czym typowo jest Scratch Org?",
-                options: ["Stałym środowiskiem z danymi produkcyjnymi","Katalogiem aplikacji AppExchange","Krótkotrwałym, odtwarzalnym środowiskiem deweloperskim","Kopią lokalnego pliku bazy danych"],
+                question: "Jaki mechanizm opisany w notatce interpretuje konfigurację aplikacji i wykonuje operacje w kontekście konkretnej organizacji?",
+                options: ["Governor Limits","Field-Level Security","Multitenant Kernel","Lightning App Builder"],
                 correct: 2
             },
             {
-                question: "Do czego przede wszystkim służy Trailhead Playground?",
-                options: ["Do wdrażania systemu produkcyjnego firmy","Do monitorowania instancji","Do przechowywania kopii zapasowych","Do nauki i wykonywania ćwiczeń"],
+                question: "Jak nazywa się warstwa infrastrukturalna wykorzystująca technologie chmurowe i umożliwiająca wdrażanie usług w różnych regionach?",
+                options: ["Multitenant Kernel","Platform Events","CRM Analytics","Hyperforce"],
                 correct: 3
             },
             {
-                question: "Czym Developer Edition różni się od produkcyjnego Org-u?",
-                options: ["Jest środowiskiem do nauki i eksperymentów z ograniczonymi zasobami","Zawiera zawsze rzeczywiste dane firmy","Jest typem raportu","Nie pozwala tworzyć konfiguracji"],
+                question: "Który zestaw ustawień i definicji opisuje strukturę obiektów, pól i automatyzacji, a nie pojedyncze rekordy?",
+                options: ["Metadane","Dane transakcyjne","Rekordy","Identyfikatory"],
                 correct: 0
             },
             {
-                question: "Co opisują metadane Salesforce?",
-                options: ["Wartości konkretnych rekordów","Strukturę i konfigurację aplikacji","Hasła wszystkich użytkowników","Wyłącznie historię logowania"],
+                question: "Co wyznacza kontrakt i zachowanie interfejsu programistycznego używanego przez dany komponent?",
+                options: ["Wersja wydania","Wersja API","Nazwa Org-u","Etykieta pola"],
                 correct: 1
             },
             {
-                question: "Który przykład jest danymi, a nie metadanymi?",
-                options: ["Definicja obiektu Account","Konfiguracja pola Industry","Rekord klienta o nazwie Acme","Definicja relacji między obiektami"],
+                question: "Jak nazywa się środowisko infrastrukturalne obsługujące organizacje, odróżniane w notatce od pojedynczego Org-u?",
+                options: ["Tenant","Sandbox","Instance","Record"],
                 correct: 2
             },
             {
-                question: "Do czego służy App Launcher?",
-                options: ["Do tworzenia zapytań SOQL","Do konfiguracji triggerów","Do tworzenia kopii Sandbox","Do wyszukiwania i uruchamiania dostępnych aplikacji"],
+                question: "Integrator chce powiadamiać inne systemy o zdarzeniach bez ścisłego bezpośredniego wywołania. Którego mechanizmu użyje?",
+                options: ["MuleSoft","REST API","SOSL","Platform Events"],
                 correct: 3
             },
             {
-                question: "Czym zajmuje się Experience Cloud?",
-                options: ["Tworzeniem doświadczeń, portali i stron dla użytkowników","Wyłącznie wykonywaniem zapytań analitycznych","Zarządzaniem infrastrukturą sieciową","Tworzeniem klas Apex"],
+                question: "Przed zaprojektowaniem integracji z wieloma aplikacjami zespół szuka narzędzia Salesforce do łączenia systemów i źródeł danych. Które wybierze?",
+                options: ["MuleSoft","AppExchange","Object Manager","Flow Builder"],
                 correct: 0
             },
             {
-                question: "Kto odpowiada za konfigurację własnej aplikacji i jej uprawnienia?",
-                options: ["Wyłącznie dostawca infrastruktury","Organizacja korzystająca z Salesforce","Przeglądarka użytkownika","AppExchange"],
+                question: "Który obszar Salesforce wspiera kampanie oraz pozyskiwanie klientów, zamiast obsługi transakcji sklepu internetowego?",
+                options: ["Commerce Cloud","Marketing Cloud","Sales Cloud","Service Cloud"],
                 correct: 1
             },
             {
-                question: "Co oznacza low-code na platformie Salesforce?",
-                options: ["Brak jakiejkolwiek logiki aplikacji","Wyłącznie pisanie kodu Apex","Budowanie części rozwiązania przez konfigurację i narzędzia wizualne","Automatyczne wdrożenie bez testów"],
+                question: "Który obszar Salesforce wspiera zarządzanie ofertami, cenami, umowami i przychodami?",
+                options: ["Field Service","Commerce Cloud","Revenue Management","Experience Cloud"],
                 correct: 2
             },
         ],
@@ -163,103 +163,103 @@ const questionGroups = [
         name: "Model danych Salesforce",
         questions: [
             {
-                question: "Co w przybliżeniu reprezentuje obiekt Salesforce?",
-                options: ["Pojedynczy komponent interfejsu","Zawsze klasę Apex","Typ danych biznesowych, którego rekordy opisują konkretne elementy","Serwer aplikacyjny"],
+                question: "W ustawieniach obiektu wskazano, że jego rekordy można uwzględniać w zestawieniach analitycznych. Którą opcję włączono?",
+                options: ["Allow Activities","Allow Search","Allow Reports","Allow Sharing"],
                 correct: 2
             },
             {
-                question: "Jaką analogię do relacyjnej bazy danych stosuje się dla obiektu, pola i rekordu?",
-                options: ["Kolumna, indeks i tabela","Wiersz, tabela i widok","Schemat, baza i serwer","Tabela, kolumna i wiersz"],
+                question: "Obiekt ma obsługiwać powiązane zadania i wydarzenia. Które ustawienie obiektu odpowiada za tę możliwość?",
+                options: ["Allow Reports","Allow Sharing","Allow Search","Allow Activities"],
                 correct: 3
             },
             {
-                question: "Dlaczego analogia Salesforce do tabel relacyjnych jest niepełna?",
-                options: ["Platforma dodaje metadane, zabezpieczenia i zachowania aplikacji","Salesforce nie przechowuje rekordów","Każdy rekord musi być plikiem","Obiekty nie mają pól"],
+                question: "Która opcja obiektu pozwala zapisywać historię zmian wybranych jego pól?",
+                options: ["Track Field History","Allow Reports","Allow Search","Allow Sharing"],
                 correct: 0
             },
             {
-                question: "Co odróżnia rekord Salesforce od obiektu w programowaniu obiektowym?",
-                options: ["Rekord zawsze jest klasą Apex","Rekord jest elementem danych obiektu CRM, a niekoniecznie instancją klasy","Obiekt Salesforce nie może zawierać rekordów","To pojęcia identyczne w każdym kontekście"],
+                question: "Administrator chce określić, czy nowy obiekt jest już udostępniony do użycia, czy pozostaje w trakcie pracy. Które ustawienie sprawdzi?",
+                options: ["Object Name","Deployment Status","Plural Label","Record Name"],
                 correct: 1
             },
             {
-                question: "Do czego służy pole Id rekordu?",
-                options: ["Do wyświetlania jego nazwy użytkownikowi","Do przechowywania kodu Apex","Do jednoznacznego wskazania konkretnego rekordu","Do określania typu relacji"],
+                question: "Który element konfiguracji obiektu określa nazwę w liczbie mnogiej używaną na kartach i listach?",
+                options: ["Record Name","Object Name","Plural Label","Deployment Status"],
                 correct: 2
             },
             {
-                question: "Czy pole Name jest zawsze unikalnym kluczem rekordu?",
-                options: ["Tak, zawsze zastępuje Id","Tak, ale tylko w obiektach standardowych","Nie, bo nie może zawierać tekstu","Nie, to nazwa prezentacyjna i może się powtarzać"],
+                question: "Dwa rekordy mają tę samą czytelną nazwę. Które systemowe pole pozwala wskazać konkretny rekord w organizacji?",
+                options: ["Record Name","Label","External ID","Id"],
                 correct: 3
             },
             {
-                question: "Dlaczego 18-znakowa postać Salesforce ID jest przydatna w integracjach?",
-                options: ["Pozwala bezpiecznie rozróżniać identyfikatory w systemach ignorujących wielkość liter","Jest nazwą rekordu wpisaną przez użytkownika","Jest kluczem obowiązującym we wszystkich Org-ach","Zawsze wskazuje obiekt niestandardowy"],
+                question: "Która postać identyfikatora Salesforce jest bezpieczniejsza przy wymianie z systemem porównującym tekst bez rozróżniania wielkości liter?",
+                options: ["18-znakowa","15-znakowa","Record Name","Object Name"],
                 correct: 0
             },
             {
-                question: "Czy pole External ID jest automatycznie unikatowe?",
-                options: ["Tak, w każdej konfiguracji","Nie, unikatowość wymaga odpowiedniej konfiguracji","Tak, ale tylko przy relacji Lookup","Nie, ponieważ nie może być używane do dopasowania"],
+                question: "Zespół potrzebuje pola wyświetlającego tekst z formatowaniem w rekordzie. Który typ pola z notatki wybrać?",
+                options: ["Text Area (Long)","Text Area (Rich)","Text (Encrypted)","Text Area"],
                 correct: 1
             },
             {
-                question: "Co daje pole External ID?",
-                options: ["Automatyczne nadanie uprawnień administratora","Wymuszenie relacji Master-Detail","Możliwość identyfikowania lub dopasowania rekordu kluczem zewnętrznego systemu","Zastąpienie wszystkich rekordów przez kopie"],
+                question: "Jakie ustawienie należy dodatkowo skonfigurować, aby pole identyfikatora zewnętrznego nie przyjmowało powtarzających się wartości?",
+                options: ["Required","External ID","Unique","Allow Search"],
                 correct: 2
             },
             {
-                question: "Czym różni się Lookup od Master-Detail?",
-                options: ["Lookup zawsze kasuje rekord nadrzędny","Master-Detail nie łączy rekordów","Lookup służy tylko do raportów","Lookup pozwala rekordom istnieć niezależniej, Master-Detail wiąże rekord podrzędny z nadrzędnym"],
+                question: "Student może uczestniczyć w wielu kursach, a kurs ma wielu studentów. Jak nazywa się obiekt reprezentujący pojedyncze powiązanie?",
+                options: ["External Object","Master Object","Custom Field","Junction Object"],
                 correct: 3
             },
             {
-                question: "Jaki jest skutek silniejszego powiązania Master-Detail?",
-                options: ["Dostęp do rekordu podrzędnego może zależeć od rekordu nadrzędnego","Rekord podrzędny nie ma pól","Relacja staje się tekstem","Rekord nadrzędny przestaje mieć Id"],
+                question: "Po usunięciu zamówienia jego pozycje mają być usuwane razem z nim, a ich dostęp zależy od zamówienia. Którą relację wybrać?",
+                options: ["Master-Detail","Lookup","External Lookup","Self Lookup"],
                 correct: 0
             },
             {
-                question: "Dla jakiej relacji dostępny jest standardowy Roll-Up Summary Field?",
-                options: ["Każdej relacji Lookup bez ograniczeń","Master-Detail","Relacji między Org-ami","Relacji w pliku JavaScript"],
+                question: "Administrator rozmieszcza pola, sekcje i listy powiązane na stronie rekordu. Którą konfigurację edytuje?",
+                options: ["Compact Layout","Page Layout","Search Layout","Record Type"],
                 correct: 1
             },
             {
-                question: "Która operacja jest możliwa w Roll-Up Summary?",
-                options: ["Wysłanie wiadomości do komponentu","Utworzenie klasy Apex","Zliczenie rekordów podrzędnych","Zmiana uprawnień profilu"],
+                question: "Pole podsumowania ma pokazać liczbę rekordów podrzędnych zamiast sumy ich kwot. Jaką operację należy wybrać?",
+                options: ["SUM","MAX","COUNT","MIN"],
                 correct: 2
             },
             {
-                question: "Co robi Formula Field?",
-                options: ["Przechowuje wartość ręcznie wpisywaną jako niezależne źródło","Tworzy nowy obiekt","Uruchamia kod w przeglądarce","Wylicza wartość na podstawie innych pól lub dostępnych danych"],
+                question: "Administrator wybiera najważniejsze informacje widoczne w skróconym widoku rekordu. Którą konfigurację edytuje?",
+                options: ["Page Layout","Search Layout","Record Type","Compact Layout"],
                 correct: 3
             },
             {
-                question: "Kiedy używa się Validation Rule?",
-                options: ["Aby zablokować zapis, gdy warunek biznesowy nie jest spełniony","Aby agregować rekordy podrzędne","Aby sortować wyniki raportu","Aby opublikować zdarzenie platformowe"],
+                question: "Zapis ma zostać odrzucony, gdy termin końcowy jest wcześniejszy niż początkowy. Który mechanizm sprawdza taki warunek?",
+                options: ["Validation Rule","Matching Rule","Sharing Rule","Assignment Rule"],
                 correct: 0
             },
             {
-                question: "Czym różnią się Matching Rule i Duplicate Rule?",
-                options: ["Matching Rule blokuje zapis, Duplicate Rule definiuje pola","Matching Rule określa dopasowanie, Duplicate Rule reakcję na duplikat","Obie służą wyłącznie do raportowania","Duplicate Rule tworzy External ID"],
+                question: "Administrator wybiera informacje wyświetlane użytkownikom w wynikach wyszukiwania danego obiektu. Którą konfigurację edytuje?",
+                options: ["Page Layout","Search Layout","Compact Layout","Record Type"],
                 correct: 1
             },
             {
-                question: "Co zapewnia typ pola Auto Number?",
-                options: ["Wartość wyliczaną z formuły użytkownika","Relację do obiektu zewnętrznego","Automatycznie nadawaną wartość numeru rekordu","Uprawnienia do edycji"],
+                question: "Nazwa rekordu ma otrzymywać kolejne numery bez ręcznego wprowadzania ich przez użytkownika. Jaki typ należy wybrać?",
+                options: ["Formula","Number","Auto Number","Text"],
                 correct: 2
             },
             {
-                question: "Czym jest External Lookup?",
-                options: ["Bezpośrednim dostępem do dowolnej tabeli SQL","Kopią rekordu w Salesforce","Typem pola tekstowego bez relacji","Relacją z rekordem udostępnionym przez skonfigurowany obiekt zewnętrzny"],
+                question: "Rekord Salesforce ma wskazywać dane udostępnione przez skonfigurowany obiekt zewnętrzny. Który typ relacji zastosować?",
+                options: ["Master-Detail","Self Lookup","Lookup","External Lookup"],
                 correct: 3
             },
             {
-                question: "Co należy rozważyć przed utworzeniem własnego obiektu?",
-                options: ["Czy standardowy obiekt już odpowiada wymaganiu","Czy każdy atrybut stanie się osobnym Org-iem","Czy da się pominąć uprawnienia","Czy rekordy będą przechowywane w klasie Apex"],
+                question: "Zespół modeluje potencjalną transakcję sprzedaży przed jej zamknięciem. Który standardowy obiekt warto rozważyć?",
+                options: ["Opportunity","Order","Product","Contact"],
                 correct: 0
             },
             {
-                question: "Jakie pytanie odpowiada perspektywa pola w modelu danych?",
-                options: ["Który użytkownik jest najwyżej w hierarchii?","Jaki typ wartości i jakie reguły ma pojedyncza właściwość rekordu?","Jak dashboard odświeża wykres?","Który bundle ładuje klasę?"],
+                question: "Rekord ma przechowywać pozycję jako współrzędne geograficzne. Który typ pola odpowiada temu wymaganiu?",
+                options: ["Location","Geolocation","Date/Time","Number"],
                 correct: 1
             },
         ],
@@ -268,103 +268,103 @@ const questionGroups = [
         name: "Apex — język i kontekst",
         questions: [
             {
-                question: "Czym jest Apex?",
-                options: ["Językiem zapytań przeglądarki","Typem pola w Salesforce","Obiektowym językiem programowania wykonywanym na platformie Salesforce","Frameworkiem do stylowania CSS"],
+                question: "Zespół potrzebuje obiektowego języka wykonywanego przez platformę i zintegrowanego z jej bazą. Co wybierze?",
+                options: ["SOQL","SOSL","Apex","JavaScript"],
                 correct: 2
             },
             {
-                question: "Do czego najczęściej służy Apex?",
-                options: ["Do tworzenia folderów raportów","Do przechowywania metadanych w HTML","Do zastępowania wszystkich Flow","Do logiki serwerowej, gdy konfiguracja platformy nie wystarcza"],
+                question: "Logika ma uruchamiać się w reakcji na operacje na rekordach i być napisana w języku platformy. Jaki element utworzyć?",
+                options: ["Page Layout","Compact Layout","Validation Rule","Apex Trigger"],
                 correct: 3
             },
             {
-                question: "Który typ reprezentuje rekord obiektu Salesforce w Apex?",
-                options: ["sObject","Map","Datetime","Aura"],
+                question: "Metoda ma przyjmować rekordy różnych obiektów Salesforce, nie ograniczając argumentu do Account. Jaki ogólny typ rekordu wybrać?",
+                options: ["sObject","Object","Id","Account"],
                 correct: 0
             },
             {
-                question: "Który typ kolekcji zachowuje kolejność i może zawierać powtórzenia?",
-                options: ["Set","List","Map","Id"],
+                question: "Kolekcja wyników ma zachować kolejność wstawiania oraz dopuszczać powtarzające się wartości. Którą strukturę Apex wybrać?",
+                options: ["Set","List","Map","sObject"],
                 correct: 1
             },
             {
-                question: "Która kolekcja przechowuje unikalne elementy bez gwarancji kolejności?",
+                question: "Przed zapytaniem trzeba zebrać identyfikatory bez powtórzeń, a ich kolejność nie ma znaczenia. Która kolekcja pasuje?",
                 options: ["List","Map","Set","sObject"],
                 correct: 2
             },
             {
-                question: "Do czego służy Map w Apex?",
-                options: ["Do przechowywania wyłącznie unikalnych rekordów bez kluczy","Do tworzenia relacji Master-Detail","Do formatowania dat","Do przechowywania par klucz-wartość"],
+                question: "Kod ma szybko odnajdywać rekord według jego identyfikatora, przechowując powiązanie klucza z wartością. Jakiej kolekcji użyć?",
+                options: ["List","Set","sObject","Map"],
                 correct: 3
             },
             {
-                question: "Co zwraca keySet() dla Map?",
-                options: ["Zbiór kluczy mapy","Wszystkie rekordy z bazy","Wartość dla wskazanego klucza","Listę błędów DML"],
+                question: "Przed iteracją po mapie potrzebny jest zbiór wszystkich jej kluczy. Którą metodę wywołać?",
+                options: ["keySet()","values()","get(key)","containsKey(key)"],
                 correct: 0
             },
             {
-                question: "Czym różnią się Date i Datetime?",
-                options: ["Date zawiera strefę, Datetime nie","Date nie zawiera godziny, Datetime opisuje konkretny moment","Datetime przechowuje tylko rok","Nie różnią się"],
+                question: "Kod przechowuje moment zdarzenia, który może być wyświetlany w różnych strefach czasowych. Który typ Apex wybrać?",
+                options: ["Date","Datetime","Time","String"],
                 correct: 1
             },
             {
-                question: "Co oznacza static dla pola Apex?",
-                options: ["Pole jest trwałą wartością globalną Org-u","Pole jest widoczne wyłącznie w HTML","Pole należy do klasy i współdzieli stan w obrębie kontekstu wykonania","Pole zawsze zapisuje się do bazy"],
+                question: "Licznik ma należeć do klasy i być współdzielony przez jej instancje w jednym kontekście wykonania. Który modyfikator zastosować?",
+                options: ["final","transient","static","abstract"],
                 correct: 2
             },
             {
-                question: "Jak długo należy zakładać, że istnieje stan static?",
-                options: ["Przez cały czas życia Org-u","Do momentu usunięcia użytkownika","Na zawsze po wdrożeniu klasy","W obrębie danego kontekstu wykonania"],
+                question: "Dane mają przetrwać zakończenie transakcji i być dostępne w późniejszym wykonaniu Apex. Gdzie je zapisać?",
+                options: ["Pole static","Zmienna lokalna","Pole instancji","Rekord Salesforce"],
                 correct: 3
             },
             {
-                question: "Co oznacza null dla zmiennej referencyjnej?",
-                options: ["Nie wskazuje aktualnie żadnego obiektu","Zawiera pusty rekord z Id","Zawiera zawsze zero","Jest równoważne false"],
+                question: "Przed wywołaniem metody trzeba wykryć, że zmienna referencyjna nie wskazuje obiektu. Z jaką wartością ją porównać?",
+                options: ["null","false","0","''"],
                 correct: 0
             },
             {
-                question: "Co może się stać przy wywołaniu metody na null?",
-                options: ["Rekord zostanie automatycznie utworzony","Może wystąpić błąd wykonania","Salesforce nada wartość domyślną","Metoda wykona się w nowym Org-u"],
+                question: "Pole Apex ma nie trafiać do view state Visualforce. Który modyfikator jest przeznaczony do tego celu?",
+                options: ["static","transient","final","global"],
                 correct: 1
             },
             {
-                question: "Ile klas bazowych może rozszerzać klasa Apex według materiału?",
-                options: ["Dowolnie wiele","Żadnej","Jedną","Dwie, jeśli są abstrakcyjne"],
+                question: "Które słowo kluczowe w deklaracji klasy Apex wskazuje jej klasę bazową?",
+                options: ["implements","override","extends","virtual"],
                 correct: 2
             },
             {
-                question: "Ile interfejsów może implementować klasa Apex?",
-                options: ["Dokładnie jeden","Żadnego","Jeden tylko w trybie asynchronicznym","Wiele"],
+                question: "Klasa ma realizować kontrakty PaymentProcessor i Auditable. Które słowo kluczowe wprowadza tę listę?",
+                options: ["extends","override","virtual","implements"],
                 correct: 3
             },
             {
-                question: "Co deklaruje interfejs Apex?",
-                options: ["Wymagane operacje, które implementująca klasa musi udostępnić","Pola instancji i domyślne wartości bazy","Gotowy kod każdej implementacji","Zakres widoczności rekordów"],
+                question: "Kod ma zależeć od umowy określającej wymagane metody, a nie od konkretnej klasy realizującej płatność. Co należy zadeklarować?",
+                options: ["Interfejs","Trigger","Konstruktor","Pole"],
                 correct: 0
             },
             {
-                question: "Czym różnią się virtual i abstract klasy?",
-                options: ["virtual nie może mieć instancji, abstract zawsze ma","virtual pozwala rozszerzać, abstract wymaga uzupełnienia w podklasie","Są zawsze równoważne","abstract oznacza pole statyczne"],
+                question: "Klasa bazowa nie może być bezpośrednio instancjonowana, a jej niezaimplementowane metody mają zostać uzupełnione. Jak ją oznaczyć?",
+                options: ["virtual","abstract","final","static"],
                 correct: 1
             },
             {
-                question: "Co oznacza final dla pola?",
-                options: ["Dostęp ma każdy Org","Pole jest zawsze zapisane w bazie","Po przypisaniu nie można mu przypisać nowej wartości","Podklasa musi nadpisać pole"],
+                question: "Pole nazwy zadania ma zostać ustawione w konstruktorze i nie może później otrzymać nowej wartości. Który modyfikator wybrać?",
+                options: ["static","transient","final","virtual"],
                 correct: 2
             },
             {
-                question: "Czym jest przeciążenie metody?",
-                options: ["Nadpisanie metody w podklasie","Metoda bez parametrów","Wywołanie metody asynchronicznie","Kilka metod o tej samej nazwie i różnych listach parametrów"],
+                question: "W jednej klasie istnieją dwie metody add o różnych listach parametrów. Jak nazywa się ten mechanizm?",
+                options: ["Dziedziczenie","Nadpisywanie","Hermetyzacja","Przeciążanie"],
                 correct: 3
             },
             {
-                question: "Czym różnią się private i protected?",
-                options: ["private ogranicza dostęp do klasy, protected obejmuje też klasy potomne","private jest dostępne w każdym Org-u","protected oznacza publiczne REST API","Nie różnią się"],
+                question: "Pole ma być dostępne dla klasy i jej klas potomnych, ale nie jako publiczna część API. Który modyfikator wybrać?",
+                options: ["protected","private","public","global"],
                 correct: 0
             },
             {
-                question: "Co oznacza global w Apex?",
-                options: ["Dostęp tylko w obrębie jednej metody","Szerszą widoczność, także poza bieżącą organizacją w odpowiednich kontekstach","Wykonanie kodu w tle","Pominięcie wszystkich limitów"],
+                question: "Metoda pakietu zarządzanego ma być dostępna poza bieżącą organizacją. Który modyfikator widoczności wskazuje materiał?",
+                options: ["private","global","protected","public"],
                 correct: 1
             },
         ],
@@ -373,103 +373,103 @@ const questionGroups = [
         name: "Apex — DML, SOQL i triggery",
         questions: [
             {
-                question: "Do czego służy DML w Apex?",
-                options: ["Do wyszukiwania tekstu w wielu obiektach","Do renderowania komponentów LWC","Do tworzenia, aktualizowania i usuwania rekordów","Do definiowania uprawnień użytkownika"],
+                question: "Kod ma trwale zmieniać dane rekordów, zamiast wyłącznie je wyszukiwać. Którą grupę operacji Apex zastosować?",
+                options: ["SOQL","SOSL","DML","LWC"],
                 correct: 2
             },
             {
-                question: "Która instrukcja DML tworzy nowy rekord?",
-                options: ["select","query","find","insert"],
+                question: "Instancja Account istnieje tylko w pamięci i nie ma jeszcze zapisanego rekordu. Którą instrukcję zastosować?",
+                options: ["update","undelete","merge","insert"],
                 correct: 3
             },
             {
-                question: "Która operacja DML przywraca dostępny rekord z Recycle Bin?",
-                options: ["undelete","restoreAll","recover","reinsert"],
+                question: "Usunięty rekord nadal kwalifikuje się do odzyskania z kosza. Która instrukcja przywraca go z tym samym identyfikatorem?",
+                options: ["undelete","insert","update","upsert"],
                 correct: 0
             },
             {
-                question: "Jak działa upsert?",
-                options: ["Zawsze tworzy nowy rekord","Aktualizuje dopasowany rekord albo tworzy nowy","Usuwa rekordy zduplikowane","Pobiera rekordy do listy"],
+                question: "Integracja ma zaktualizować dopasowany rekord lub utworzyć go, jeśli nie istnieje. Którą instrukcję wybrać?",
+                options: ["update","upsert","merge","undelete"],
                 correct: 1
             },
             {
-                question: "Na czym może opierać się dopasowanie w upsert?",
-                options: ["Wyłącznie na polu Name","Na nazwie klasy Apex","Na Id lub wskazanym polu External ID","Na kolejności rekordów w liście"],
+                question: "Instrukcja wstawienia rekordu nie powiodła się z powodu naruszenia walidacji. Który typ wyjątku obsłużyć w Apex?",
+                options: ["QueryException","MathException","DmlException","AuraHandledException"],
                 correct: 2
             },
             {
-                question: "Kiedy samo utworzenie obiektu Account w pamięci zapisuje go do bazy?",
-                options: ["Zawsze natychmiast","Po przypisaniu pola Name","Po zakończeniu metody","Nie zapisuje; potrzebna jest operacja insert"],
+                question: "Rekord Account ma już Id; kod zmienił jego nazwę i chce zapisać tę zmianę bez ponownego pobierania. Której instrukcji użyć?",
+                options: ["insert","undelete","merge","update"],
                 correct: 3
             },
             {
-                question: "Co zapewnia Database.insert(records, false)?",
-                options: ["Możliwość częściowego powodzenia dla rekordów zbioru","Wyłączenie walidacji dla całej organizacji","Wykonanie zapytania SOQL","Automatyczne cofnięcie udanych zapisów"],
+                question: "Przy zapisie listy część poprawnych rekordów ma się zapisać mimo błędów innych. Które wywołanie wybrać?",
+                options: ["Database.insert(records, false)","Database.insert(records, true)","Database.rollback(savepoint)","Database.setSavepoint()"],
                 correct: 0
             },
             {
-                question: "Gdzie odczytuje się szczegóły nieudanego Database.SaveResult?",
-                options: ["Z Trigger.old","Z getErrors() wyniku zapisu","Z keySet()","Z AuraHandledException"],
+                question: "Dla nieudanego wyniku zbiorczego zapisu trzeba odczytać szczegóły błędu. Którą metodę SaveResult wywołać?",
+                options: ["isSuccess()","getErrors()","getId()","keySet()"],
                 correct: 1
             },
             {
-                question: "Do czego służy Database.setSavepoint()?",
-                options: ["Do zatwierdzenia transakcji","Do zachowania stanu static między transakcjami","Do wyznaczenia punktu, do którego można wycofać zmiany transakcji","Do ograniczenia zapytania SOQL"],
+                question: "Kod analizuje wynik Database.insert dla każdego rekordu i musi najpierw ustalić, czy zapis danej pozycji się powiódł. Co wywołać?",
+                options: ["getErrors()","getId()","isSuccess()","keySet()"],
                 correct: 2
             },
             {
-                question: "Co robi Database.rollback(savepoint)?",
-                options: ["Cofa dowolną wcześniej zatwierdzoną transakcję","Omija reguły walidacyjne","Usuwa rekord z Recycle Bin na stałe","Wycofuje niezakończone zmiany do punktu zapisu w transakcji"],
+                question: "Po wykryciu błędu kod ma wycofać zmiany bieżącej transakcji do wcześniej utworzonego punktu. Co wywołać?",
+                options: ["Database.setSavepoint()","Database.delete()","Database.undelete()","Database.rollback(savepoint)"],
                 correct: 3
             },
             {
-                question: "Do czego służy SOQL?",
-                options: ["Do pobierania rekordów Salesforce i wskazanych pól","Do modyfikowania CSS komponentu","Do wyszukiwania tekstu w dowolnym pliku","Do konfiguracji użytkowników"],
+                question: "Znamy obiekt Account i potrzebujemy pobrać z niego konkretne pola dla pasujących rekordów. Jaki język wybrać?",
+                options: ["SOQL","SOSL","DML","Flow"],
                 correct: 0
             },
             {
-                question: "Do czego służy SOSL?",
-                options: ["Do aktualizacji jednego wskazanego pola","Do wyszukiwania tekstu w rekordach różnych obiektów","Do tworzenia obiektów niestandardowych","Do sortowania raportów"],
+                question: "Użytkownik szuka fragmentu tekstu, który może występować w rekordach różnych obiektów Salesforce. Jaki język pasuje?",
+                options: ["SOQL","SOSL","DML","Flow"],
                 correct: 1
             },
             {
-                question: "Który wybór poprawnie odróżnia SOQL i SOSL?",
-                options: ["SOQL służy do zapisu, SOSL do usuwania","SOQL działa tylko w LWC, SOSL tylko w Flow","SOQL wybiera rekordy według obiektu i pól, SOSL wyszukuje tekst w wielu obiektach","To dwie nazwy tej samej składni"],
+                question: "Dwa konta uznano za duplikaty; jedno ma pozostać rekordem głównym. Która operacja DML służy do ich połączenia?",
+                options: ["upsert","update","merge","insert"],
                 correct: 2
             },
             {
-                question: "Jak obsłużyć zapytanie SOQL, które może zwrócić wiele rekordów?",
-                options: ["Przypisać wynik do pojedynczego Id","Użyć pola static","Zwrócić wynik jako CSS","Przypisać wynik do List"],
+                question: "Zapytanie o rekordy Account może zwrócić wiele wyników albo żaden. Jakiego typu kolekcji użyć do odebrania wyników?",
+                options: ["Map<Id, String>","Set<Id>","List<String>","List<Account>"],
                 correct: 3
             },
             {
-                question: "Dlaczego trzeba sprawdzić, czy lista wyników SOQL jest pusta?",
-                options: ["Zapytanie może zwrócić zero rekordów","SOQL zawsze zwraca jeden rekord","Pusta lista oznacza błąd składni","Platforma usuwa pustą listę automatycznie"],
+                question: "Po wstawieniu Account zapisujemy Contact wskazujący tę firmę. Któremu polu kontaktu przypiszemy identyfikator firmy?",
+                options: ["AccountId","OwnerId","ContactId","CreatedById"],
                 correct: 0
             },
             {
-                question: "Co umożliwia bind variable w SOQL?",
-                options: ["Pominięcie uprawnień do obiektu","Przekazanie wartości bez ręcznego składania jej w tekst zapytania","Zamianę SOQL na SOSL","Zapisanie wyniku jako metadanych"],
+                question: "W warunku zapytania Apex ma użyć wartości zmiennej bez ręcznego włączania jej do tekstu zapytania. Jak nazywa się ten mechanizm?",
+                options: ["Dynamic DML","Bind variable","Roll-Up Summary","External Lookup"],
                 correct: 1
             },
             {
-                question: "Jakie ryzyko wiąże się ze składaniem zapytania SOQL z nieoczyszczonego tekstu użytkownika?",
-                options: ["Liczbę pól obiektu","Widoczność komponentu na stronie","Ryzyko błędów formatowania i wstrzyknięcia zapytania","Dostępność sandboxa"],
+                question: "Zamiast zapisywać każdy rekord osobno w pętli, kod zbiera je i wykonuje jedną operację na kolekcji. Jak nazywa się to podejście?",
+                options: ["Serialization","Composition","Bulkification","Encapsulation"],
                 correct: 2
             },
             {
-                question: "Co robi klauzula WHERE w SOQL?",
-                options: ["Definiuje kolejność pól w obiekcie","Tworzy nową relację","Aktualizuje rekordy","Ogranicza zwracane rekordy warunkiem"],
+                question: "W zapytaniu o konta mają pozostać tylko rekordy z określoną wartością Industry. Którą klauzulę zastosować?",
+                options: ["SELECT","FROM","ORDER BY","WHERE"],
                 correct: 3
             },
             {
-                question: "Do czego służy agregacja w SOQL?",
-                options: ["Do podsumowania wartości, np. sumy lub liczby rekordów","Do aktualizowania CSS","Do nadawania uprawnień","Do wywoływania Flow"],
+                question: "Zapytanie ma zwrócić łączną wartość wybranego pola liczbowego, a nie pojedyncze wartości. Której funkcji agregującej użyć?",
+                options: ["SUM","COUNT","MIN","MAX"],
                 correct: 0
             },
             {
-                question: "Co zapewnia FOR UPDATE w zapytaniu SOQL?",
-                options: ["Zapisuje wyniki do pliku","Blokuje znalezione rekordy do edycji w bieżącej transakcji","Aktualizuje wszystkie pola","Tworzy punkt zapisu"],
+                question: "Zapytanie ma zablokować pobrane rekordy na czas bieżącej transakcji przed ich zmianą. Którą klauzulę dodać?",
+                options: ["ORDER BY","FOR UPDATE","GROUP BY","LIMIT"],
                 correct: 1
             },
             {

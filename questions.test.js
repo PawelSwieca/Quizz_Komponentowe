@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
@@ -10,6 +11,11 @@ vm.createContext(context);
 vm.runInContext(`${source}\nglobalThis.quizQuestions = allQuestions; globalThis.quizGroups = questionGroups;`, context);
 
 const questions = context.quizQuestions;
+const revisedIndices = [
+    ...Array.from({ length: 15 }, (_, i) => i),
+    ...Array.from({ length: 10 }, (_, i) => i + 30),
+    ...Array.from({ length: 50 }, (_, i) => i + 40),
+];
 
 test("question bank contains 290 questions and lecture categories", () => {
     assert.equal(questions.length, 290);
@@ -52,6 +58,30 @@ test("question stems are unique after Polish text normalization", () => {
 
     assert.equal(new Set(stems).size, questions.length);
     assert.ok(stems.every(Boolean));
+});
+
+test("last year's questions, answers and category remain unchanged", () => {
+    const lastYear = questions.filter(question => question.category === "zeszły rok");
+    const fingerprint = createHash("sha256").update(JSON.stringify(lastYear)).digest("hex");
+    assert.equal(lastYear.length, 40);
+    assert.equal(fingerprint, "0a2a1e98c27a9a0105ed42644271ca5204bccedcd928840554e02013ced47925");
+});
+
+test("revised questions have short, unique choices and valid single answers", () => {
+    assert.equal(revisedIndices.length, 75);
+    const stems = new Set();
+    for (const index of revisedIndices) {
+        const question = questions[index];
+        assert.notEqual(question.category, "zeszły rok");
+        assert.ok(!stems.has(question.question), question.question);
+        stems.add(question.question);
+        assert.equal(question.options.length, 4, question.question);
+        assert.equal(new Set(question.options.map(option => option.trim().toLocaleLowerCase("pl"))).size, 4, question.question);
+        for (const option of question.options) {
+            assert.ok(option.trim().split(/\s+/u).length <= 4, `${question.question}: ${option}`);
+        }
+        assert.ok(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4, question.question);
+    }
 });
 
 function createQuiz(initialStorage = {}) {
@@ -124,7 +154,8 @@ function createQuiz(initialStorage = {}) {
 }
 
 const previousKey = "procesy-wytwarzania-oprogramowania-v2";
-const currentKey = "procesy-wytwarzania-oprogramowania-v4";
+const currentKey = "procesy-wytwarzania-oprogramowania-v5";
+const previousV4Key = "procesy-wytwarzania-oprogramowania-v4";
 const legacyKey = "procesy-wytwarzania-oprogramowania-v3";
 
 test("normal quiz starts a fresh pool, filters by category and displays options A–D", () => {
@@ -153,14 +184,33 @@ test("normal quiz starts a fresh pool, filters by category and displays options 
     assert.equal(JSON.parse(storage.get(currentKey)).length, 270);
 });
 
-test("existing v3 progress is preserved and new questions are added once", () => {
+test("existing v3 progress is preserved and added and revised questions appear once", () => {
     const { elements, storage } = createQuiz({ [legacyKey]: "[0,5,249]" });
     const pool = JSON.parse(storage.get(currentKey));
-    assert.equal(pool.length, 43);
-    assert.deepEqual([...pool].sort((a, b) => a - b), [0, 5, 249, ...Array.from({ length: 40 }, (_, i) => i + 250)]);
+    const expected = [...new Set([0, 5, 249, ...revisedIndices, ...Array.from({ length: 40 }, (_, i) => i + 250)])];
+    assert.equal(pool.length, expected.length);
+    assert.deepEqual([...pool].sort((a, b) => a - b), expected.sort((a, b) => a - b));
     assert.equal(storage.get(legacyKey), "[0,5,249]");
     elements.get("reset-pool-btn").click();
     assert.equal(JSON.parse(storage.get(currentKey)).length, 290);
+});
+
+test("existing v4 progress preserves unrelated unseen questions and includes revisions once", () => {
+    const { storage } = createQuiz({ [previousV4Key]: "[0,5,249,250]", [legacyKey]: "[99]" });
+    const pool = JSON.parse(storage.get(currentKey));
+    const expected = [...new Set([0, 5, 249, 250, ...revisedIndices])].sort((a, b) => a - b);
+    assert.deepEqual([...pool].sort((a, b) => a - b), expected);
+    assert.equal(storage.get(previousV4Key), "[0,5,249,250]");
+});
+
+test("v5 progress takes precedence over older pools and empty v4 still receives revisions", () => {
+    const existing = createQuiz({ [currentKey]: "[42]", [previousV4Key]: "[0,249]" });
+    assert.deepEqual(JSON.parse(existing.storage.get(currentKey)), [42]);
+    const empty = createQuiz({ [previousV4Key]: "[]" });
+    assert.deepEqual(
+        JSON.parse(empty.storage.get(currentKey)).sort((a, b) => a - b),
+        [...revisedIndices].sort((a, b) => a - b)
+    );
 });
 
 test("exam expires unanswered questions, resets the timer, and scores the following answer", () => {
